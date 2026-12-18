@@ -331,6 +331,22 @@
       "languages": [],
       "url": "https://jahuber-byte.github.io/Astronomy/Vector_Raceway_Equal_Magnitude_v1.html",
       "published": true
+    },
+    {
+      "id": "sim-1797633807209",
+      "title": "Multi-block Systems laboratory V1.1",
+      "subject": "Physics",
+      "languages": [
+        "en",
+        "vi"
+      ],
+      "published": true,
+      "title_vi": "Phòng thí nghiệm các hệ thống đa khối V1.1",
+      "topic": "Multi-block system",
+      "description": "Includes pushing multiple blocks, blocks connected with ropes, Atwood’s machine, and modified Atwood's machine.",
+      "description_vi": "Bao gồm các trường hợp đẩy nhiều vật khối, các vật khối nối với nhau bằng dây, máy Atwood và máy Atwood cải tiến.",
+      "version": "1.1",
+      "url": "https://jahuber-byte.github.io/Astronomy/Multi_Block_Systems_Laboratory_V1.1.html"
     }
   ]
 }
