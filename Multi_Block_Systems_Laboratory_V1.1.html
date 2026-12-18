@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Block Systems Laboratory V1.1</title>
+<style>
+:root{--navy:#142b45;--blue:#1767a2;--sky:#edf6fc;--ink:#182c3e;--muted:#526779;--line:#cbd9e4;--page:#f1f5f8;--card:#fff;--gravity:#b91c34;--normal:#087f5b;--friction:#ad4f12;--tension:#175bb5;--contact:#9b4a0a;--applied:#087d8c;--accel:#7024a8;--support:#087f5b;--a:#b5d8f8;--b:#a8e6cd;--c:#ffddb0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--page);color:var(--ink)}button,input,select{font:inherit}button,select,input[type=number]{border:1px solid #a9becf;border-radius:7px;color:var(--ink);background:white;padding:7px 10px}button{cursor:pointer;font-weight:650}button:hover{background:#e7f3fc}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #5ba6dd;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:#1767a2;border-color:#1767a2;color:white}button.primary:hover{background:#125586}button.active,button[aria-pressed=true]{background:#d9edfc;border-color:#1767a2;color:#0d527e;box-shadow:inset 0 -2px 0 #1767a2}input[type=range]{width:100%;accent-color:#1767a2;cursor:pointer;margin:4px 0 0}input[type=checkbox]{accent-color:#1767a2;width:17px;height:17px;margin:0 4px 0 0;vertical-align:middle}input[type=number]{width:76px;padding:4px 6px}header{background:var(--navy);color:white;padding:13px max(16px,calc((100vw - 1480px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.4px}header p{margin:4px 0 0;color:#c6dce9;font-size:12px}header .version{font-size:12px;color:#b8d6ea;font-weight:500;margin-left:6px;white-space:nowrap}header select{background:#284762;color:white;border-color:#587b96}main{max-width:1480px;margin:auto;padding:12px 16px 24px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}.tabs button{text-align:left;min-height:49px;font-size:14px;border-color:#c7d6df;padding:7px 12px}.tabs button.active{background:var(--navy);border-color:var(--navy);color:white;box-shadow:none}.tabs small{display:block;font-weight:500;font-size:11px;opacity:.8}.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px #142b4508}.params{padding:10px 12px;margin-bottom:10px}.bar,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bar{justify-content:space-between;gap:10px}.bar h2,.panel h2{margin:0;font-size:16px;letter-spacing:-.15px}.mini{font-size:12px;color:var(--muted)}.parameters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:9px}.param{border:1px solid #dce6ec;border-radius:8px;padding:7px 9px;background:#f8fafc;min-width:0}.param label{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:12px;font-weight:700}.param .unit{font-size:11px;color:var(--muted)}.param select{width:100%;margin-top:5px;padding:5px 6px;font-size:13px}.param input[type=number]{font-variant-numeric:tabular-nums;width:65px}.switches{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:8px;font-size:13px}.switches label{cursor:pointer}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}.lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:start}.scene,.forces{padding:10px 12px;min-width:0}.scene-head{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}.seg{display:flex;gap:3px;flex-wrap:wrap}.seg button{font-size:12px;padding:5px 9px}.svgwrap{background:linear-gradient(#f7fbfd,#fff);border:1px solid #d9e5ed;border-radius:9px;overflow:hidden;margin-top:7px}.svgwrap svg{width:100%;display:block;height:auto}.scene .svgwrap svg{aspect-ratio:720/328}.force-wrap svg{aspect-ratio:460/244}.scene-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:8px}.status{color:var(--muted);font-size:12px;flex:1;text-align:right}.status strong{color:var(--ink)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}.metric{border:1px solid #dce6ed;background:#f8fafc;border-radius:7px;padding:7px 8px;min-width:0}.metric .label{font-size:11px;color:var(--muted);font-weight:650}.metric .value{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:3px;white-space:normal}.metric .sub{font-size:11px;color:var(--muted)}.metric.acc .value{color:var(--accel)}.select-system{display:flex;align-items:center;gap:6px;font-size:12px}.select-system select{max-width:200px;padding:4px 7px;font-size:13px}.force-legend{display:flex;flex-wrap:wrap;gap:4px 13px;font-size:12px;margin-top:6px;color:var(--muted)}.force-legend span{white-space:nowrap}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.boxnote{background:#eaf4fa;border-left:4px solid #3d8bc1;padding:8px 10px;font-size:12px;border-radius:5px;margin-top:8px}.warn{background:#fff4da;border-color:#c98918}.support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start;margin-top:10px}.support .panel{padding:10px 12px}.compare-bar{height:16px;background:#e6edf2;border-radius:5px;overflow:hidden;margin:3px 0 8px}.compare-bar div{height:100%;border-radius:5px;transition:width .12s}.compare-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:650}.compare-label b{font-variant-numeric:tabular-nums}.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}details{padding:0 12px 10px}details summary{cursor:pointer;font-size:15px;font-weight:700;padding:11px 0 0}details p{margin:8px 0}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:9px;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid #e1e9ee;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#edf3f7;color:#425d70;font-size:12px}td strong{font-weight:750}.mathline{padding:6px 9px;background:#f4f8fb;border-left:3px solid #8ab4d1;border-radius:3px;font-family:system-ui,sans-serif;font-size:14px;overflow-wrap:anywhere;margin:4px 0}.solution h3{font-size:14px;margin:11px 0 4px}.hidden,[hidden]{display:none!important}.predict-box{border:1px dashed #87abc6;border-radius:8px;background:#f4f9fd;padding:12px;text-align:center;color:#365c77;margin-top:8px;font-size:14px}.polish{font-weight:650}.footnote{font-size:12px;color:var(--muted);margin:10px 0 0}svg text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;user-select:none}svg .selectable{cursor:pointer}svg .selectable:hover .block-shape{stroke:#1767a2;stroke-width:3}svg .vector-label{font-weight:750;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}svg .diagram-title{font-weight:700;fill:#40576b;font-size:13px}svg .small{font-size:12px;fill:#526779}svg .block-label{font-weight:750;fill:#18354b;font-size:14px}.pill{display:inline-block;border:1px solid #bcd0dd;border-radius:20px;background:#f1f6f9;padding:3px 8px;font-size:12px;font-weight:650;color:#456477}
+@media(max-width:980px){header{padding:12px 16px}.lab{grid-template-columns:1fr 1fr}.parameters{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.metric .value{font-size:16px}.scene-foot .status{text-align:left;flex-basis:100%}.bar .row{gap:5px}}@media(max-width:740px){main{padding:9px}.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:18px}.lab,.support,.details{grid-template-columns:1fr}.parameters{grid-template-columns:repeat(2,minmax(0,1fr))}.scene .svgwrap svg{min-height:200px}.result-strip{grid-template-columns:repeat(3,1fr)}.status{text-align:left}.params .bar{align-items:start}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* V1.1: independent resultant and rotational kinematics insets */
+.force-wrap #netSvg{aspect-ratio:460/104;border-top:1px solid #d9e5ed;background:#f7faff}
+.rotation-panel{margin-top:8px;padding:9px;border:1px solid #cbd9e4;border-radius:9px;background:#f7fafc}
+.rotation-panel .bar h3{font-size:14px;margin:0;color:#213d54}
+.radius-control{display:flex;gap:6px;align-items:center;color:#526779;font-size:12px;font-weight:650}
+.radius-control select{padding:4px 6px;font-size:12px}
+.rotation-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
+.rot-metric{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid #dce6ed;background:#fff;padding:8px;border-radius:8px}
+.rot-icon{width:45px;height:45px;flex:none}
+.rot-metric .label{font-size:12px;font-weight:650;color:#526779;line-height:1.25}
+.rot-metric .value{font-size:17px;font-weight:750;line-height:1.25;font-variant-numeric:tabular-nums}
+.rot-metric .sub{font-size:11px;color:#526779;line-height:1.2}
+.rot-note{font-size:12px;color:#526779;margin:7px 0 0;line-height:1.35}
+@media(max-width:410px){.rotation-readouts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><h1><span data-i="title"></span> <span class="version">V1.1</span></h1><p data-i="subtitle"></p></div><label><select id="lang" aria-label="Language"><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label></header>
+<main>
+<nav class="tabs" id="tabs" aria-label="Scenarios"></nav>
+<section class="panel params" aria-labelledby="paramsHead">
+<div class="bar"><h2 id="paramsHead" data-i="parameters"></h2><div class="row"><button id="preset" data-i="loadWorksheet"></button><button id="balanced" data-i="balanced"></button><button id="reverseOrder" data-i="reverseOrder"></button></div></div>
+<div class="parameters" id="controls"></div>
+<div class="switches"><label><input type="checkbox" id="lock" data-i-title="lockHelp"><span data-i="lock"></span></label><span class="mini" id="lockedMass"></span><label><input type="checkbox" id="vectors" checked><span data-i="showForces"></span></label><label><input type="checkbox" id="values" checked><span data-i="showValues"></span></label><label><input type="checkbox" id="predict"><span data-i="prediction"></span></label><button id="reveal" class="primary hidden" data-i="reveal"></button></div>
+<p class="hint" id="presetNote"></p>
+</section>
+<div class="lab">
+<section class="panel scene">
+<div class="scene-head"><h2 data-i="apparatus"></h2><div id="viewBtns" class="seg"></div></div>
+<div class="svgwrap"><svg id="sceneSvg" viewBox="0 0 720 328" role="img" aria-label="Apparatus and acceleration"></svg></div>
+<div class="scene-foot"><div class="row"><button id="run" class="primary">▶ <span data-i="run"></span></button><button id="pause">Ⅱ <span data-i="pause"></span></button><button id="reset">↺ <span data-i="reset"></span></button></div><div class="status" id="motionStatus" aria-live="polite"></div></div>
+<div class="result-strip" id="metrics"></div>
+<div id="motionHint" class="boxnote"></div>
+</section>
+<section class="panel forces">
+<div class="scene-head"><h2 data-i="forceDiagram"></h2><label class="select-system"><span data-i="system"></span><select id="systemSelect"></select></label></div>
+<div class="svgwrap force-wrap"><svg id="fbdSvg" viewBox="0 0 460 244" role="img" aria-label="Selected-system force diagram"></svg><svg id="netSvg" viewBox="0 0 460 104" role="img" aria-label="Selected-system net force"></svg></div>
+<div id="selectedNote" class="boxnote"></div>
+<div class="force-legend" id="legend"></div>
+<div id="forceTable"></div>
+</section>
+</div>
+<section class="support" id="supportSection">
+<div class="panel"><div class="bar"><h2 data-i="pulleyFBD"></h2><span class="mini" data-i="pulleyStationary"></span></div><div class="svgwrap"><svg viewBox="0 0 520 220" id="pulleySvg" role="img" aria-label="Pulley free-body diagram"></svg></div><div class="hint" id="pulleyNote"></div>
+<div class="rotation-panel">
+<div class="bar"><h3 data-i="rotationTitle"></h3><label class="radius-control"><span data-i="radiusLabel"></span><select id="pulleyRadius" aria-label="Pulley radius"></select></label></div>
+<div class="rotation-readouts" id="rotationReadouts"></div>
+<p class="rot-note" id="rotationState"></p>
+<p class="rot-note" data-i="rotationAssumption"></p>
+</div></div>
+<div class="panel" id="supportComparison"><h2 id="comparisonTitle"></h2><div id="comparisonBody"></div></div>
+</section>
+<div class="details">
+<details class="panel" id="solutionDetails"><summary data-i="math"></summary><div id="solution" class="solution"></div></details>
+<details class="panel" id="guide"><summary data-i="guide"></summary><div id="guideContent"></div></details>
+</div>
+<p class="footnote" data-i="assumptions"></p>
+</main>
+<script>
+'use strict';
+const I={
+en:{
+title:'Multi-Block Systems Laboratory',subtitle:'Choose the system · Determine the acceleration · Isolate a subsystem',parameters:'Adjust the system',loadWorksheet:'Load worksheet example',balanced:'Equal masses',reverseOrder:'Reverse block order',lock:'Lock total mass',lockHelp:'Change one mass; the others redistribute to preserve the total.',showForces:'Force vectors',showValues:'Vector values',prediction:'Prediction mode',reveal:'Reveal results',hideAgain:'Hide results again',apparatus:'System view',forceDiagram:'Selected-system force diagram',system:'System',run:'Run',pause:'Pause',reset:'Reset motion',pulleyFBD:'Pulley free-body diagram',pulleyStationary:'Fixed axle: a(center) = 0',math:'Show mathematical solution',guide:'How to explore & model assumptions',assumptions:'Ideal model: rigid blocks, horizontal surfaces, massless inextensible ropes, massless frictionless fixed pulleys. A common coefficient μ is used for static and kinetic friction; real materials usually have different values. Motion is shown in slow motion over a finite display range.',
+contact:'Blocks in contact',connected:'Blocks connected by ropes',atwood:"Atwood’s machine",modified:"Modified Atwood’s machine",q:'Worksheet',mass:'Mass',massTotal:'Total mass',applied:'Applied force',fricCoeff:'Friction μ',gravity:'Gravity g',number:'Blocks',direction:'Push / pull',left:'Left ←',right:'Right →',frictionMode:'Motion condition',rest:'Released from rest',sliding:'Already sliding',frictionless:'Frictionless',apparatusView:'Apparatus',particleView:'Particles',unwrapView:'Unwrapped',all:'All blocks',block:'Block',motionReady:'Ready',motionRun:'Running',motionPause:'Paused',motionStop:'Stopped by friction',end:'Display limit reached — reset to replay',stationary:'At rest (static equilibrium)',speed:'Speed',time:'Time',acceleration:'Acceleration',alongPath:'Along rope',alongDrive:'Along push / pull',net:'Net force along path',tension:'Tension',contactForce:'Contact force',forces:'Forces',supportForce:'Support force',weight:'Weight',normal:'Normal force',friction:'Friction',appliedForce:'Applied force',pulleySupport:'Pulley support',hidden:'Hidden until reveal',predictPrompt:'Predict the acceleration and interaction forces, then select Reveal results.',predContact:'What happens to acceleration and contact forces if you reverse the order of the blocks?',predConnected:'While sliding, does changing the common μ change the tension if the applied force stays fixed?',predAtwood:'Lock total mass. What happens to the ceiling force as the difference between masses increases?',predModified:'Can the rope have nonzero tension while both blocks remain at rest?',selectHint:'Click a block to isolate it. Use the menu to select multiple blocks.',coordinateA:'Positive path: A up, B down.',coordinateM:'Positive path: A right, B down.',coordinateH:'Positive direction follows the applied push / pull.',unwrapped:'Equivalent path model (not a physical horizontal apparatus)',physical:'Physical directions',pathOnly:'External forces projected along the selected path. Perpendicular forces do not enter this equation.',groupNote:'Only forces crossing the chosen system boundary appear. Internal interaction forces cancel.',individualNote:'Physical force vectors on the selected block. All connected blocks share the same acceleration magnitude along the path.',scale:'All force arrows use one scale within this diagram.',noForce:'No nonzero external force in this view.',zero:'Zero',accelerating:'Speeding up',slowing:'Slowing down',constant:'Constant speed',staticText:'The driving force is within the static-friction capacity. The system can stay at rest.',staticHorizontal:'For stationary horizontal blocks, the static friction is distributed proportional to mass as one possible equilibrium model; actual internal forces need not be unique.',slidingText:'Kinetic friction opposes the velocity, not the acceleration. If the blocks stop, the model checks static friction again.',movingText:'All blocks move together along the constraint. Their interaction forces may differ even though their acceleration magnitude is shared.',frictionlessText:'No friction acts on the horizontal surfaces.',atwoodText:'The heavier mass moves down and the lighter one moves up. Both accelerate equally in magnitude along the rope.',atwoodBalanced:'Equal hanging masses give zero acceleration. The pulley supports their combined weight.',atwoodSupport:'Combined weight vs. ceiling force',combinedWeight:'Combined weight of both blocks',ceilingForce:'Ceiling force on pulley',difference:'Difference',pulleyExplanation:'Two equal downward rope tensions act on the fixed, ideal pulley. Its upward support force is 2T, not necessarily the combined weight.',cmExplanation:'The center of mass accelerates downward when the hanging masses are unequal. Thus the support force is smaller than their total weight.',cmAccel:'Center-of-mass acceleration (downward)',modifiedSupport:'Pulley support reaction',horizontalComponent:'Horizontal component (right)',verticalComponent:'Vertical component (up)',resultant:'Resultant support force',modifiedPulley:'The horizontal rope pulls left and the hanging rope pulls down. The support balances both components: Fs = √2 T, directed 45° up and right.',notWeight:'The table also supports the horizontal block; the Atwood ceiling-weight comparison does not apply here.',forceN:'Force (N)',netBlock:'Net along path',aBlock:'a along path',interactions:'Interaction forces',tableHeading:'Forces on all blocks',pair:'Between',noFriction:'No friction',worksheet1:'Worksheet #1: A = 0.400 kg, B = 0.130 kg, F = 6 N right, μ = 0.300.',worksheet2:'Worksheet #2: A = 5 kg, B = 6 kg, C = 7 kg; μ = 0.400. F = 7.2 N left gives 2 N contact on A while sliding left and decelerating. Release from rest instead gives static equilibrium (internal forces are not uniquely specified).',worksheet3:'Worksheet #3: A = 5 kg, B = 8 kg. With g = 9.8 m/s² and no intermediate rounding, T ≈ 60.31 N and ceiling support ≈ 120.62 N.',worksheet4:'Worksheet #4: A = 0.800 kg on table, B = 0.300 kg hanging, μ = 0.200.',worksheetHint:'Select a preset to restore worksheet values. Parameter changes reset the motion.',step1:'1. Choose the whole system',step2:'2. Apply Newton’s second law along the path',step3:'3. Isolate a block or subsystem',step4:'4. Analyze the fixed pulley independently',selected:'Selected system',drive:'Driving force',staticLimit:'Maximum static friction',fricTotal:'Total friction',restExample:'Initial speed for sliding preset: 2.0 m/s in the push/pull direction (or hanging block downward).',guide1:'Start with all blocks. Adjust parameters and compare the net driving force with the total mass. Then select a smaller system to see the external forces that cross its boundary.',guide2:'For the Atwood arrangements, Unwrapped straightens the rope coordinate. A rightward arrow means positive along the rope, not a literal horizontal gravity vector. The actual apparatus may have opposite or perpendicular accelerations.',guide3:'Use Prediction mode to hide calculated forces, acceleration, graphs and solutions. Set up an experiment, predict, and reveal. Lock total mass to redistribute mass without changing the total.',guide4:'Animation starts from the selected motion condition, is slowed for visibility, and stops at display limits. Reset motion keeps the inputs. Adjusting a physical parameter resets the motion; changing the language or diagram view does not.',guide5:'Static friction acts as needed up to μN, not always μN. When already sliding, friction is μN opposite the direction of motion. The simplified model assumes equal static and kinetic coefficients and a common coefficient for all blocks; horizontal static load sharing is a modeling choice.',guide6:'The Atwood apparatus shows actual tension and gravity on selected masses; the whole-system path diagram omits internal tensions. Arrow lengths are proportional within each force diagram; different diagrams use their own scale. Acceleration arrows use a separate scale. Small forces can have short arrows; the force table shows their values.',guide7:'Atwood’s machine: g = 9.8 by default (choose 9.81 or 10). The exact worksheet results may differ from rounded hand calculations. Masses are in kilograms and forces in newtons.',aDirection:'Acceleration directions',pathPositive:'Positive path',down:'down',up:'up',rightWord:'right',leftWord:'left',none:'none',selectedMass:'Selected mass',netSelected:'Selected net force',motion:'Motion',tableForce:'F on table block',pulley:'Pulley',ceiling:'Ceiling',table:'Table',rope:'Rope',total:'Total',internal:'Internal',outside:'External',fricNote:'Common μ; μₛ = μₖ in this model.',lockOn:'Locked total',lockOff:'',slope:'',predictionOn:'Prediction mode — calculated quantities are hidden.',pathForce:'Path force diagram',physicalForce:'Physical free-body diagram',frictionStatic:'Static friction',frictionKinetic:'Kinetic friction',forceScale:'Force scale',actual:'Actual acceleration',netAlong:'Net force along path',motionLimit:'Animation ends before a block contacts the pulley or table edge.',tether:'Support',each:'Each',eachBlock:'All blocks',worksheetAdjusted:'Worksheet parameters adjusted.',staticEquilibrium:'Static equilibrium',staticModel:'Mass-proportional static friction model',signNote:'Signs refer to the positive path shown in the system view.',pulleyBalance:'ΣF = 0 on the fixed pulley',selectAll:'Select all',supportResult:'Support',notAvailable:'—',
+},
+vi:{
+title:'Phòng thí nghiệm hệ nhiều vật',subtitle:'Chọn hệ · Xác định gia tốc · Tách hệ con',parameters:'Điều chỉnh hệ',loadWorksheet:'Tải ví dụ bài tập',balanced:'Khối lượng bằng nhau',reverseOrder:'Đảo thứ tự các vật',lock:'Giữ tổng khối lượng',lockHelp:'Thay đổi một khối lượng; các khối lượng khác thay đổi để giữ nguyên tổng.',showForces:'Vectơ lực',showValues:'Giá trị vectơ',prediction:'Chế độ dự đoán',reveal:'Hiện kết quả',hideAgain:'Ẩn kết quả',apparatus:'Mô hình hệ',forceDiagram:'Sơ đồ lực của hệ được chọn',system:'Hệ',run:'Chạy',pause:'Tạm dừng',reset:'Đặt lại chuyển động',pulleyFBD:'Sơ đồ lực của ròng rọc',pulleyStationary:'Trục cố định: a(tâm) = 0',math:'Xem lời giải toán học',guide:'Hướng dẫn và giả thiết mô hình',assumptions:'Mô hình lý tưởng: vật rắn, mặt phẳng ngang, dây không khối lượng và không dãn, ròng rọc cố định không khối lượng và không ma sát. Dùng cùng hệ số μ cho ma sát nghỉ và ma sát trượt; vật liệu thực thường có hai hệ số khác nhau. Chuyển động được làm chậm trong phạm vi hiển thị hữu hạn.',
+contact:'Các vật tiếp xúc',connected:'Các vật nối bằng dây',atwood:'Máy Atwood',modified:'Máy Atwood cải biến',q:'Bài tập',mass:'Khối lượng',massTotal:'Tổng khối lượng',applied:'Lực tác dụng',fricCoeff:'Ma sát μ',gravity:'Gia tốc g',number:'Số vật',direction:'Hướng đẩy / kéo',left:'Trái ←',right:'Phải →',frictionMode:'Trạng thái ban đầu',rest:'Thả từ trạng thái nghỉ',sliding:'Đang trượt',frictionless:'Không ma sát',all:'Tất cả các vật',block:'Vật',apparatusView:'Thiết bị',particleView:'Chất điểm',unwrapView:'Trải thẳng dây',motionReady:'Sẵn sàng',motionRun:'Đang chạy',motionPause:'Đã tạm dừng',motionStop:'Dừng do ma sát',end:'Đạt giới hạn hiển thị — đặt lại để chạy lại',stationary:'Đứng yên (cân bằng tĩnh)',speed:'Tốc độ',time:'Thời gian',acceleration:'Gia tốc',alongPath:'Dọc theo dây',alongDrive:'Theo hướng đẩy / kéo',net:'Hợp lực dọc theo đường chuyển động',tension:'Lực căng dây',contactForce:'Lực tiếp xúc',forces:'Các lực',supportForce:'Phản lực giá đỡ',weight:'Trọng lực',normal:'Phản lực pháp tuyến',friction:'Lực ma sát',appliedForce:'Lực tác dụng',pulleySupport:'Phản lực lên ròng rọc',hidden:'Ẩn đến khi hiện kết quả',predictPrompt:'Dự đoán gia tốc và các lực tương tác, sau đó chọn Hiện kết quả.',predContact:'Gia tốc và lực tiếp xúc thay đổi thế nào nếu đảo thứ tự các vật?',predConnected:'Khi các vật đang trượt, thay đổi μ chung có làm thay đổi lực căng dây nếu lực kéo được giữ nguyên không?',predAtwood:'Giữ tổng khối lượng. Lực của trần thay đổi thế nào khi độ chênh lệch khối lượng tăng?',predModified:'Dây có thể có lực căng khác không khi cả hai vật đứng yên không?',selectHint:'Nhấp vào một vật để tách riêng vật đó. Dùng danh sách để chọn nhiều vật.',coordinateA:'Chiều dương: A lên, B xuống.',coordinateM:'Chiều dương: A sang phải, B xuống.',coordinateH:'Chiều dương theo hướng đẩy / kéo.',unwrapped:'Mô hình tương đương dọc theo dây (không phải thiết bị nằm ngang thực)',physical:'Hướng trong thực tế',pathOnly:'Các ngoại lực được chiếu lên đường chuyển động. Lực vuông góc không tham gia phương trình này.',groupNote:'Chỉ các lực từ bên ngoài hệ được chọn xuất hiện. Các lực tương tác nội lực triệt tiêu.',individualNote:'Vectơ lực thực tác dụng lên vật được chọn. Các vật liên kết có cùng độ lớn gia tốc dọc theo đường chuyển động.',scale:'Các mũi tên lực dùng chung một tỉ lệ trong sơ đồ.',noForce:'Không có ngoại lực khác không trong mô hình này.',zero:'Bằng không',accelerating:'Nhanh dần',slowing:'Chậm dần',constant:'Tốc độ không đổi',staticText:'Lực gây chuyển động không vượt quá giới hạn ma sát nghỉ. Hệ có thể đứng yên.',staticHorizontal:'Khi các vật trên mặt ngang đứng yên, ma sát nghỉ được phân bố tỉ lệ với khối lượng như một mô hình cân bằng có thể có; lực nội không nhất thiết được xác định duy nhất.',slidingText:'Ma sát trượt ngược chiều vận tốc, không phải gia tốc. Nếu các vật dừng, mô hình kiểm tra lại ma sát nghỉ.',movingText:'Các vật chuyển động cùng nhau theo ràng buộc. Lực tương tác có thể khác nhau dù độ lớn gia tốc giống nhau.',frictionlessText:'Không có lực ma sát trên các mặt ngang.',atwoodText:'Vật nặng hơn đi xuống, vật nhẹ hơn đi lên. Hai vật có cùng độ lớn gia tốc dọc theo dây.',atwoodBalanced:'Hai vật có khối lượng bằng nhau nên gia tốc bằng không. Ròng rọc chịu tổng trọng lực của hai vật.',atwoodSupport:'Tổng trọng lực và lực đỡ của trần',combinedWeight:'Tổng trọng lực của hai vật',ceilingForce:'Lực của trần lên ròng rọc',difference:'Chênh lệch',pulleyExplanation:'Hai lực căng dây bằng nhau hướng xuống tác dụng lên ròng rọc cố định lý tưởng. Lực đỡ hướng lên bằng 2T, không nhất thiết bằng tổng trọng lực.',cmExplanation:'Khối tâm gia tốc xuống dưới khi hai khối lượng khác nhau. Do đó lực đỡ nhỏ hơn tổng trọng lực.',cmAccel:'Gia tốc khối tâm (hướng xuống)',modifiedSupport:'Phản lực giá đỡ ròng rọc',horizontalComponent:'Thành phần ngang (sang phải)',verticalComponent:'Thành phần đứng (lên trên)',resultant:'Độ lớn phản lực tổng hợp',modifiedPulley:'Dây ngang kéo sang trái, dây treo kéo xuống. Giá đỡ cân bằng cả hai thành phần: Fs = √2 T, hướng lên phải 45°.',notWeight:'Mặt bàn cũng đỡ vật nằm ngang; không áp dụng so sánh tổng trọng lực với lực đỡ trần của máy Atwood.',forceN:'Lực (N)',netBlock:'Hợp lực dọc đường',aBlock:'a dọc đường',interactions:'Các lực tương tác',tableHeading:'Lực trên từng vật',pair:'Giữa',noFriction:'Không ma sát',worksheet1:'Bài #1: A = 0,400 kg, B = 0,130 kg, F = 6 N sang phải, μ = 0,300.',worksheet2:'Bài #2: A = 5 kg, B = 6 kg, C = 7 kg; μ = 0,400. F = 7,2 N sang trái làm lực tiếp xúc lên A bằng 2 N khi các vật trượt sang trái và chậm dần. Thả từ trạng thái nghỉ cho cân bằng tĩnh (nội lực không xác định duy nhất).',worksheet3:'Bài #3: A = 5 kg, B = 8 kg. Với g = 9,8 m/s² và không làm tròn trung gian, T ≈ 60,31 N, lực đỡ của trần ≈ 120,62 N.',worksheet4:'Bài #4: A = 0,800 kg trên bàn, B = 0,300 kg treo, μ = 0,200.',worksheetHint:'Chọn ví dụ để khôi phục thông số bài tập. Thay đổi thông số sẽ đặt lại chuyển động.',step1:'1. Chọn toàn bộ hệ',step2:'2. Áp dụng định luật II Newton theo đường chuyển động',step3:'3. Tách một vật hoặc hệ con',step4:'4. Phân tích riêng ròng rọc cố định',selected:'Hệ được chọn',drive:'Lực gây chuyển động',staticLimit:'Lực ma sát nghỉ cực đại',fricTotal:'Tổng lực ma sát',restExample:'Tốc độ ban đầu khi đang trượt: 2,0 m/s theo hướng đẩy/kéo (hoặc vật treo đi xuống).',guide1:'Bắt đầu với toàn bộ hệ. Điều chỉnh thông số và so sánh hợp lực với tổng khối lượng. Sau đó chọn một hệ nhỏ hơn để thấy các ngoại lực tác dụng qua ranh giới hệ.',guide2:'Với máy Atwood, Trải thẳng dây biểu diễn tọa độ dọc theo dây. Mũi tên hướng phải nghĩa là chiều dương dọc dây, không phải trọng lực nằm ngang thực. Trong thiết bị thực, các gia tốc có thể ngược chiều hoặc vuông góc.',guide3:'Dùng chế độ dự đoán để ẩn lực, gia tốc, biểu đồ và lời giải đã tính. Thiết lập thí nghiệm, dự đoán rồi hiện kết quả. Giữ tổng khối lượng để thay đổi từng vật mà không đổi tổng.',guide4:'Chuyển động bắt đầu từ trạng thái đã chọn, chạy chậm để dễ quan sát và dừng ở giới hạn hiển thị. Đặt lại chuyển động giữ nguyên thông số. Đổi thông số vật lý sẽ đặt lại chuyển động; đổi ngôn ngữ hoặc mô hình thì không.',guide5:'Ma sát nghỉ có độ lớn cần thiết đến μN, không phải luôn bằng μN. Khi đang trượt, ma sát bằng μN và ngược chiều chuyển động. Mô hình đơn giản giả sử μ nghỉ bằng μ trượt và dùng chung μ cho mọi vật; phân bố ma sát nghỉ theo khối lượng là một giả thiết.',guide6:'Thiết bị Atwood biểu diễn lực căng dây và trọng lực thực trên các vật được chọn; sơ đồ toàn hệ dọc dây bỏ qua lực căng nội. Chiều dài mũi tên lực tỉ lệ với độ lớn trong mỗi sơ đồ; các sơ đồ dùng tỉ lệ riêng. Mũi tên gia tốc dùng tỉ lệ khác. Lực nhỏ có mũi tên ngắn; bảng lực hiển thị giá trị.',guide7:'Máy Atwood: g mặc định 9,8 (có thể chọn 9,81 hoặc 10). Kết quả chính xác có thể khác phép tính làm tròn. Khối lượng tính bằng kg, lực tính bằng N.',aDirection:'Hướng gia tốc',pathPositive:'Chiều dương',down:'xuống',up:'lên',rightWord:'phải',leftWord:'trái',none:'không',selectedMass:'Khối lượng hệ chọn',netSelected:'Hợp lực của hệ chọn',motion:'Chuyển động',tableForce:'Lực lên vật trên bàn',pulley:'Ròng rọc',ceiling:'Trần',table:'Bàn',rope:'Dây',total:'Tổng',internal:'Nội lực',outside:'Ngoại lực',fricNote:'μ chung; μₛ = μₖ trong mô hình.',lockOn:'Tổng giữ nguyên',lockOff:'',slope:'',predictionOn:'Chế độ dự đoán — các đại lượng tính toán đã ẩn.',pathForce:'Sơ đồ lực dọc đường',physicalForce:'Sơ đồ lực thực',frictionStatic:'Ma sát nghỉ',frictionKinetic:'Ma sát trượt',forceScale:'Tỉ lệ lực',actual:'Gia tốc thực',netAlong:'Hợp lực dọc theo đường',motionLimit:'Hoạt ảnh dừng trước khi vật chạm ròng rọc hoặc mép bàn.',tether:'Giá đỡ',each:'Mỗi',eachBlock:'Tất cả vật',worksheetAdjusted:'Đã thay đổi thông số bài tập.',staticEquilibrium:'Cân bằng tĩnh',staticModel:'Mô hình ma sát nghỉ tỉ lệ khối lượng',signNote:'Dấu đại số theo chiều dương trong mô hình hệ.',pulleyBalance:'ΣF = 0 trên ròng rọc cố định',selectAll:'Chọn tất cả',supportResult:'Phản lực',notAvailable:'—'
+}
+};
+const $=id=>document.getElementById(id), L='ABC', COLORS={gravity:'#b91c34',normal:'#087f5b',friction:'#ad4f12',tension:'#175bb5',contact:'#9b4a0a',applied:'#087d8c',accel:'#7024a8',support:'#087f5b',net:'#133d79',omega:'#087d8c'}, blockColors=['#b5d8f8','#a8e6cd','#ffddb0'];
+let language='en';try{language=localStorage.getItem('mbsl_language')==='vi'?'vi':'en'}catch(e){}
+Object.assign(I.en,{
+ netVector:'Net force',netPathVector:'Net force along the rope',netScale:'Same force scale as above; not an additional force.',
+ netPathScale:'Same scale; projected along the unwrapped rope.',
+ netPathDistinction:'This is the signed path sum, not a spatial vector. See the solution for the physical resultant of both masses.',
+ netZero:'Balanced forces',positiveQ:'Positive rope direction (+q →)',negativeQ:'Negative rope direction (−q ←)',vectorsOff:'Force vectors off',
+ rotationTitle:'Pulley rotation',radiusLabel:'Radius R',omegaLabel:'Angular velocity · ω',alphaLabel:'Angular acceleration · α',
+ cw:'Clockwise',ccw:'Counterclockwise',omegaZero:'Not rotating',alphaZero:'No angular acceleration',
+ rotationAssumption:'No slip: ω = v/R, α = a/R; clockwise is positive. The two tensions are equal for an ideal massless pulley (I = 0); changing R changes angular motion, not block acceleration. The drawing is schematic.',
+ rotationReady:'Initial angular velocity and predicted angular acceleration.',rotationRunning:'Live angular motion (simulation time).',
+ rotationPaused:'Paused at the current simulated instant.',rotationLimit:'Frozen at the display limit; these are the values at the last simulated instant.',
+ rotationStopped:'Blocks at rest; the pulley is not rotating.',rotationHidden:'Angular results hidden until reveal.',
+ physicalResult:'Actual resultant in physical space (both blocks)',physicalResultNote:'The two block acceleration vectors point in different physical directions. The vector sum of the forces on the masses is ΣF = mA aA + mB aB. It is not the unwrapped path sum.',
+ rotationMath:'5. Pulley rotation (no slip)',rotationTorque:'Equal tensions exert opposite torques about the axle. With I = 0, Στ = 0 even when α ≠ 0. The rope constraint determines α; a real pulley with rotational inertia would require unequal tensions to accelerate.'
+});
+Object.assign(I.vi,{
+ netVector:'Hợp lực',netPathVector:'Hợp lực dọc theo dây',netScale:'Cùng tỉ lệ lực như trên; không phải một lực bổ sung.',
+ netPathScale:'Cùng tỉ lệ; chiếu theo dây đã trải thẳng.',
+ netPathDistinction:'Đây là tổng lực có dấu dọc theo dây, không phải vectơ trong không gian. Xem lời giải để biết hợp lực thực của hai vật.',
+ netZero:'Các lực cân bằng',positiveQ:'Chiều dương dọc dây (+q →)',negativeQ:'Chiều âm dọc dây (−q ←)',vectorsOff:'Đã tắt vectơ lực',
+ rotationTitle:'Chuyển động quay của ròng rọc',radiusLabel:'Bán kính R',omegaLabel:'Vận tốc góc · ω',alphaLabel:'Gia tốc góc · α',
+ cw:'Cùng chiều kim đồng hồ',ccw:'Ngược chiều kim đồng hồ',omegaZero:'Không quay',alphaZero:'Gia tốc góc bằng không',
+ rotationAssumption:'Dây không trượt: ω = v/R, α = a/R; chiều dương là chiều kim đồng hồ. Hai lực căng bằng nhau với ròng rọc lý tưởng không khối lượng (I = 0); thay đổi R làm thay đổi chuyển động quay, không làm thay đổi gia tốc của các vật. Hình vẽ không theo tỉ lệ.',
+ rotationReady:'Vận tốc góc ban đầu và gia tốc góc dự đoán.',rotationRunning:'Chuyển động quay theo thời gian mô phỏng.',
+ rotationPaused:'Tạm dừng tại thời điểm hiện tại.',rotationLimit:'Dừng tại giới hạn hiển thị; các giá trị ở thời điểm mô phỏng cuối cùng.',
+ rotationStopped:'Các vật đứng yên; ròng rọc không quay.',rotationHidden:'Kết quả chuyển động quay được ẩn đến khi hiện đáp án.',
+ physicalResult:'Hợp lực thực trong không gian (hai vật)',physicalResultNote:'Vectơ gia tốc của hai vật có hướng khác nhau trong không gian. Tổng vectơ các lực lên hai vật là ΣF = mA aA + mB aB, khác với tổng lực dọc dây đã trải thẳng.',
+ rotationMath:'5. Chuyển động quay của ròng rọc (dây không trượt)',rotationTorque:'Hai lực căng bằng nhau gây mômen lực ngược chiều quanh trục. Với I = 0, Στ = 0 ngay cả khi α ≠ 0. Ràng buộc của dây xác định α; ròng rọc thực có mômen quán tính thì cần hai lực căng khác nhau để có gia tốc góc.'
+});
+const t=k=>I[language][k]??I.en[k]??k;
+const EPS=1e-8, clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)), sum=a=>a.reduce((x,y)=>x+y,0);
+const fmt=(v,n=2)=>new Intl.NumberFormat(language==='vi'?'vi-VN':'en-US',{minimumFractionDigits:n,maximumFractionDigits:n}).format(Math.abs(v)<.5*10**(-n)?0:v);
+const f=(v,n=2)=>fmt(v,n), signed=(v,n=2)=>Math.abs(v)<.5*10**(-n)?fmt(0,n):(v>0?'+':'−')+fmt(Math.abs(v),n);
+const presets={
+ contact:{m:[5,6,7],n:3,F:7.2,mu:.4,mode:'sliding',dir:-1,g:9.8,q:2},
+ connected:{m:[.4,.13,1],n:2,F:6,mu:.3,mode:'rest',dir:1,g:9.8,q:1},
+ atwood:{m:[5,8,1],n:2,F:0,mu:0,mode:'rest',dir:1,g:9.8,q:3},
+ modified:{m:[.8,.3,1],n:2,F:0,mu:.2,mode:'rest',dir:1,g:9.8,q:4}
+};
+const defaults={contact:{...presets.contact,F:100,mode:'rest',dir:1,mu:.2},connected:{...presets.connected},atwood:{...presets.atwood},modified:{...presets.modified}};
+let scenario='atwood', params=Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,{...v,m:[...v.m],locked:false,example:k!=='contact'}]));
+let view='apparatus',selection=[0,1],prediction=false,revealed=false,showForces=true,showValues=true;
+let frameId=0, pulleyRadius=.10;
+let qpos=0,velocity=0,simTime=0,running=false,lastFrame=0,motionState='motionReady',ended=false,stopped=false;
+const p=()=>params[scenario], horizontal=()=>scenario==='contact'||scenario==='connected', pulley=()=>!horizontal(), actualMasses=()=>p().m.slice(0,p().n), isHidden=()=>prediction&&!revealed;
+function physics(s, prm, v, stopped=false){
+ const m=prm.m.slice(0,prm.n), M=sum(m), g=prm.g, h=s==='contact'||s==='connected', at=s==='atwood', mod=s==='modified';
+ const mu=at||prm.mode==='frictionless'?0:prm.mu, drive=h?prm.F:at?(m[1]-m[0])*g:m[1]*g;
+ const supportMass=h?M:mod?m[0]:0, maxF=mu*supportMass*g;
+ const moving=!at&&(Math.abs(v)>EPS || (!stopped&&prm.mode==='sliding'));
+ const staticEq=!at&&!moving&&Math.abs(drive)<=maxF+EPS;
+ const friction=at?0:staticEq?drive:Math.sign(Math.abs(v)>EPS?v:drive)*maxF;
+ const a=staticEq?0:(drive-friction)/M;
+ const frictions=m.map((mi,i)=>supportMass>0&&(h||i===0)?friction*mi/supportMass:0);
+ const weights=m.map(mi=>mi*g), normals=m.map((mi,i)=>(h||(mod&&i===0))?mi*g:0);
+ const interactions=[];
+ let T=0,S=0,cm=0;
+ if(h){
+   const driver=(s==='contact'?prm.dir===1:prm.dir===-1)?0:m.length-1;
+   for(let i=0;i<m.length-1;i++){
+     const passive=driver===0?m.slice(i+1):m.slice(0,i+1);
+     const mag=Math.max(0,sum(passive)*(a+(supportMass?friction/supportMass:0)));
+     interactions.push({i,j:i+1,mag,positive:driver===0?i+1:i});
+   }
+   return {m,M,g,mu,drive,maxF,friction,frictions,weights,normals,a,staticEq,moving,interactions,driver,T,S,cm};
+ }
+ T=at?m[0]*(g+a):m[0]*a+frictions[0]; T=Math.max(0,T);
+ interactions.push({i:0,j:1,mag:T,positive:0});
+ S=at?2*T:Math.SQRT2*T;
+ cm=at?(m[1]-m[0])*a/M:0;
+ return {m,M,g,mu,drive,maxF,friction,frictions,weights,normals,a,staticEq,moving,interactions,T,S,cm};
+}
+const result=()=>physics(scenario,p(),velocity,stopped);
+function forceList(r,sel){
+ const h=horizontal(), at=scenario==='atwood', mod=scenario==='modified', group=sel.length>1;
+ const out=[]; const add=(kind,mag,dx,dy,label)=>{if(mag>EPS)out.push({kind,mag,dx,dy,label});};
+ const R=sel.includes(0), B=sel.includes(1), weight=sum(sel.map(i=>r.weights[i])), normal=sum(sel.map(i=>r.normals[i])), friction=sum(sel.map(i=>r.frictions[i]));
+ if(h){
+  add('gravity',weight,0,1,'Fg');add('normal',normal,0,-1,'FN');
+  add('friction',Math.abs(friction),-p().dir*Math.sign(friction),0,'Ff'); if(sel.includes(r.driver))add('applied',p().F,p().dir,0,'Fp');
+  r.interactions.forEach(pair=>{let hasI=sel.includes(pair.i),hasJ=sel.includes(pair.j);if(hasI!==hasJ){let i=hasI?pair.i:pair.j,j=i===pair.i?pair.j:pair.i;add(scenario==='contact'?'contact':'tension',pair.mag,p().dir*(i===pair.positive?1:-1),0,scenario==='contact'?'F'+L[j]+'→'+L[i]:'T'+L[pair.i]+L[pair.j]);}});
+ }else if(group){
+   if(at)add('gravity',r.weights[0],-1,0,'FgA');
+   else add('friction',Math.abs(r.frictions[0]),-Math.sign(r.frictions[0]),0,'FfA');
+   add('gravity',r.weights[1],1,0,'FgB');
+ }else if(at){
+   add('gravity',weight,0,1,'Fg');add('tension',r.T,0,-1,'T');
+ }else if(R){
+   add('gravity',weight,0,1,'Fg');add('normal',normal,0,-1,'FN');add('tension',r.T,1,0,'T');add('friction',Math.abs(friction),-Math.sign(friction),0,'Ff');
+ }else if(B){add('gravity',weight,0,1,'Fg');add('tension',r.T,0,-1,'T');}
+ return out;
+}
+function selectedResultant(F){
+ const x=sum(F.map(v=>v.mag*v.dx)),y=sum(F.map(v=>v.mag*v.dy));
+ return {x:Math.abs(x)<EPS?0:x,y:Math.abs(y)<EPS?0:y,mag:Math.hypot(x,y)};
+}
+function resetMotion(render=true){
+ cancelAnimationFrame(frameId);running=false; qpos=0;simTime=0;lastFrame=0;ended=false;stopped=false;
+ velocity=(!pulley()||scenario==='modified')&&p().mode==='sliding'?2:0;motionState='motionReady';
+ if(render)renderAll(false);
+}
+function changeParam(key,val){
+ const prm=p();if(key==='n'){prm.n=Number(val);prm.locked=false;$('lock').checked=false;selection=Array.from({length:prm.n},(_,i)=>i);}
+ else prm[key]=val;
+ prm.example=false; if(prediction)revealed=false; resetMotion(false);renderAll(key==='n'||key==='mode'||key==='dir');
+}
+function setMass(i,v){
+ const prm=p(),n=prm.n, old=prm.m.map(x=>Math.round(x*100)), total=sum(old.slice(0,n)), min=5,max=2000;
+ let target=clamp(Math.round(Number(v)*100),min,max);
+ if(prm.locked){
+  target=clamp(target,Math.max(min,total-(n-1)*max),Math.min(max,total-(n-1)*min));
+  const others=Array.from({length:n},(_,j)=>j).filter(j=>j!==i); let rem=total-target, base=sum(others.map(j=>old[j]));
+  others.forEach((j,k)=>{let left=others.length-k-1;let proposed=left===0?rem:Math.round((total-target)*old[j]/base);let assigned=clamp(proposed,Math.max(min,rem-left*max),Math.min(max,rem-left*min));old[j]=assigned;rem-=assigned;}); 
+ }old[i]=target;prm.m=old.map(x=>x/100);prm.example=false;if(prediction)revealed=false;resetMotion(false);renderAll(false);syncInputs();
+}
+function numberControl(id,label,value,min,max,step,unit,handler,cls=''){
+ const d=document.createElement('div');d.className='param '+cls;
+ d.innerHTML='<label for="'+id+'">'+label+' <input id="'+id+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" aria-label="'+label+'"></label><input id="'+id+'R" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" aria-label="'+label+'"><div class="unit">'+unit+'</div>';
+ const num=d.querySelector('input[type=number]'),range=d.querySelector('input[type=range]');
+ range.addEventListener('input',()=>handler(+range.value));num.addEventListener('change',()=>{if(num.value===''||!Number.isFinite(+num.value)){syncInputs();return;}handler(clamp(+num.value,min,max));syncInputs();});
+ return d;
+}
+function selectControl(id,label,value,options,handler){
+ const d=document.createElement('div');d.className='param';
+ d.innerHTML='<label for="'+id+'">'+label+'</label><select id="'+id+'">'+options.map(([v,txt])=>'<option value="'+v+'">'+txt+'</option>').join('')+'</select>';
+ const sel=d.querySelector('select');sel.value=String(value);sel.addEventListener('change',()=>handler(sel.value));return d;
+}
+function buildControls(){
+ const prm=p(),con=$('controls');con.innerHTML='';
+ if(horizontal())con.append(selectControl('numBlocks',t('number'),prm.n,[[2,'2'],[3,'3']],v=>changeParam('n',+v)));
+ actualMasses().forEach((m,i)=>con.append(numberControl('mass'+i,t('mass')+' '+L[i],m,.05,20,.01,'kg',v=>setMass(i,v),'massparam')));
+ if(horizontal()){
+ con.append(numberControl('forceInput',t('applied'),prm.F,0,200,.1,'N',v=>changeParam('F',Math.round(v*10)/10)));
+ con.append(selectControl('directionInput',t('direction'),prm.dir,[[1,t('right')],[-1,t('left')]],v=>changeParam('dir',+v)));
+ }
+ if(scenario!=='atwood'){
+ con.append(numberControl('muInput',t('fricCoeff'),prm.mu,0,1,.005,'μ',v=>changeParam('mu',Math.round(v*1000)/1000)));
+ con.append(selectControl('modeInput',t('frictionMode'),prm.mode,[['rest',t('rest')],['sliding',t('sliding')],['frictionless',t('frictionless')]],v=>changeParam('mode',v)));
+ }
+ con.append(selectControl('gInput',t('gravity'),prm.g,[[9.8,'9.8 m/s²'],[9.81,'9.81 m/s²'],[10,'10 m/s²']],v=>changeParam('g',+v)));
+ syncInputs();
+}
+function syncInputs(){
+ const prm=p();actualMasses().forEach((m,i)=>{if($('mass'+i)){$('mass'+i).value=m;$('mass'+i+'R').value=m;}});
+ if($('forceInput')){$('forceInput').value=prm.F;$('forceInputR').value=prm.F;}
+ if($('muInput')){$('muInput').value=prm.mu;$('muInputR').value=prm.mu;$('muInput').disabled=prm.mode==='frictionless';$('muInputR').disabled=prm.mode==='frictionless';}
+ $('lock').checked=prm.locked;$('lockedMass').textContent=prm.locked?t('lockOn')+': '+f(sum(actualMasses()))+' kg':'';
+}
+function systemOptions(){
+ let opts=[];const n=p().n;
+ for(let mask=1;mask<(1<<n);mask++){const s=Array.from({length:n},(_,i)=>i).filter(i=>mask&(1<<i));opts.push(s);}
+ opts.sort((a,b)=>b.length-a.length||a[0]-b[0]||(a[1]??-1)-(b[1]??-1));
+ $('systemSelect').innerHTML=opts.map(s=>'<option value="'+s.join(',')+'">'+(s.length===n?t('all'):s.length===1?t('block')+' '+L[s[0]]:s.map(i=>L[i]).join(' + '))+'</option>').join('');
+ $('systemSelect').value=selection.join(',');
+}
+function selectBlock(i){selection=[i];systemOptions();renderAll(false);}
+function switchScenario(s){scenario=s;view='apparatus';selection=Array.from({length:p().n},(_,i)=>i);if(prediction)revealed=false;resetMotion(false);renderAll(true);}
+function usePreset(){params[scenario]={...presets[scenario],m:[...presets[scenario].m],example:true,locked:false};selection=Array.from({length:p().n},(_,i)=>i);if(prediction)revealed=false;resetMotion(false);renderAll(true);}
+function balanced(){let prm=p(),n=prm.n,cent=Math.round(sum(actualMasses())*100),base=Math.floor(cent/n);prm.m=prm.m.map((m,i)=>i<n?(base+(i<cent-n*base?1:0))/100:m);prm.example=false;if(prediction)revealed=false;resetMotion(false);renderAll(false);syncInputs();}
+function reverseOrder(){let prm=p();prm.m.splice(0,prm.n,...actualMasses().reverse());prm.example=false;if(prediction)revealed=false;resetMotion(false);renderAll(false);syncInputs();}
+function svgText(x,y,txt,attrs=''){return '<text x="'+x+'" y="'+y+'" '+attrs+'>'+txt+'</text>'}
+function line(x1,y1,x2,y2,color='#657b8b',w=2,extra=''){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" '+extra+'/>'}
+function rect(x,y,w,h,fill,stroke='#8da5b7',rx=5,extra=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" '+extra+'/>'}
+function arrow(x,y,dx,dy,len,color,w=3){
+ if(len<=EPS)return '';const nx=x+dx*len,ny=y+dy*len,head=Math.min(9,len*.48),hw=Math.min(5.5,head*.65),bx=nx-dx*head,by=ny-dy*head;
+ return line(x,y,bx,by,color,w)+'<polygon points="'+nx+','+ny+' '+(bx-dy*hw)+','+(by+dx*hw)+' '+(bx+dy*hw)+','+(by-dx*hw)+'" fill="'+color+'"/>';
+}
+function block(x,y,i,r,particle=false,w=72,h=56){
+ const active=selection.includes(i),clr=blockColors[i],markup=particle?'<circle class="block-shape" cx="'+x+'" cy="'+y+'" r="12" fill="'+clr+'" stroke="#37546a" stroke-width="2"/>':rect(x-w/2,y-h/2,w,h,clr,'#37546a',4,'class="block-shape" stroke-width="1.5"');
+ const label=particle?svgText(x,y-20,L[i]+' · '+f(r.m[i],2)+' kg','text-anchor="middle" class="block-label"'):svgText(x,y-6,L[i],'text-anchor="middle" class="block-label"')+svgText(x,y+14,f(r.m[i],2)+' kg','text-anchor="middle" font-size="13" fill="#223c52"');
+ const halo=active?rect(x-(particle?21:w/2+5),y-(particle?21:h/2+5),particle?42:w+10,particle?42:h+10,'none','#168267',5,'stroke-dasharray="5 3" stroke-width="2"'):'';
+ return '<g class="selectable" role="button" tabindex="0" data-block="'+i+'" aria-label="'+t('block')+' '+L[i]+'">'+halo+markup+label+'</g>';
+}
+function scenePositions(r){
+ if(horizontal()){
+   const gap=scenario==='contact'?0:35,w=75,c=360+qpos*p().dir*56,start=c-(r.m.length-1)*(w+gap)/2;
+   return {pts:r.m.map((_,i)=>[start+i*(w+gap),210]),w,h:58};
+ }
+ if(view==='unwrapped')return {pts:[[278+qpos*48,190],[440+qpos*48,190]],w:76,h:58};
+ if(scenario==='atwood')return {pts:[[298,220-qpos*49],[422,220+qpos*49]],w:70,h:44};
+ return {pts:[[255+qpos*46,148],[591,240+qpos*46]],w:74,h:56};
+}
+function accelInset(r){
+ const hide=isHidden(), a=r.a, sz=clamp(Math.abs(a)*5,0,43), len=Math.abs(a)>EPS?Math.max(26,sz):0, sign=Math.sign(a); let html=rect(13,12,190,103,'#f1eafa','#c7a9e2',8);
+ html+=svgText(24,30,t('acceleration'),'font-size="13" font-weight="750" fill="#63208e"')+svgText(24,47,hide?'? m/s²':f(Math.abs(a))+' m/s²','font-size="18" font-weight="750" fill="#7024a8"');
+ if(hide)return html+svgText(24,79,t('hidden'),'font-size="11" fill="#7024a8"');
+ if(Math.abs(a)<EPS)return html+svgText(24,79,'a = 0','font-size="14" fill="#7024a8" font-weight="650"');
+ if(horizontal()||view==='unwrapped'){
+ let dx=sign*(horizontal()?p().dir:1);html+=arrow(dx>0?68:142,78,dx,0,Math.max(20,len),COLORS.accel,4)+svgText(23,101,horizontal()?(a<0?(p().dir===1?t('leftWord'):t('rightWord')):(p().dir===1?t('rightWord'):t('leftWord'))):t('alongPath'),'font-size="11" fill="#63208e"');
+ }else if(scenario==='atwood'){
+  const d1=-sign,d2=sign;html+=arrow(60,75-d1*len/2,0,d1,len,COLORS.accel,3.5)+arrow(141,75-d2*len/2,0,d2,len,COLORS.accel,3.5)+svgText(43,100,'A','font-size="12" fill="#63208e"')+svgText(124,100,'B','font-size="12" fill="#63208e"');
+ }else{
+  html+=arrow(43,76,sign,0,Math.max(20,len),COLORS.accel,3.5)+arrow(140,75-sign*len/2,0,sign,len,COLORS.accel,3.5)+svgText(43,101,'A','font-size="12" fill="#63208e"')+svgText(125,101,'B','font-size="12" fill="#63208e"');
+ }
+ return html;
+}
+function renderScene(r){
+ const {pts,w,h}=scenePositions(r), particle=view==='particle', unwrapped=view==='unwrapped', show=!isHidden()&&showForces;
+ let s='<title>'+t(scenario)+'</title>'+accelInset(r);
+ const coord=horizontal()?t('coordinateH'):scenario==='atwood'?t('coordinateA'):t('coordinateM');
+ s+=svgText(707,23,unwrapped?t('pathPositive')+' →':coord,'text-anchor="end" font-size="13" font-weight="650" fill="#526779"');
+ if(horizontal()){
+   if(!particle){
+    s+=rect(24,239,672,13,'#d7e0e6','#8ca1b0',1);
+    for(let j=25;j<696;j+=16)s+=line(j,252,j-8,261,'#b0bec8',1);
+    s+=svgText(35,279,scenario==='contact'?t('table'):t('table'),'class="small"');
+   }else s+=line(35,239,685,239,'#94a7b6',1.5,'stroke-dasharray="5 5"');
+   if(scenario==='connected')for(let i=0;i<pts.length-1;i++)s+=line(pts[i][0]+(particle?12:w/2),pts[i][1],pts[i+1][0]-(particle?12:w/2),pts[i+1][1],'#506374',3,particle?'stroke-dasharray="6 4"':'');
+   pts.forEach(([x,y],i)=>s+=block(x,y,i,r,particle,w,h));
+   // A neutral schematic applied-force direction is part of the apparatus, not a calculated result.
+   const i=r.driver,[x,y]=pts[i],dx=p().dir;
+   if(show){
+     const maxForce=Math.max(...r.weights,...r.normals,p().F,1), len=p().F/maxForce*80;
+     const anchor=x+(scenario==='contact'?-dx:dx)*(particle?17:w/2+7), base=scenario==='contact'?anchor-dx*len:anchor;
+     s+=arrow(base,y,dx,0,len,COLORS.applied,3);
+     if(p().F>EPS){const labelSide=scenario==='contact'?-dx:dx;const labelX=clamp(anchor+labelSide*(len+10),110,610);s+=svgText(labelX,y-12,'Fp'+(showValues?' '+f(p().F)+' N':''),'text-anchor="'+(labelSide>0?'start':'end')+'" class="vector-label" font-size="12" fill="'+COLORS.applied+'"');}
+   }
+ }else if(unwrapped){
+   s+=svgText(360,136,t('unwrapped'),'text-anchor="middle" class="diagram-title" font-size="12"');
+   s+=line(pts[0][0]+w/2,pts[0][1],pts[1][0]-w/2,pts[1][1],'#506374',3);
+   s+=line(60,240,660,240,'#8da3b3',1.3,'stroke-dasharray="6 4"');
+   s+=arrow(587,240,1,0,66,'#526779',1.8)+svgText(650,259,'+q','font-size="14" fill="#526779" text-anchor="end"');
+   pts.forEach(([x,y],i)=>s+=block(x,y,i,r,false,w,h));
+   if(show){
+    const magA=scenario==='atwood'?r.weights[0]:Math.abs(r.frictions[0]),magB=r.weights[1],scale=75/Math.max(magA,magB,r.T,1e-9);
+    const [a,b]=pts, da=scenario==='atwood'?-1:-Math.sign(r.frictions[0]);
+    if(selection.includes(0)&&magA>EPS){
+     s+=arrow(a[0]-w/2-5,a[1],da,0,magA*scale,COLORS[scenario==='atwood'?'gravity':'friction']);
+     s+=svgText(a[0]-w/2-5+da*magA*scale/2,a[1]-12,(scenario==='atwood'?'FgA':'FfA')+(showValues?' = '+f(magA)+' N':''),'text-anchor="middle" class="vector-label" font-size="12" fill="'+COLORS[scenario==='atwood'?'gravity':'friction']+'"');
+    }
+    if(selection.includes(1)&&magB>EPS){
+     s+=arrow(b[0]+w/2+5,b[1],1,0,magB*scale,COLORS.gravity);
+     s+=svgText(b[0]+w/2+5+magB*scale/2,b[1]-12,'FgB'+(showValues?' = '+f(magB)+' N':''),'text-anchor="middle" class="vector-label" font-size="12" fill="'+COLORS.gravity+'"');
+    }
+    if(selection.length===1&&r.T>EPS){
+     const i=selection[0],dx=i===0?1:-1,x=pts[i][0]+dx*(w/2+3);
+     s+=arrow(x,pts[i][1],dx,0,r.T*scale,COLORS.tension)+svgText(x+dx*36,pts[i][1]+20,'T'+(showValues?' '+f(r.T)+' N':''),'text-anchor="middle" font-size="11" class="vector-label" fill="'+COLORS.tension+'"');
+    }
+   }
+ }else if(scenario==='atwood'){
+   const cx=360,cy=83,rad=62;
+   if(!particle){
+    s+=rect(250,7,220,8,'#cfdae2','#8298aa',1)+line(cx,15,cx,cy,'#475d70',4);
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="#dbe6ed" stroke="#718da1" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(rad-9)+'" fill="#f4f8fb" stroke="#a2b5c3"/><circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#506779"/>';
+    const angle=qpos/pulleyRadius;for(let j=0;j<6;j++){let theta=j*Math.PI/3+angle;s+=line(cx+13*Math.cos(theta),cy+13*Math.sin(theta),cx+44*Math.cos(theta),cy+44*Math.sin(theta),'#a3b4c1',2);}
+   }
+   s+='<path d="M298 '+(pts[0][1]-(particle?12:h/2))+' V83 A62 62 0 0 1 422 83 V'+(pts[1][1]-(particle?12:h/2))+'" fill="none" stroke="#445d70" stroke-width="3" '+(particle?'stroke-dasharray="6 4"':'')+'/>';
+   pts.forEach(([x,y],i)=>s+=block(x,y,i,r,particle,w,h));
+   if(!particle)s+=svgText(cx,cy+4,t('pulley'),'text-anchor="middle" class="small" font-size="11" paint-order="stroke" stroke="#f4f8fb" stroke-width="3"');
+   if(show){
+    const forceScale=42/Math.max(...r.weights,r.T,1e-9);
+    pts.forEach(([x,y],i)=>{
+     if(!selection.includes(i))return;
+     const side=i===0?-1:1, ax=x+side*(particle?44:54);
+     s+=line(x+side*(particle?12:w/2),y,ax,y,'#98a9b6',1,'stroke-dasharray="3 3"');
+     s+=arrow(ax,y,0,-1,r.T*forceScale,COLORS.tension,3)+arrow(ax,y,0,1,r.weights[i]*forceScale,COLORS.gravity,3);
+     if(r.T>EPS)s+=svgText(ax+side*8,y-r.T*forceScale-4,'T'+(showValues?' '+f(r.T)+' N':''),'text-anchor="'+(i===0?'end':'start')+'" class="vector-label" font-size="12" fill="'+COLORS.tension+'"');
+     s+=svgText(ax+side*8,Math.min(306,y+r.weights[i]*forceScale+13),'Fg'+(showValues?' '+f(r.weights[i])+' N':''),'text-anchor="'+(i===0?'end':'start')+'" class="vector-label" font-size="12" fill="'+COLORS.gravity+'"');
+    });
+   }
+ }else{
+   if(!particle){
+    s+=rect(72,176,463,12,'#d7e0e6','#8ca1b0',1)+rect(523,188,12,128,'#d7e0e6','#8ca1b0',1);
+    s+=line(530,188,561,178,'#708699',6)+'<circle cx="561" cy="178" r="30" fill="#dbe6ed" stroke="#718da1" stroke-width="2"/><circle cx="561" cy="178" r="5" fill="#506779"/>';
+    const ang=qpos/pulleyRadius;for(let j=0;j<4;j++){let th=j*Math.PI/2+ang;s+=line(561+8*Math.cos(th),178+8*Math.sin(th),561+23*Math.cos(th),178+23*Math.sin(th),'#a3b4c1',1.6);}
+   }
+   s+='<path d="M'+(pts[0][0]+(particle?12:w/2))+' 148 H561 A30 30 0 0 1 591 178 V'+(pts[1][1]-(particle?12:h/2))+'" fill="none" stroke="#445d70" stroke-width="3" '+(particle?'stroke-dasharray="6 4"':'')+'/>';
+   pts.forEach(([x,y],i)=>s+=block(x,y,i,r,particle,w,h));
+ }
+ s+=svgText(13,315,t('selectHint'),'font-size="12" fill="#526779"');
+ $('sceneSvg').innerHTML=s;
+ $('sceneSvg').querySelectorAll('[data-block]').forEach(g=>{g.addEventListener('click',()=>selectBlock(+g.dataset.block));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectBlock(+g.dataset.block)}});});
+}
+function renderFBD(r){
+ let o='<title>'+t('forceDiagram')+'</title>';
+ const mSel=sum(selection.map(i=>r.m[i])), isPath=pulley()&&selection.length>1;
+ const label=selection.length===p().n?t('all'):selection.map(i=>L[i]).join(' + ');
+ o+=svgText(12,17,isPath?t('pathForce'):t('physicalForce'),'font-size="12" font-weight="650" fill="#526779"')+svgText(448,17,label+' · '+f(mSel)+' kg','font-size="12" text-anchor="end" font-weight="650" fill="#526779"');
+ const F=forceList(r,selection), net=selectedResultant(F),
+       max=Math.max(1e-9,net.mag,...F.map(v=>v.mag)), scale=76/max;
+ const cx=230,cy=125;
+ o+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#172f45" stroke="#fff" stroke-width="1"/>';
+ if(isHidden())o+=svgText(230,215,t('hidden'),'text-anchor="middle" class="small"');
+ else if(!showForces)o+=svgText(230,215,t('vectorsOff'),'text-anchor="middle" class="small"');
+ else{
+   const groups={};
+   F.forEach(v=>{let k=v.dx+','+v.dy;(groups[k]??=[]).push(v)});
+   Object.values(groups).forEach(group=>group.forEach((v,i)=>{
+     let offset=(i-(group.length-1)/2)*28, dx=v.dx,dy=v.dy;
+     let x=cx+(dy?offset:0),y=cy+(dx?offset:0), len=v.mag*scale;
+     // parallel vectors displaced slightly for readability; the thin guide indicates common origin.
+     if(offset!==0)o+=line(cx,cy,x,y,'#aabcc9',1,'stroke-dasharray="2 2"');
+     const c=COLORS[v.kind];o+=arrow(x,y,dx,dy,len,c,3);
+     let lbl=v.label+(showValues?' '+f(v.mag)+' N':''), tx=x+dx*(len+8)+(dy?12:0),ty=y+dy*(len+9)+(dx?-7:4);
+     if(dy===-1)ty=Math.max(36,ty);if(dy===1)ty=Math.min(226,ty);
+     o+=svgText(tx,ty,lbl,'text-anchor="'+(dx===-1?'end':'start')+'" font-size="12" class="vector-label" fill="'+c+'"');
+   }));
+   if(!F.length)o+=svgText(230,215,t('noForce'),'text-anchor="middle" class="small"');
+ }
+ $('fbdSvg').innerHTML=o;
+ renderNet(net,scale,isPath);
+ $('selectedNote').textContent=(isPath?t('pathOnly')+' '+t('netPathDistinction')+' ':selection.length===1?t('individualNote')+' ':t('groupNote')+' ')+t('scale');
+ let m=new Map();F.forEach(v=>m.set(v.kind,t(v.kind==='contact'?'contactForce':v.kind==='applied'?'appliedForce':v.kind)));
+ $('legend').innerHTML=isHidden()||!showForces?'':Array.from(m).map(([k,name])=>'<span><span class="dot" style="background:'+COLORS[k]+'"></span>'+name+'</span>').join('');
+}
+function renderNet(net,scale,isPath){
+ const hide=isHidden(),on=showForces&&!hide, color=COLORS.net, title=t(isPath?'netPathVector':'netVector'), mag=net.mag;
+ let o='<title>'+title+'</title>';
+ o+=svgText(185,23,title,'font-size="14" font-weight="750" fill="'+color+'"');
+ if(!on){
+  o+='<circle cx="92" cy="52" r="5" fill="#b6c5d1"/>';
+  o+=svgText(185,48,hide?t('hidden'):t('vectorsOff'),'class="small"');
+ }else{
+  const dx=mag>EPS?net.x/mag:0,dy=mag>EPS?net.y/mag:0;
+  const len=mag*scale;
+  // Position the origin so a full-scale vertical arrow fits in the compact strip.
+  const cx=92,cy=52-dy*len/2;
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="'+color+'"/>';
+  if(mag>EPS)o+=arrow(cx,cy,dx,dy,len,color,4);
+  const direction=mag<=EPS?t('netZero'):isPath?t(dx>0?'positiveQ':'negativeQ'):Math.abs(dx)>Math.abs(dy)?t(dx>0?'rightWord':'leftWord'):t(dy>0?'down':'up');
+  const symbol=isPath?'ΣFq':'|ΣF|';
+  const value=isPath?signed(net.x):f(mag);
+  o+=svgText(185,51,showValues?symbol+' = '+value+' N':symbol,'font-size="18" font-weight="750" fill="'+color+'"');
+  o+=svgText(185,70,direction,'font-size="12" fill="#526779"');
+  // shorter bilingual wording fits the prescribed 460-wide diagram panel.
+  const note= isPath?(language==='vi'?'Cùng tỉ lệ lực · Dọc dây trải thẳng':'Same scale · Unwrapped rope coordinate'):(language==='vi'?'Cùng tỉ lệ lực · Không phải lực bổ sung':'Same scale · Not an additional force');
+  o+=svgText(185,92,note,'font-size="10.5" fill="#526779"');
+ }
+ $('netSvg').innerHTML=o;
+}
+function renderForceTable(r){
+ if(isHidden()){$('forceTable').innerHTML='<div class="predict-box">'+t('predictPrompt')+'</div>';return}
+ let rows=r.m.map((m,i)=>'<tr><td><strong style="color:#263d50">'+L[i]+'</strong></td><td>'+f(r.weights[i])+'</td><td>'+f(r.normals[i])+'</td><td>'+f(Math.abs(r.frictions[i]))+'</td><td>'+signed(m*r.a)+'</td></tr>').join('');
+ let pairs=r.interactions.map(c=>'<span class="pill" style="color:'+COLORS[scenario==='contact'?'contact':'tension']+'">'+(scenario==='contact'?'F':'T')+L[c.i]+L[c.j]+' = '+f(c.mag)+' N</span>').join(' ');
+ let selM=sum(selection.map(i=>r.m[i])), selNet=selM*r.a;
+ $('forceTable').innerHTML='<div class="table-scroll"><table aria-label="'+t('tableHeading')+'"><thead><tr><th>'+t('block')+'</th><th title="'+t('weight')+'">Fg (N)</th><th title="'+t('normal')+'">FN (N)</th><th title="'+t('friction')+'">Ff (N)</th><th title="'+t('netBlock')+'">ΣFq (N)</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="row" style="margin-top:7px">'+pairs+'</div><div class="hint">'+t('selectedMass')+': '+f(selM)+' kg · '+t('netSelected')+': '+signed(selNet)+' N. '+t('signNote')+'</div>';
+}
+function metric(label,value,sub='',cls=''){return '<div class="metric '+cls+'"><div class="label">'+label+'</div><div class="value">'+value+'</div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>'}
+function renderMetrics(r){
+ const hidden=isHidden(),val=(v,u,n=2)=>hidden?'?':f(v,n)+' '+u;
+ let out=metric(t('acceleration'),val(Math.abs(r.a),'m/s²'),hidden?'':(Math.abs(r.a)<EPS?t('zero'):signed(r.a)+' '+(pulley()?t('alongPath'):t('alongDrive'))),'acc');
+ out+=metric(t('massTotal'),f(r.M)+' kg');
+ out+=metric(t('net'),hidden?'?':signed(r.M*r.a)+' N');
+ if(pulley())out+=metric(t('tension'),val(r.T,'N'))+metric(t('supportForce'),val(r.S,'N'));
+ else if(r.interactions.length===1)out+=metric(t(scenario==='contact'?'contactForce':'tension'),val(r.interactions[0].mag,'N'));
+ $('metrics').style.gridTemplateColumns='repeat('+ (pulley()?5:r.interactions.length===1?4:3)+',minmax(0,1fr))';
+ // On mobile and small panels compact to three columns; intrinsic widths prevent cramping.
+ $('metrics').style.gridTemplateColumns='repeat(auto-fit,minmax(102px,1fr))';
+ $('metrics').innerHTML=out;
+ let note=hidden?t('pred'+({contact:'Contact',connected:'Connected',atwood:'Atwood',modified:'Modified'}[scenario])):scenario==='atwood'?(Math.abs(r.a)<EPS?t('atwoodBalanced'):t('atwoodText')):r.staticEq?t('staticText')+(horizontal()?' '+t('staticHorizontal'):''):p().mode==='frictionless'?t('frictionlessText'):r.a<-EPS?t('slidingText'):t('movingText');
+ $('motionHint').textContent=note;$('motionHint').className='boxnote'+(!hidden&&r.staticEq&&scenario!=='atwood'?' warn':'');
+}
+function angularKinematics(r){
+ return {omega:velocity/pulleyRadius,alpha:r.a/pulleyRadius,theta:qpos/pulleyRadius};
+}
+function curvedIndicator(value,color){
+ const s=Math.sign(value);
+ if(Math.abs(value)<EPS)return '<svg class="rot-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#f1f5f8" stroke="#bccbd7" stroke-width="2"/><circle cx="24" cy="24" r="3.5" fill="#8599aa"/></svg>';
+ // Arrow arc indicates rotational direction only. Numeric readout carries magnitude.
+ const cx=24,cy=24,rad=15,start=-Math.PI/2,end=start+s*1.48*Math.PI;
+ const x=cx+rad*Math.cos(end),y=cy+rad*Math.sin(end),dx=-s*Math.sin(end),dy=s*Math.cos(end);
+ const bx=x-dx*7,by=y-dy*7;
+ return '<svg class="rot-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="#dce5ed" stroke-width="1.5"/><path d="M24 9 A15 15 0 1 '+(s>0?1:0)+' '+x+' '+y+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linecap="round"/><polygon points="'+x+','+y+' '+(bx-dy*4)+','+(by+dx*4)+' '+(bx+dy*4)+','+(by-dx*4)+'" fill="'+color+'"/></svg>';
+}
+function rotorSpokes(cx,cy,rad){
+ let spokes='';
+ for(let i=0;i<3;i++){
+  const th=i*2*Math.PI/3;
+  spokes+=line(cx,cy,cx+rad*Math.cos(th),cy+rad*Math.sin(th),'#93aabb',1.6);
+ }
+ spokes+='<circle cx="'+(cx+rad*.74)+'" cy="'+cy+'" r="3" fill="#627e92"/>';
+ return '<g id="pulleyRotor" transform="rotate('+(qpos/pulleyRadius*180/Math.PI)+' '+cx+' '+cy+')">'+spokes+'</g>';
+}
+function renderRotation(r){
+ if(!pulley())return;
+ const hide=isHidden(),k=angularKinematics(r),rotor=$('pulleyRotor');
+ if(rotor)rotor.setAttribute('transform','rotate('+(k.theta*180/Math.PI)+' 260 '+(scenario==='atwood'?115:110)+')');
+ const cell=(label,val,unit,zero,color)=>{
+  const direction=hide?t('hidden'):Math.abs(val)<EPS?t(zero):t(val>0?'cw':'ccw');
+  return '<div class="rot-metric">'+curvedIndicator(hide?0:val,color)+'<div><div class="label">'+t(label)+'</div><div class="value" style="color:'+color+'">'+(hide?'?':f(Math.abs(val)))+' '+unit+'</div><div class="sub">'+direction+'</div></div></div>';
+ };
+ $('rotationReadouts').innerHTML=cell('omegaLabel',k.omega,'rad/s','omegaZero',COLORS.omega)+cell('alphaLabel',k.alpha,'rad/s²','alphaZero',COLORS.accel);
+ let key=hide?'rotationHidden':ended?'rotationLimit':running?'rotationRunning':motionState==='motionPause'?'rotationPaused':motionState==='motionStop'||motionState==='stationary'||r.staticEq?'rotationStopped':'rotationReady';
+ $('rotationState').textContent=t(key);
+}
+function renderPulley(r){
+ $('supportSection').hidden=!pulley();if(!pulley())return;
+ const hidden=isHidden(),at=scenario==='atwood',on=showForces&&!hidden;
+ let s='<title>'+t('pulleyFBD')+'</title>';
+ if(at){
+  let cx=260,cy=115;
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="34" fill="#dfeaf1" stroke="#7b96a7" stroke-width="2"/>'+rotorSpokes(cx,cy,28)+'<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#40576b"/>';
+  if(on){const scale=76/Math.max(r.S,r.T,.0001);
+   s+=arrow(cx,cy,0,-1,r.S*scale,COLORS.support,4);
+   s+=svgText(cx+11,Math.max(24,cy-r.S*scale+4),'Fs'+(showValues?' = '+f(r.S)+' N':''),'font-size="13" class="vector-label" fill="'+COLORS.support+'"');
+   [-34,34].forEach(dx=>{s+=arrow(cx+dx,cy,0,1,r.T*scale,COLORS.tension,3.5)+svgText(cx+dx+(dx<0?-5:5),cy+r.T*scale+19,'T'+(showValues?' '+f(r.T)+' N':''),'font-size="12" text-anchor="'+(dx<0?'end':'start')+'" class="vector-label" fill="'+COLORS.tension+'"')});
+  }
+ }else{
+  let cx=260,cy=110;
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="31" fill="#dfeaf1" stroke="#7b96a7" stroke-width="2"/>'+rotorSpokes(cx,cy,25)+'<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#40576b"/>';
+  if(on){
+   let scale=74/Math.max(r.S,r.T,.0001);
+   s+=arrow(cx,cy-31,-1,0,r.T*scale,COLORS.tension,3.5)+svgText(cx-r.T*scale-7,cy-40,'T'+(showValues?' '+f(r.T)+' N':''),'text-anchor="end" font-size="12" class="vector-label" fill="'+COLORS.tension+'"');
+   s+=arrow(cx+31,cy,0,1,r.T*scale,COLORS.tension,3.5)+svgText(cx+41,cy+r.T*scale+5,'T'+(showValues?' '+f(r.T)+' N':''),'font-size="12" class="vector-label" fill="'+COLORS.tension+'"');
+   const d=Math.SQRT1_2;s+=arrow(cx,cy,d,-d,r.S*scale,COLORS.support,4)+svgText(cx+d*r.S*scale+9,cy-d*r.S*scale+3,'Fs'+(showValues?' '+f(r.S)+' N':''),'font-size="13" class="vector-label" fill="'+COLORS.support+'"');
+  }
+ }
+ s+=svgText(260,207,hidden?t('hidden'):t('pulleyBalance'),'font-size="12" font-weight="650" fill="#526779" text-anchor="middle"');
+ $('pulleySvg').innerHTML=s;renderRotation(r);$('pulleyNote').textContent=hidden?t('predictPrompt'):at?t('pulleyExplanation'):t('modifiedPulley');
+ $('comparisonTitle').textContent=t(at?'atwoodSupport':'modifiedSupport');
+ if(hidden){$('comparisonBody').innerHTML='<div class="predict-box">'+t('pred'+(at?'Atwood':'Modified'))+'</div>';return;}
+ if(at){
+  const weight=r.M*r.g;const bar=(label,n,col)=>'<div class="compare-label"><span>'+t(label)+'</span><b>'+f(n)+' N</b></div><div class="compare-bar"><div style="width:'+clamp(100*n/weight,0,100)+'%;background:'+col+'"></div></div>';
+  $('comparisonBody').innerHTML='<div style="margin-top:12px">'+bar('combinedWeight',weight,'#8c9daa')+bar('ceilingForce',r.S,COLORS.support)+'</div><div class="metric"><div class="label">'+t('difference')+'</div><div class="value">'+f(weight-r.S)+' N</div></div><p class="hint">'+t('cmExplanation')+' '+t('cmAccel')+': '+f(r.cm)+' m/s².</p>';
+ }else{
+  $('comparisonBody').innerHTML='<div class="result-strip">'+metric(t('horizontalComponent'),f(r.T)+' N')+metric(t('verticalComponent'),f(r.T)+' N')+metric(t('resultant'),f(r.S)+' N')+'</div><p class="hint">'+t('notWeight')+'</p>';
+ }
+}
+function renderSolution(r){
+ if(isHidden()){$('solution').innerHTML='<div class="predict-box">'+t('predictPrompt')+'</div>';return}
+ const h=horizontal(),at=scenario==='atwood',m=r.m,fr=r.frictions,tag=(x)=>'<div class="mathline">'+x+'</div>';
+ const heading=(x)=>'<h3>'+t(x)+'</h3>';
+ let o=heading('step1')+'<p>'+ (at?t('coordinateA'):h?t('coordinateH'):t('coordinateM'))+'</p>'+tag('M = '+m.map(x=>f(x)).join(' + ')+' = '+f(r.M)+' kg');
+ if(h)o+=tag('Fp = '+f(r.drive)+' N');
+ else if(at)o+=tag('FgB − FgA = ('+f(m[1])+' − '+f(m[0])+')('+f(r.g)+') = '+signed(r.drive)+' N');
+ else o+=tag('FgB = mB g = '+f(m[1])+' × '+f(r.g)+' = '+f(r.drive)+' N');
+ if(!at){
+  o+=tag('Ff,max = μ × N = '+f(r.mu,3)+' × '+f(h?r.M*r.g:m[0]*r.g)+' = '+f(r.maxF)+' N');
+  o+=tag((r.staticEq?'Ff,s':'Ff,k')+' = '+f(Math.abs(r.friction))+' N');
+  if(r.staticEq)o+='<p>'+t('staticText')+(h?' '+t('staticHorizontal'):'')+'</p>';
+ }
+ o+=heading('step2')+tag('ΣFq = '+signed(r.drive)+' − ('+signed(r.friction)+') = '+signed(r.a*r.M)+' N')+tag('a = ΣFq / M = ('+signed(r.a*r.M)+') / '+f(r.M)+' = '+signed(r.a)+' m/s²');
+ o+=heading('step3');
+ if(h){
+  const driver=r.driver; r.interactions.forEach(v=>{const passive=driver===0?m.slice(v.i+1):m.slice(0,v.i+1),mass=sum(passive),Ffr=r.friction/r.M*mass;
+   const sym=(scenario==='contact'?'F':'T')+L[v.i]+L[v.j];
+   o+=tag(sym+' − Ff,sub = Msub a')+tag(sym+' = '+f(mass)+' × ('+signed(r.a)+') + '+f(Ffr)+' = '+f(v.mag)+' N');
+  });
+ }else if(at)o+=tag('A: T − mA g = mA a → T = mA(g + a)')+tag('T = '+f(m[0])+' × ('+f(r.g)+' + ('+signed(r.a)+')) = '+f(r.T)+' N')+tag('B: mB g − T = mB a');
+ else o+=tag('A: T − Ff,A = mA a → T = mA a + Ff,A')+tag('T = '+f(m[0])+' × ('+signed(r.a)+') + '+f(fr[0])+' = '+f(r.T)+' N')+tag('B: mB g − T = mB a');
+ const selM=sum(selection.map(i=>m[i]));
+ o+=tag(t('selected')+': M = '+f(selM)+' kg; ΣFq = M a = '+signed(selM*r.a)+' N');
+ if(!h&&selection.length>1){
+  const fx=at?0:m[0]*r.a,fy=at?(m[1]-m[0])*r.a:m[1]*r.a;
+  o+=heading('physicalResult')+'<p>'+t('physicalResultNote')+'</p>'+
+  tag('ΣFx = '+signed(fx)+' N ('+t('rightWord')+' +); ΣFy = '+signed(fy)+' N ('+t('down')+' +)')+
+  tag('|ΣF| = '+f(Math.hypot(fx,fy))+' N');
+ }
+ if(!h){
+  o+=heading('step4');
+  if(at)o+=tag('Fs − 2T = 0 → Fs = 2('+f(r.T)+') = '+f(r.S)+' N')+tag('Mg = '+f(r.M*r.g)+' N; Mg − Fs = '+f(r.M*r.g-r.S)+' N')+tag('aCM = (mB − mA)a / M = '+f(r.cm)+' m/s²')+tag('Fs = Mg − M aCM = '+f(r.S)+' N');
+  else o+=tag('Fs,x = T; Fs,y = T')+tag('Fs = √(T² + T²) = √2 × '+f(r.T)+' = '+f(r.S)+' N');
+  // Angular acceleration depends on the no-slip constraint, not on an unbalanced torque in the massless model.
+  o+=heading('rotationMath')+tag('R = '+f(pulleyRadius)+' m; α = a/R = ('+signed(r.a)+') / '+f(pulleyRadius)+' = '+signed(r.a/pulleyRadius)+' rad/s²')+
+  tag('ω = v/R; θ = q/R')+'<p>'+t('rotationTorque')+'</p>';
+ }
+ $('solution').innerHTML=o;
+}
+function renderMotion(r){
+ const state=motionState==='motionReady'&&r.staticEq?'stationary':motionState;
+ $('motionStatus').innerHTML='<strong>'+t(state)+'</strong>'+(isHidden()?'':' · '+t('speed')+' '+f(Math.abs(velocity))+' m/s · '+t('time')+' '+f(simTime)+' s');
+ $('run').disabled=running||ended;$('pause').disabled=!running;
+}
+function renderAll(rebuild=false){
+ if(rebuild){buildControls();systemOptions();}
+ const r=result();
+ document.documentElement.lang=language;
+ $('lang').value=language;document.title=t('title')+' V1.1';$('sceneSvg').setAttribute('aria-label',t('apparatus'));$('fbdSvg').setAttribute('aria-label',t('forceDiagram'));$('pulleySvg').setAttribute('aria-label',t('pulleyFBD'));$('netSvg').setAttribute('aria-label',t('netVector'));$('pulleyRadius').setAttribute('aria-label',t('radiusLabel'));
+ $('pulleyRadius').innerHTML=[.05,.10,.20,.30,.50].map(v=>'<option value="'+v+'">'+f(v)+' m</option>').join('');$('pulleyRadius').value=String(pulleyRadius);
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-i-title]').forEach(e=>e.title=t(e.dataset.iTitle));
+ $('tabs').innerHTML=Object.keys(presets).map(k=>'<button data-scenario="'+k+'" class="'+(k===scenario?'active':'')+'" aria-pressed="'+(k===scenario)+'">'+t(k)+'<small>'+t('q')+' #'+presets[k].q+'</small></button>').join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>switchScenario(b.dataset.scenario));
+ $('viewBtns').innerHTML=[['apparatus','apparatusView'],['particle','particleView'],...(pulley()?[['unwrapped','unwrapView']]:[])].map(([k,label])=>'<button data-view="'+k+'" aria-pressed="'+(view===k)+'">'+t(label)+'</button>').join('');
+ $('viewBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.view;renderAll(false);});
+ $('reveal').classList.toggle('hidden',!prediction);$('reveal').textContent=t(revealed?'hideAgain':'reveal');
+ $('vectors').checked=showForces;$('values').checked=showValues;$('predict').checked=prediction;
+ $('reverseOrder').hidden=!horizontal();$('balanced').hidden=horizontal()&&p().n===3; 
+ $('presetNote').textContent=p().example&&!isHidden()?t('worksheet'+p().q):p().example&&isHidden()?t('worksheetHint'):t('worksheetHint');
+ if(p().mode==='sliding'&&scenario!=='atwood')$('presetNote').textContent+=' '+t('restExample');
+ renderScene(r);renderFBD(r);renderMetrics(r);renderForceTable(r);renderPulley(r);renderSolution(r);renderMotion(r);
+ $('guideContent').innerHTML=Array.from({length:7},(_,i)=>'<p>'+t('guide'+(i+1))+'</p>').join('');
+ syncInputs();
+}
+function motionBounds(){
+ if(horizontal())return [-2.0,2.0];
+ if(scenario==='atwood')return [-1.0,1.0];
+ return [0,1.0];
+}
+function step(timestamp){
+ if(!running)return;
+ if(!lastFrame){lastFrame=timestamp;frameId=requestAnimationFrame(step);return;}
+ const dt=Math.min((timestamp-lastFrame)/1000,.05)*.52;lastFrame=timestamp;
+ let r=result(),a=r.a;
+ if(r.staticEq||Math.abs(a)<EPS&&Math.abs(velocity)<EPS){running=false;motionState='stationary';renderAll(false);return}
+ let dtUse=dt,newV=velocity+a*dt, stopNow=false;
+ if(scenario!=='atwood'&&velocity>EPS&&newV<=0&&a<0){dtUse=velocity/(-a);newV=0;stopNow=true;}
+ const [low,high]=motionBounds(),q0=qpos,v0=velocity;
+ let qNext=q0+v0*dtUse+.5*a*dtUse*dtUse;
+ if(qNext<=low||qNext>=high){
+  // Integrate exactly to the screen limit rather than keeping an overshot velocity.
+  const limit=qNext<=low?low:high;let lo=0,hi=dtUse;
+  for(let j=0;j<32;j++){const mid=(lo+hi)/2,qm=q0+v0*mid+.5*a*mid*mid;if((limit===high&&qm<limit)||(limit===low&&qm>limit))lo=mid;else hi=mid;}
+  dtUse=(lo+hi)/2;qpos=limit;velocity=v0+a*dtUse;simTime+=dtUse;
+  running=false;ended=true;motionState='end';renderAll(false);return;
+ }
+ qpos=qNext;velocity=newV;simTime+=dtUse;
+ if(stopNow){stopped=true;running=false;motionState='motionStop';renderAll(false);return;}
+ renderScene(r);renderMotion(r);renderRotation(r);frameId=requestAnimationFrame(step);
+}
+$('run').onclick=()=>{if(running||ended)return;const r=result();if(r.staticEq||Math.abs(r.a)<EPS&&Math.abs(velocity)<EPS){motionState='stationary';renderAll(false);return;}running=true;motionState='motionRun';lastFrame=0;renderMotion(r);renderRotation(r);frameId=requestAnimationFrame(step)};
+$('pause').onclick=()=>{cancelAnimationFrame(frameId);running=false;motionState='motionPause';lastFrame=0;renderMotion(result());renderRotation(result())};
+$('reset').onclick=()=>resetMotion();
+$('pulleyRadius').onchange=e=>{const R=Number(e.target.value);if([.05,.10,.20,.30,.50].includes(R)){pulleyRadius=R;if(prediction)revealed=false;resetMotion();}};
+$('preset').onclick=usePreset;$('balanced').onclick=balanced;$('reverseOrder').onclick=reverseOrder;
+$('lock').onchange=e=>{p().locked=e.target.checked;syncInputs()};
+$('vectors').onchange=e=>{showForces=e.target.checked;renderAll(false)};
+$('values').onchange=e=>{showValues=e.target.checked;renderAll(false)};
+$('predict').onchange=e=>{prediction=e.target.checked;revealed=false;renderAll(false)};
+$('reveal').onclick=()=>{revealed=!revealed;renderAll(false)};
+$('systemSelect').onchange=e=>{selection=e.target.value.split(',').map(Number);renderAll(false)};
+$('lang').onchange=e=>{language=e.target.value;try{localStorage.setItem('mbsl_language',language)}catch(e){}renderAll(true)};
+resetMotion(false);renderAll(true);
+</script>
+</body></html>
