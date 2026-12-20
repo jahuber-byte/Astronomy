@@ -1,0 +1,1326 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stacked-Block Friction Laboratory V1.2.2</title><style>
+:root{--navy:#142b45;--blue:#1767a2;--sky:#edf6fc;--ink:#182c3e;--muted:#526779;--line:#cbd9e4;--page:#f1f5f8;--card:#fff;--gravity:#b91c34;--normal:#087f5b;--friction:#ad4f12;--tension:#175bb5;--contact:#9b4a0a;--applied:#087d8c;--accel:#7024a8;--support:#087f5b;--a:#b5d8f8;--b:#a8e6cd;--c:#ffddb0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--page);color:var(--ink)}button,input,select{font:inherit}button,select,input[type=number]{border:1px solid #a9becf;border-radius:7px;color:var(--ink);background:white;padding:7px 10px}button{cursor:pointer;font-weight:650}button:hover{background:#e7f3fc}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #5ba6dd;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:#1767a2;border-color:#1767a2;color:white}button.primary:hover{background:#125586}button.active,button[aria-pressed=true]{background:#d9edfc;border-color:#1767a2;color:#0d527e;box-shadow:inset 0 -2px 0 #1767a2}input[type=range]{width:100%;accent-color:#1767a2;cursor:pointer;margin:4px 0 0}input[type=checkbox]{accent-color:#1767a2;width:17px;height:17px;margin:0 4px 0 0;vertical-align:middle}input[type=number]{width:76px;padding:4px 6px}header{background:var(--navy);color:white;padding:13px max(16px,calc((100vw - 1480px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.4px}header p{margin:4px 0 0;color:#c6dce9;font-size:12px}header .version{font-size:12px;color:#b8d6ea;font-weight:500;margin-left:6px;white-space:nowrap}header select{background:#284762;color:white;border-color:#587b96}main{max-width:1480px;margin:auto;padding:12px 16px 24px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}.tabs button{text-align:left;min-height:49px;font-size:14px;border-color:#c7d6df;padding:7px 12px}.tabs button.active{background:var(--navy);border-color:var(--navy);color:white;box-shadow:none}.tabs small{display:block;font-weight:500;font-size:11px;opacity:.8}.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px #142b4508}.params{padding:10px 12px;margin-bottom:10px}.bar,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bar{justify-content:space-between;gap:10px}.bar h2,.panel h2{margin:0;font-size:16px;letter-spacing:-.15px}.mini{font-size:12px;color:var(--muted)}.parameters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:9px}.param{border:1px solid #dce6ec;border-radius:8px;padding:7px 9px;background:#f8fafc;min-width:0}.param label{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:12px;font-weight:700}.param .unit{font-size:11px;color:var(--muted)}.param select{width:100%;margin-top:5px;padding:5px 6px;font-size:13px}.param input[type=number]{font-variant-numeric:tabular-nums;width:65px}.switches{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:8px;font-size:13px}.switches label{cursor:pointer}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}.lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:start}.scene,.forces{padding:10px 12px;min-width:0}.scene-head{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}.seg{display:flex;gap:3px;flex-wrap:wrap}.seg button{font-size:12px;padding:5px 9px}.svgwrap{background:linear-gradient(#f7fbfd,#fff);border:1px solid #d9e5ed;border-radius:9px;overflow:hidden;margin-top:7px}.svgwrap svg{width:100%;display:block;height:auto}.scene .svgwrap svg{aspect-ratio:720/328}.force-wrap svg{aspect-ratio:460/244}.scene-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:8px}.status{color:var(--muted);font-size:12px;flex:1;text-align:right}.status strong{color:var(--ink)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}.metric{border:1px solid #dce6ed;background:#f8fafc;border-radius:7px;padding:7px 8px;min-width:0}.metric .label{font-size:11px;color:var(--muted);font-weight:650}.metric .value{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:3px;white-space:normal}.metric .sub{font-size:11px;color:var(--muted)}.metric.acc .value{color:var(--accel)}.select-system{display:flex;align-items:center;gap:6px;font-size:12px}.select-system select{max-width:200px;padding:4px 7px;font-size:13px}.force-legend{display:flex;flex-wrap:wrap;gap:4px 13px;font-size:12px;margin-top:6px;color:var(--muted)}.force-legend span{white-space:nowrap}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.boxnote{background:#eaf4fa;border-left:4px solid #3d8bc1;padding:8px 10px;font-size:12px;border-radius:5px;margin-top:8px}.warn{background:#fff4da;border-color:#c98918}.support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start;margin-top:10px}.support .panel{padding:10px 12px}.compare-bar{height:16px;background:#e6edf2;border-radius:5px;overflow:hidden;margin:3px 0 8px}.compare-bar div{height:100%;border-radius:5px;transition:width .12s}.compare-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:650}.compare-label b{font-variant-numeric:tabular-nums}.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}details{padding:0 12px 10px}details summary{cursor:pointer;font-size:15px;font-weight:700;padding:11px 0 0}details p{margin:8px 0}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:9px;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid #e1e9ee;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#edf3f7;color:#425d70;font-size:12px}td strong{font-weight:750}.mathline{padding:6px 9px;background:#f4f8fb;border-left:3px solid #8ab4d1;border-radius:3px;font-family:system-ui,sans-serif;font-size:14px;overflow-wrap:anywhere;margin:4px 0}.solution h3{font-size:14px;margin:11px 0 4px}.hidden,[hidden]{display:none!important}.predict-box{border:1px dashed #87abc6;border-radius:8px;background:#f4f9fd;padding:12px;text-align:center;color:#365c77;margin-top:8px;font-size:14px}.polish{font-weight:650}.footnote{font-size:12px;color:var(--muted);margin:10px 0 0}svg text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;user-select:none}svg .selectable{cursor:pointer}svg .selectable:hover .block-shape{stroke:#1767a2;stroke-width:3}svg .vector-label{font-weight:750;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}svg .diagram-title{font-weight:700;fill:#40576b;font-size:13px}svg .small{font-size:12px;fill:#526779}svg .block-label{font-weight:750;fill:#18354b;font-size:14px}.pill{display:inline-block;border:1px solid #bcd0dd;border-radius:20px;background:#f1f6f9;padding:3px 8px;font-size:12px;font-weight:650;color:#456477}
+@media(max-width:980px){header{padding:12px 16px}.lab{grid-template-columns:1fr 1fr}.parameters{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.metric .value{font-size:16px}.scene-foot .status{text-align:left;flex-basis:100%}.bar .row{gap:5px}}@media(max-width:740px){main{padding:9px}.tabs{grid-template-columns:repeat(2,1fr)}header h1{font-size:18px}.lab,.support,.details{grid-template-columns:1fr}.parameters{grid-template-columns:repeat(2,minmax(0,1fr))}.scene .svgwrap svg{min-height:200px}.result-strip{grid-template-columns:repeat(3,1fr)}.status{text-align:left}.params .bar{align-items:start}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--stick:#cf243b;--slide:#159447;--net:#133d79}
+main{max-width:1440px}.tabs{grid-template-columns:repeat(3,1fr)}.tabs button{min-height:43px}
+header{padding-block:10px}.params{padding:8px 12px}.parameters{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}.param{padding:5px 7px}.param label{font-size:12px;min-height:25px}.param input[type=number]{width:64px}.param select{margin-top:0}.param input[type=range]{margin-top:2px;height:12px}.options{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}.options label{font-size:12px;font-weight:650;display:flex;gap:5px;align-items:center}.options select,.options input[type=number]{font-size:12px;padding:4px 6px}.switches{gap:10px;margin-top:7px}.scene .svgwrap svg{aspect-ratio:660/250}.force-wrap svg{aspect-ratio:520/220}.force-wrap #netSvg{aspect-ratio:520/85;border-top:1px solid #d9e5ed;background:#f7faff}.force-wrap #accSvg{aspect-ratio:520/100;border-top:1px solid #d9e5ed;background:#faf7fd}
+.scene-foot{margin-top:6px}.result-strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}.metric{padding:6px}.metric .value{font-size:17px}.metric .label{font-size:11px}
+.contact-key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:6px;align-items:center}.linekey{display:inline-block;width:24px;height:5px;border-radius:2px;margin-right:5px;vertical-align:middle}.state{border-radius:5px;padding:2px 6px;font-size:11px;font-weight:750}.state.stick{background:#fce8ec;color:#a7112c}.state.slide{background:#d9f5e5;color:#106a34}.interface-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}.interface{border:1px solid #dce6ed;background:#f8fafc;border-radius:8px;padding:8px;min-width:0}.interface.chosen{border:2px solid #1767a2;padding:7px}.interface .row{justify-content:space-between;gap:4px}.compare-bar{height:10px;margin:4px 0}.thresholds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}.thresholds .metric .value{font-size:15px}.thresholds button{font-size:11px;padding:3px 6px;margin-top:5px;width:100%}.support{grid-template-columns:1.25fr 1fr}.pair{font-size:13px}.challenge{margin-top:8px}.challenge select{width:100%}.challenge button{margin-top:6px}.status{font-size:12px}.mathline{font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.parameters{grid-template-columns:repeat(4,minmax(0,1fr))}.metric .value{font-size:14px}}
+@media(max-width:740px){.parameters{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:1fr}.tabs button{min-height:36px}.lab,.support,.details{grid-template-columns:1fr}.interface-grid{grid-template-columns:1fr}.thresholds{grid-template-columns:repeat(2,1fr)}.scene .svgwrap svg{min-height:0}.result-strip{grid-template-columns:repeat(2,1fr)}}
+
+/* V1.2.2: group coefficients by interface; generous, readable mathematical labels. */
+.parameters{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,2fr));align-items:stretch;gap:7px}
+.parameters .basic-param{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:8px}
+.parameters .basic-param label{font-size:13px;line-height:1.2;min-height:20px;display:block}
+.parameters .param-entry{display:flex;align-items:center;gap:5px;min-width:0}
+.parameters .param-entry input[type=range]{flex:1 1 30px;width:30px;min-width:20px;margin:0;height:18px}
+.parameters .param-entry input[type=number]{flex:0 0 60px;width:60px;min-width:0;font-size:15px;padding:3px 4px;line-height:1.35}
+.parameters .param-entry .unit{flex:none;font-size:12px}
+.parameters .friction-group{border:1px solid #afc8da;border-radius:9px;background:#f0f6fa;min-width:0;padding:6px 7px}
+.friction-group h3{margin:0 0 4px;font-size:14px;color:#193c58;line-height:1.2}
+.friction-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.parameters .mu-param{background:white;padding:5px 6px;min-width:0}
+.parameters .mu-param label{display:flex;align-items:center;justify-content:flex-start;gap:7px;line-height:1.15;margin:0 0 4px;min-height:25px;flex-wrap:wrap}
+.mu-symbol{font-size:23px;line-height:1;font-weight:750;white-space:nowrap;color:#173c57}
+.mu-symbol sub{font-size:0.72em;line-height:1;vertical-align:-.22em}
+.mu-word{font-size:13px;font-weight:700;color:#40576b}
+.parameters .basic-param .param-entry{margin-top:auto}
+.scene .svgwrap svg{aspect-ratio:660/250}
+@media(max-width:1150px){
+ .parameters{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .basic-param{grid-column:span 2}
+ .friction-group{grid-column:span 3}
+}
+@media(max-width:950px){.lab{grid-template-columns:1fr}}
+@media(max-width:740px){.parameters{grid-template-columns:repeat(6,minmax(0,1fr))}.basic-param{grid-column:span 2}.friction-group{grid-column:span 3}}
+@media(max-width:560px){
+ .parameters .basic-param{grid-column:span 3}
+ .parameters .basic-param.force-param{grid-column:1/-1}
+ .parameters .friction-group{grid-column:1/-1}
+ .scene .svgwrap svg{aspect-ratio:auto}
+}
+
+/* V1.2.2 visual and classroom usability */
+.mu-guidance{font-size:12px;color:#526779;min-height:17px;margin:5px 0 0}
+.mu-guidance.notice{color:#9a3412;font-weight:700}
+.scene-actions,.diagram-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.scene-actions button,.diagram-actions button,.help-btn{font-size:12px;padding:4px 8px}
+.scene-actions .seg{flex-wrap:wrap}
+.motion-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.motion-badge{border:1px solid #cbd9e4;padding:2px 7px;border-radius:20px;background:#f1f5f8;color:#445b70;font-weight:650}
+.motion-badge.moving{background:#e6f0fc;border-color:#aec8e5;color:#204e7f}
+.scale-control{display:flex;align-items:center;gap:4px;font-size:12px;color:#40576b}
+.scale-control select{font-size:12px;padding:4px 6px}
+.scale-note{font-size:11px;color:#526779;margin:5px 0 0}
+.threshold-actions{display:flex;gap:4px;flex-wrap:wrap}
+.threshold-actions button{flex:1 1 auto;min-width:52px;width:auto}
+.help-btn{border-color:#a9becf;background:#f7fafc}
+.help-btn:hover{background:#e5f0f8}
+.mode-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mode-bar .seg{gap:4px}.mode-bar .seg button{font-size:14px;padding:8px 14px}
+.guided{padding:10px 12px;margin-bottom:10px;border-top:4px solid #1767a2}
+.guided h2{font-size:18px}.guided-top{gap:8px}
+.guided-progress{display:flex;align-items:center;gap:8px;font-weight:650;font-size:13px}
+.guided-progress progress{width:94px;height:12px;accent-color:#087f5b}
+.mission-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:8px}
+.mission-nav button{min-width:0;min-height:43px;padding:5px 6px;font-size:12px;line-height:1.2;overflow-wrap:anywhere;text-align:left}
+.mission-nav button.done{border-color:#74bc98;background:#edf9f0;color:#17623d}
+.mission-nav button[aria-pressed=true]{box-shadow:inset 0 -3px 0 #1767a2;border-color:#1767a2;background:#e1effa;color:#164d79}
+.mission-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:10px;margin-top:9px}
+.mission-content h3{font-size:15px;margin:0 0 4px;color:#164d79}
+.mission-content p{margin:3px 0 7px;font-size:14px}
+.mission-task{border-left:3px solid #87abc6;padding-left:10px}
+.mission-predict{background:#f4f8fb;border:1px solid #d8e5ef;padding:8px 10px;border-radius:8px;min-width:0}
+.mission-predict select{width:100%;max-width:100%;margin-top:4px;padding:6px 8px}
+.mission-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.mission-controls button{font-size:13px;padding:6px 9px}
+.mission-target{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:#397cac;color:#143d60;background:#edf5fb;border-radius:3px;padding:0 2px}
+.mission-feedback{display:flex;align-items:flex-start;gap:13px;font-size:16px;line-height:1.44;margin-top:8px;padding:13px 14px;background:#eaf4fa;border-radius:8px;border-left:5px solid #3d8bc1}
+.mission-feedback-icon{flex:0 0 53px;display:grid;place-items:center;width:53px;height:53px;border-radius:12px;background:#ffffffd9;font-size:35px;line-height:1;font-family:"Noto Color Emoji","Segoe UI Emoji","Apple Color Emoji",system-ui,sans-serif}
+.mission-feedback-copy{min-width:0;flex:1}
+.mission-feedback-title{font-size:19px;font-weight:800;line-height:1.2;display:block;margin-bottom:4px}
+.mission-feedback-body{white-space:pre-line}
+.mission-feedback-results{font-size:15px;line-height:1.4;margin-top:8px;border-top:1px solid #9eb5aa70;padding-top:7px;font-weight:620;white-space:pre-line;overflow-wrap:anywhere}
+.mission-feedback-all{font-weight:760;margin-top:7px}
+.mission-controls button.mission-next-ready{background:linear-gradient(115deg,#ffe5a1 0%,#ffc957 30%,#fff5c9 44%,#ffc957 57%,#ffe5a1 100%);background-size:220% 100%;border:2px solid #a66a06;color:#4b3205;font-weight:800;box-shadow:0 0 0 2px #fae3ab,0 2px 6px #a66a0638;animation:next-shimmer 2s ease-in-out 3}
+.mission-controls button.mission-next-ready:hover{background:#ffd36d;color:#4b3205}
+@keyframes next-shimmer{0%,100%{background-position:100% 0}70%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.mission-controls button.mission-next-ready{animation:none;background: #ffda83}}
+@media(max-width:560px){.mission-feedback{gap:9px;padding:11px;font-size:15px}.mission-feedback-title{font-size:18px}.mission-feedback-icon{width:42px;height:42px;flex-basis:42px;font-size:29px}.mission-feedback-results{font-size:14px}}
+.scene-total{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px 7px;padding:4px 9px;background:#eaf5ff;border:1px solid #acc9e1;border-radius:7px;color:#214d73;font-size:13px;font-weight:650;line-height:1.25}
+.scene-total strong{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;color:#173c62;white-space:nowrap}
+.mission-feedback.good{background:#edf9f0;color:#145b38;border-color:#18864d}
+.mission-feedback.retry{background:#fff6e6;color:#745016;border-color:#c98918}
+.mission-hint{font-size:13px;margin-top:7px;padding:7px 10px;background:#fff8e8;border-left:3px solid #d69b33;border-radius:5px;white-space:pre-line}
+.guided-locked{background:#f4f7f9}.guided-locked input[type=number]:disabled{color:#243b4e;-webkit-text-fill-color:#243b4e;opacity:1;background:#f0f4f6}.tabs button.active:disabled{opacity:1;cursor:default}
+.param.guided-edit{border:2px solid #1767a2;background:#edf6fc;padding:6px 8px}
+.guided-panel-anchor{scroll-margin-top:10px}.guided-note{font-size:12px;color:#164d79;font-weight:650;margin-top:6px}
+@media(max-width:980px){.mission-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.mission-content{grid-template-columns:1fr}.mission-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-bar .seg button{font-size:13px;padding:6px 8px}}
+.zoom-backdrop{position:fixed;inset:0;background:#0d2039b8;z-index:100}
+.lab .panel.zoomed{position:fixed;z-index:101;inset:3vh 4vw;max-width:1200px;margin:0 auto;max-height:94vh;overflow:auto;box-shadow:0 15px 50px #0006;padding:14px}
+.lab .panel.zoomed .svgwrap{max-width:1080px;margin:9px auto 0}
+.lab .panel.zoomed .force-wrap{max-width:900px}
+body.zoom-active{overflow:hidden}
+dialog.help-dialog{border:1px solid #a9becf;border-radius:12px;padding:20px;max-width:min(540px,94vw);width:100%;color:var(--ink);box-shadow:0 15px 50px #0004;background:white}
+dialog.help-dialog::backdrop{background:#142b45a6}
+dialog.help-dialog .bar h2{font-size:19px}
+dialog.help-dialog p{white-space:pre-line;line-height:1.55;margin:13px 0}
+@media(max-width:560px){.lab .panel.zoomed{inset:2vh 2vw;max-height:96vh;padding:9px}}
+.intro-page{max-width:1380px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.intro-lead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:20px;padding:16px 18px;border:1px solid #c6d9e6;border-radius:12px;background:linear-gradient(118deg,#fff 15%,#eff7fc 100%)}
+.intro-lead h2{margin:0 0 5px;font-size:25px;line-height:1.18;color:#153d61;letter-spacing:-.5px}
+.intro-lead p{font-size:14px;margin:0;color:#405b70;max-width:740px}
+.intro-question{border-left:3px solid #1767a2;padding:6px 0 6px 13px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.intro-question strong{font-size:17px;line-height:1.25;color:#125785}
+.intro-question span{font-size:13px;color:#405b70}
+.intro-section-title{font-size:17px;margin:1px 0 -5px;color:#18354b}
+.intro-scenarios,.intro-concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.intro-scenario{padding:11px 13px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.intro-scenario h3,.intro-concept h3{font-size:16px;margin:0;color:#18354b;line-height:1.24}
+.intro-scenario .intro-visual{border:1px solid #dce6ed;border-radius:8px;background:#f8fbfd;overflow:hidden}
+.intro-visual svg{display:block;width:100%;height:auto;max-height:146px}
+.intro-scenario p{font-size:13.5px;line-height:1.42;margin:0}
+.intro-scenario .intro-investigate{color:#174e75;background:#eaf4fa;border-radius:6px;border-left:3px solid #5196c3;padding:7px 8px;margin-top:auto;font-size:13px;line-height:1.38}
+.intro-investigate strong{font-weight:750}
+.intro-concept{padding:11px 13px;min-width:0}
+.intro-concept h3{margin-bottom:7px}
+.intro-concept p{font-size:13.5px;margin:6px 0 0;line-height:1.4}
+.intro-concept .intro-small{color:#526779;font-size:12.5px}
+.intro-contact,.intro-friction-row{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:7px;margin:7px 0}
+.intro-contact strong,.intro-friction-row strong{display:block;font-size:13.5px;font-weight:750;line-height:1.24}
+.intro-contact div span,.intro-friction-row div span{font-size:13px;line-height:1.35;display:block;margin-top:2px}
+.interface-number{display:grid;place-items:center;width:24px;height:24px;font-size:14px;font-weight:800;border-radius:6px;color:white}
+.interface-number.one{background:#66469a}.interface-number.two{background:#297394}
+.friction-dot{display:block;margin-top:5px;width:24px;height:7px;border-radius:4px}
+.friction-dot.static{background:var(--stick)}.friction-dot.kinetic{background:var(--slide)}
+.intro-system-mini{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:5px 0 2px}
+.system-chip{font-size:13px;line-height:1;font-weight:750;padding:7px 10px;border:1px solid #7196b3;border-radius:6px}
+.chip-a{background:var(--a)}.chip-b{background:var(--b)}.chip-ab{border:2px dashed #1767a2;background:#eef7fb}
+.system-equation{font-size:15px;font-weight:750;color:#415e77;margin-left:auto;white-space:nowrap}
+.intro-start{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border:1px solid #b6d4e7;background:#e8f3fb;border-radius:10px;padding:11px 14px}
+.intro-start-copy{flex:1;min-width:220px}.intro-start h2{font-size:16px;margin:0 0 2px;color:#164d79}
+.intro-start p{font-size:13px;margin:0;color:#405b70}
+.intro-start-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.intro-start-buttons button{font-size:13px;padding:9px 12px;white-space:normal}
+@media(max-width:900px){.intro-lead{gap:12px;padding:13px}.intro-lead h2{font-size:21px}.intro-scenario,.intro-concept{padding:9px}.intro-scenarios,.intro-concepts{gap:7px}.intro-visual svg{max-height:none}}
+@media(max-width:690px){.intro-lead{grid-template-columns:1fr;gap:8px}.intro-scenarios,.intro-concepts{grid-template-columns:1fr}.intro-scenario .intro-visual svg{max-height:148px}.intro-start-buttons{width:100%}.intro-start-buttons button{flex:1}}
+
+</style></head><body>
+<header><div><h1><span data-i="title"></span> <span class="version">V1.2.2</span></h1><p data-i="subtitle"></p></div><select id="lang" aria-label="Language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="es">Español</option></select></header>
+<main>
+<div class="mode-bar"><div class="seg" id="labModeGroup" role="group" aria-label="Laboratory mode"><button id="introMode" data-i="introMode" aria-pressed="true"></button><button id="freeMode" data-i="freeMode" aria-pressed="false"></button><button id="guidedMode" data-i="guidedMode" aria-pressed="false"></button></div><span class="mini" id="modeNote" data-i="introNote"></span></div>
+<section id="introPage" class="intro-page" aria-labelledby="introHeading">
+ <div class="intro-lead">
+  <div>
+   <h2 id="introHeading" data-i="introHeading" tabindex="-1"></h2>
+   <p data-i="introLead"></p>
+  </div>
+  <div class="intro-question"><strong data-i="introBigQuestion"></strong><span data-i="introBigDetail"></span></div>
+ </div>
+ <h2 class="intro-section-title" data-i="introCompare"></h2>
+ <div class="intro-scenarios" id="introScenarios"></div>
+ <h2 class="intro-section-title" data-i="introSame"></h2>
+ <div class="intro-concepts">
+  <article class="panel intro-concept">
+   <h3 data-i="introContacts"></h3>
+   <div class="intro-contact"><span class="interface-number one">1</span><div><strong data-i="i1"></strong><span data-i="introContact1"></span></div></div>
+   <div class="intro-contact"><span class="interface-number two">2</span><div><strong data-i="i2"></strong><span data-i="introContact2"></span></div></div>
+   <p class="intro-small" data-i="introLinked"></p>
+  </article>
+  <article class="panel intro-concept">
+   <h3 data-i="introFriction"></h3>
+   <div class="intro-friction-row"><span class="friction-dot static"></span><div><strong data-i="introStatic"></strong><span data-i="introStaticDetail"></span></div></div>
+   <div class="intro-friction-row"><span class="friction-dot kinetic"></span><div><strong data-i="introKinetic"></strong><span data-i="introKineticDetail"></span></div></div>
+   <p class="intro-small" data-i="introRelative"></p>
+  </article>
+  <article class="panel intro-concept">
+   <h3 data-i="introSystems"></h3>
+   <div class="intro-system-mini" aria-hidden="true"><span class="system-chip chip-a">A</span><span class="system-chip chip-b">B</span><span class="system-chip chip-ab">A + B</span><span class="system-equation">ΣF<sub>x</sub> = ma<sub>x</sub></span></div>
+   <p data-i="introSystemsDetail"></p>
+   <p class="intro-small" data-i="introSystemsNote"></p>
+  </article>
+ </div>
+ <div class="intro-start">
+  <div class="intro-start-copy"><h2 data-i="introReady"></h2><p data-i="introReadyDetail"></p></div>
+  <div class="intro-start-buttons"><button class="primary" id="introGuided" data-i="introStartGuided"></button><button id="introFree" data-i="introStartFree"></button></div>
+ </div>
+</section>
+<div id="labWorkspace" hidden>
+<section class="panel guided guided-panel-anchor" id="guidedPanel" hidden aria-labelledby="guidedHeading">
+ <div class="bar guided-top"><h2 id="guidedHeading" data-i="guidedMode"></h2><div class="guided-progress"><progress id="guidedProgress" max="8" value="0"></progress><span id="guidedCount"></span></div></div>
+ <nav class="mission-nav" id="missionNav" aria-label="Challenges"></nav>
+ <div class="mission-content">
+  <div class="mission-task"><h3 id="missionTitle"></h3><p id="missionGoal"></p><p id="missionEditable" class="guided-note"></p><p class="mini" data-i="guidedCheckNote"></p></div>
+  <div class="mission-predict"><h3 id="predictHeading" data-i="guidedPredict"></h3><p id="missionQuestion"></p><label for="missionChoice" class="mini" data-i="guidedChoose"></label><select id="missionChoice"></select><div class="mission-controls"><button id="missionPredict" class="primary" data-i="guidedSubmitPrediction"></button><button id="missionCheck" class="primary" data-i="guidedCheck" disabled></button><button id="missionAdjust" data-i="guidedAdjust" hidden></button><button id="missionHint" data-i="guidedHint"></button><button id="missionReset" data-i="guidedReset"></button><button id="missionNext" data-i="guidedNext" disabled></button></div></div>
+ </div>
+ <div id="missionFeedback" class="mission-feedback" role="status" aria-live="polite" aria-atomic="true" hidden><span id="missionFeedbackIcon" class="mission-feedback-icon" aria-hidden="true"></span><div class="mission-feedback-copy"><strong id="missionFeedbackTitle" class="mission-feedback-title"></strong><div id="missionFeedbackBody" class="mission-feedback-body"></div><div id="missionFeedbackResults" class="mission-feedback-results" hidden></div><div id="missionFeedbackAll" class="mission-feedback-all" hidden></div></div></div><div id="missionHintText" class="mission-hint" hidden></div>
+</section>
+<nav class="tabs" id="tabs"></nav>
+<section class="panel params">
+ <div class="bar"><h2 data-i="parameters"></h2><div class="row"><button id="preset" data-i="preset"></button><button id="swap" data-i="swap"></button><button id="showGuide" data-i="showGuide"></button></div></div>
+ <div class="parameters" id="controls"></div><div id="frictionNotice" class="mu-guidance" role="status"></div>
+ <div class="options"><label><span data-i="initial"></span><select id="initial"></select></label><label id="speedLabel"><span data-i="initialSpeed"></span><input id="speed" type="number" min=".1" max="5" step=".1"> m/s</label><label><span data-i="forceMode"></span><select id="mode"></select></label><label id="rateLabel"><span data-i="rate"></span><input id="rate" type="number" min="1" max="100" step="1"> N/s</label><label>g <select id="gravity"><option value="9.8">9.8</option><option value="9.81">9.81</option><option value="10">10</option></select> m/s²</label></div>
+ <div class="switches"><label><input type="checkbox" id="lock"><span data-i="lock"></span></label><span class="mini" id="total"></span><label><input type="checkbox" id="vectors" checked><span data-i="vectors"></span></label><label><input type="checkbox" id="values" checked><span data-i="values"></span></label><label><input type="checkbox" id="surfaces" checked><span data-i="surfaces"></span></label><label><input type="checkbox" id="interfaceLabels" checked><span data-i="interfaceLabels"></span></label><label><input type="checkbox" id="pairs"><span data-i="pairs"></span></label><label><input type="checkbox" id="predict"><span data-i="predict"></span></label><button id="reveal" class="primary hidden"></button></div>
+ <div id="scenarioHint" class="hint"></div>
+</section>
+<div class="lab">
+ <section class="panel scene" id="scenePanel">
+  <div class="scene-head"><div class="row"><h2 data-i="apparatus"></h2><div id="currentMotion" class="motion-badges"></div><div class="scene-total"><span data-i="massTotal"></span><strong id="sceneTotalMass"></strong></div></div><div class="scene-actions"><div id="viewBtns" class="seg"></div><button id="zoomScene"></button></div></div>
+  <div class="svgwrap"><svg id="sceneSvg" viewBox="0 0 660 250" role="img"></svg></div>
+  <div class="contact-key"><span><i class="linekey" style="background:var(--stick)"></i><span data-i="stick"></span></span><span><i class="linekey" style="background:var(--slide)"></i><span data-i="slide"></span></span><span class="mini" data-i="relativeExplain"></span></div>
+  <div class="scene-foot"><div class="row"><button id="run" class="primary">▶ <span data-i="run"></span></button><button id="pause">Ⅱ <span data-i="pause"></span></button><button id="reset">↺ <span data-i="reset"></span></button><button id="sceneTrialCheck" class="primary" data-i="guidedCheck" hidden></button></div><div class="status" id="motionStatus"></div></div>
+  <div class="result-strip" id="metrics"></div>
+  <div id="motionHint" class="boxnote"></div>
+ </section>
+ <section class="panel forces" id="forcesPanel">
+  <div class="scene-head"><h2 data-i="forceDiagram"></h2><label class="select-system"><span data-i="system"></span><select id="systemSelect"></select></label><div class="diagram-actions"><button id="fbdHelp" class="help-btn" data-i="explain"></button><button id="zoomFbd"></button></div></div><div class="row" style="margin-top:5px"><label class="scale-control"><span data-i="forceScale"></span><select id="forceScale"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label><span id="scaleText" class="scale-note"></span></div>
+  <div class="svgwrap force-wrap"><svg id="fbdSvg" viewBox="0 0 520 220" role="img"></svg><svg id="netSvg" viewBox="0 0 520 85" role="img"></svg><svg id="accSvg" viewBox="0 0 520 100" role="img"></svg></div>
+  <div id="selectedNote" class="boxnote"></div><div class="force-legend" id="legend"></div>
+  <details id="forceDetails"><summary data-i="forceTable"></summary><div id="forceTable"></div></details>
+ </section>
+</div>
+<div class="support">
+ <section class="panel"><div class="bar"><h2 data-i="interfaces"></h2><button id="interfacesHelp" class="help-btn" data-i="explain"></button><label class="select-system"><span data-i="interface"></span><select id="interfaceSelect"></select></label></div><div class="interface-grid" id="interfaceCards"></div><div id="pairInfo" class="boxnote" hidden></div></section>
+ <section class="panel" id="criticalPanel"><div class="bar"><h2 data-i="thresholds"></h2><button id="thresholdHelp" class="help-btn" data-i="explain"></button></div><p id="guidedThresholdNote" class="hint" data-i="guidedThresholdNote" hidden></p><div class="thresholds" id="thresholdCards"></div><p class="hint" id="thresholdHint"></p></section>
+</div>
+<div class="details"><details class="panel" id="solutionDetails"><summary data-i="math"></summary><div id="solution" class="solution"></div></details><details class="panel" id="guide"><summary data-i="guide"></summary><div id="guideContent"></div></details></div>
+<section class="panel params challenge" id="challengePanel" hidden><h2 data-i="challenge"></h2><p id="question"></p><select id="answer"></select><button id="checkAnswer" data-i="check"></button><div id="feedback" class="boxnote" hidden></div></section>
+<p class="footnote" data-i="assumptions"></p>
+</div>
+</main>
+<div id="zoomBackdrop" class="zoom-backdrop" hidden></div>
+<dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><div class="bar"><h2 id="helpTitle"></h2><button id="helpClose" data-i="close"></button></div><p id="helpBody"></p></dialog>
+<script>
+// Ideal Coulomb contact solver. f1 acts on A, f2 acts on B; right is positive.
+// Solve both interfaces simultaneously by enumerating admissible active sets.
+const EPS=1e-8;
+function solve(p,F,vA,vB){
+ const {mA:A,mB:B,g,ss1,sk1,ss2,sk2,scenario}=p,M=A+B,tether=scenario===1;
+ const P=scenario===2?F:0,Q=scenario===2?0:F;
+ const S1=ss1*A*g,K1=sk1*A*g,S2=ss2*M*g,K2=sk2*M*g;
+ const u=vA-vB,w=vB;
+ const modes=v=>Math.abs(v)>EPS?[Math.sign(v)]:[0,1,-1]; // 0 stick; +/- relative sliding
+ function accel(f1,f2){return [tether?0:(P+f1)/A,(Q-f1+f2)/B]}
+ function equation(i,mode){ // c1*f1+c2*f2=d
+  if(mode) return i===1?[1,0,-mode*K1]:[0,1,-mode*K2];
+  if(i===1)return tether?[1,-1,Q]:[1/A+1/B,-1/B,Q/B-P/A];
+  return [-1,1,-Q];
+ }
+ for(const i of modes(u)) for(const j of modes(w)){
+  let f1,f2;
+  if(tether&&i===0&&j===0){
+   if(Q>S1+S2+EPS)continue;
+   f1=S1+S2>EPS?Q*S1/(S1+S2):0;f2=f1-Q;
+  }else{
+   const [a,b,c]=equation(1,i),[d,e,f]=equation(2,j),det=a*e-b*d;
+   if(Math.abs(det)<EPS)continue;
+   f1=(c*e-b*f)/det;f2=(a*f-c*d)/det;
+  }
+  let [aA,aB]=accel(f1,f2);
+  if((!i&&Math.abs(f1)>S1+EPS)||(!j&&Math.abs(f2)>S2+EPS))continue;
+  // If velocity is zero, an incipient slip must accelerate in the assumed direction.
+  if(i&&Math.abs(u)<=EPS&&i*(aA-aB)<=EPS)continue;
+  if(j&&Math.abs(w)<=EPS&&j*aB<=EPS)continue;
+  const clean=x=>Math.abs(x)<EPS?0:x;
+  aA=clean(aA);aB=clean(aB);f1=clean(f1);f2=clean(f2);
+  return {F,P,Q,f1,f2,aA,aB,T:tether?f1:0,S1,S2,K1,K2,N1:A*g,N2:M*g,
+   i,j,u,w,aCM:(A*aA+B*aB)/M,netA:A*aA,netB:B*aB};
+ }
+ throw Error('No admissible contact state');
+}
+function initial(p){
+ let vA=0,vB=0;
+ if(p.initial==='together')vA=vB=p.speed;
+ if(p.initial==='bottom')vB=p.speed;
+ if(p.initial==='top')vA=p.speed;
+ if(p.scenario===1)vA=0;
+ return {xA:0,xB:0,vA,vB,time:0,stop:''};
+}
+function applied(p,time){return p.mode==='ramp'?Math.min(p.F,p.rate*time):p.F;}
+function advance(p,s,dt){
+ // Constant-force intervals are integrated analytically to exact velocity-zero events.
+ // Ramp uses short time slices; split at the cap and at zero-velocity events.
+ let remain=dt;
+ for(let count=0;remain>1e-10&&count<20&&!s.stop;count++){
+  const r=solve(p,applied(p,s.time),s.vA,s.vB);
+  let h=remain,events=[];
+  if(p.mode==='ramp'&&p.rate*s.time<p.F)h=Math.min(h,(p.F-p.rate*s.time)/p.rate);
+  function event(v,a,name){
+   if(Math.abs(v)>EPS&&v*a<0){
+    const t=-v/a;
+    if(t<=h+1e-10){if(t<h-1e-10)events=[];h=Math.min(h,t);events.push(name)}
+   }
+  }
+  event(s.vA-s.vB,r.aA-r.aB,'rel');event(s.vB,r.aB,'table');
+  // Display ends at the conservative support limit (A center remains inside B)
+  // or travel limit. Find the first crossing of either boundary by bisection.
+  const lims=[['support',s.xA-s.xB,s.vA-s.vB,r.aA-r.aB,1.05],['travel',s.xA,s.vA,r.aA,3.6],['travel',s.xB,s.vB,r.aB,3.6]];
+  let end='';
+  for(const [name,x,v,a,L] of lims){
+   for(const sign of [-1,1]){
+    // Solve quadratic for first future intersection with +/- L.
+    const c=sign*x-L,b=sign*v,k=sign*a/2;
+    let roots=[];
+    if(Math.abs(k)<1e-12){if(b>0)roots=[-c/b]}
+    else {const D=b*b-4*k*c;if(D>=0){roots=[(-b-Math.sqrt(D))/(2*k),(-b+Math.sqrt(D))/(2*k)]}}
+    for(const t of roots)if(t>=-1e-10&&t<=h+1e-10&&b+2*k*t>0){h=Math.max(0,t);end=name;events=[]}
+   }
+  }
+  s.xA+=s.vA*h+.5*r.aA*h*h;s.xB+=s.vB*h+.5*r.aB*h*h;
+  s.vA+=r.aA*h;s.vB+=r.aB*h;s.time+=h;remain-=h;
+  if(events.includes('table'))s.vB=0;
+  if(events.includes('rel')){if(p.scenario===1)s.vB=0;else s.vA=s.vB}
+  if(p.scenario===1){s.vA=0;s.xA=0}
+  if(end)s.stop=end;
+  if(h<1e-12&&!events.length&&!end)break;
+ }
+ return s;
+}
+function thresholds(p){
+ const M=p.mA+p.mB,N1=p.mA*p.g,N2=M*p.g,S1=p.ss1*N1,S2=p.ss2*N2,K2=p.sk2*N2;
+ if(p.scenario===1)return {start:S1+S2,maintain:p.sk1*N1+K2};
+ if(p.scenario===0)return {start:S2,upper:M*(p.ss1*p.g)+K2,lower:Math.max(0,K2-M*p.ss1*p.g),amax:p.ss1*p.g};
+ return {start:Math.min(S1,S2),upper:(M*S1-p.mA*K2)/p.mB,lower:Math.max(0,(-M*S1-p.mA*K2)/p.mB),amax:(S1-K2)/p.mB};
+}
+const D={};
+const rows=`title|Stacked-Block Friction Laboratory|Phòng thí nghiệm ma sát khối chồng|Laboratorio de fricción de bloques apilados
+subtitle|Choose the system · Analyze friction · Predict slipping|Chọn hệ · Phân tích ma sát · Dự đoán sự trượt|Elige el sistema · Analiza la fricción · Predice el deslizamiento
+parameters|Adjust the system|Điều chỉnh hệ|Ajusta el sistema
+preset|Load example|Tải ví dụ|Cargar ejemplo
+swap|Swap masses|Hoán đổi khối lượng|Intercambiar masas
+initial|Initial condition|Điều kiện ban đầu|Condición inicial
+initialSpeed|Initial speed|Tốc độ ban đầu|Rapidez inicial
+forceMode|Force mode|Chế độ lực|Modo de fuerza
+rate|Increase rate|Tốc độ tăng lực|Tasa de aumento
+lock|Lock total mass|Giữ tổng khối lượng|Fijar masa total
+vectors|Force vectors|Vectơ lực|Vectores de fuerza
+values|Vector values|Giá trị vectơ|Valores de vectores
+surfaces|Contact colors|Màu mặt tiếp xúc|Colores de contacto
+pairs|Interaction pairs|Cặp lực tương tác|Pares de interacción
+predict|Prediction mode|Chế độ dự đoán|Modo de predicción
+reveal|Reveal results|Hiện kết quả|Mostrar resultados
+hide|Hide results|Ẩn kết quả|Ocultar resultados
+apparatus|System view|Mô hình hệ|Vista del sistema
+apparatusView|Apparatus|Dụng cụ|Montaje
+particleView|Particles|Chất điểm|Partículas
+stick|Static / no slip|Ma sát nghỉ / không trượt|Estática / sin deslizamiento
+slide|Kinetic / sliding|Ma sát trượt / đang trượt|Cinética / deslizamiento
+relativeExplain|Relative to the other surface|So với mặt tiếp xúc kia|Respecto a la otra superficie
+run|Run|Chạy|Iniciar
+pause|Pause|Tạm dừng|Pausar
+reset|Reset motion|Đặt lại chuyển động|Reiniciar movimiento
+forceDiagram|Selected-system force diagram|Sơ đồ lực của hệ đã chọn|Diagrama de cuerpo libre del sistema
+system|System|Hệ|Sistema
+forceTable|Force table|Bảng lực|Tabla de fuerzas
+interfaces|Friction interface analysis|Phân tích mặt tiếp xúc|Análisis de contactos
+interface|Focus|Tập trung|Seleccionar
+thresholds|Critical forces|Các lực tới hạn|Fuerzas críticas
+math|Show mathematical solution|Hiện lời giải toán học|Mostrar solución matemática
+guide|How to explore & model assumptions|Hướng dẫn và giả thiết mô hình|Cómo explorar y supuestos del modelo
+challenge|Prediction challenge|Thử thách dự đoán|Reto de predicción
+check|Check prediction|Kiểm tra dự đoán|Comprobar predicción
+choose|Choose an answer…|Chọn đáp án…|Elige una respuesta…
+correct|Correct!|Chính xác!|¡Correcto!
+incorrect|Reconsider your prediction.|Hãy xem lại dự đoán.|Reconsidera tu predicción.
+s0|1. Pull bottom block|1. Kéo khối dưới|1. Tirar del bloque inferior
+s1|2. Tether top block|2. Buộc khối trên|2. Sujetar el bloque superior
+s2|3. Pull top block|3. Kéo khối trên|3. Tirar del bloque superior
+h0|Find the maximum force that allows A and B to accelerate together.|Tìm lực lớn nhất để A và B cùng gia tốc.|Halla la fuerza máxima para que A y B aceleren juntos.
+h1|A is fixed by a taut horizontal rope. Pull B out from underneath A.|A được giữ bằng dây căng ngang. Kéo B ra khỏi bên dưới A.|A está fijo por una cuerda horizontal tensa. Tira de B por debajo de A.
+h2|Can friction on B overcome table friction and accelerate both blocks?|Ma sát lên B có thắng ma sát với bàn để cả hai cùng gia tốc không?|¿Puede la fricción sobre B vencer la fricción de la mesa y acelerar ambos bloques?
+mA|Top mass A|Khối lượng A (trên)|Masa A (superior)
+mB|Bottom mass B|Khối lượng B (dưới)|Masa B (inferior)
+F|Applied force|Lực tác dụng|Fuerza aplicada
+ss1|Block–block μₛ₁|Khối–khối μₛ₁|Bloque–bloque μₛ₁
+sk1|Block–block μₖ₁|Khối–khối μₖ₁|Bloque–bloque μₖ₁
+ss2|Block–table μₛ₂|Khối–bàn μₛ₂|Bloque–mesa μₛ₂
+sk2|Block–table μₖ₂|Khối–bàn μₖ₂|Bloque–mesa μₖ₂
+massTotal|Total mass|Tổng khối lượng|Masa total
+rest|Released from rest|Thả từ trạng thái nghỉ|Desde el reposo
+together|Moving together →|Cùng chuyển động →|En movimiento conjunto →
+bottom|B already sliding →|B đang trượt →|B ya deslizando →
+top|A already sliding →|A đang trượt →|A ya deslizando →
+constant|Constant force|Lực không đổi|Fuerza constante
+ramp|Gradually increasing|Tăng dần|Aumento gradual
+cap|Force target|Lực mục tiêu|Fuerza objetivo
+A|Block A|Khối A|Bloque A
+B|Block B|Khối B|Bloque B
+AB|Combined A + B|Hệ A + B|Conjunto A + B
+both|Both interfaces|Cả hai mặt tiếp xúc|Ambos contactos
+i1|Block–block|Khối–khối|Bloque–bloque
+i2|Block–table|Khối–bàn|Bloque–mesa
+weight|Weight|Trọng lực|Peso
+normal|Normal force|Phản lực pháp tuyến|Fuerza normal
+friction|Friction|Lực ma sát|Fricción
+applied|Applied force|Lực tác dụng|Fuerza aplicada
+tension|Tension|Lực căng dây|Tensión
+net|Net force|Hợp lực|Fuerza neta
+acc|Acceleration|Gia tốc|Aceleración
+cm|Center of mass|Khối tâm|Centro de masa
+velocity|Velocity|Vận tốc|Velocidad
+rel|Relative velocity|Vận tốc tương đối|Velocidad relativa
+time|Time|Thời gian|Tiempo
+ready|Ready|Sẵn sàng|Listo
+running|Running|Đang chạy|En marcha
+paused|Paused|Tạm dừng|En pausa
+support|Stopped at support limit: rotation and falling are outside this model.|Dừng ở giới hạn nâng đỡ: mô hình không xét quay và rơi.|Detenido en el límite de apoyo: el modelo no considera giro ni caída.
+travel|Display travel limit reached. Reset to replay.|Đã đến giới hạn hiển thị. Đặt lại để chạy lại.|Límite de recorrido alcanzado. Reinicia para repetir.
+hidden|Results hidden until reveal.|Kết quả bị ẩn đến khi mở.|Resultados ocultos hasta mostrarlos.
+predictPrompt|Predict each interface state, the direction of friction and the accelerations before revealing.|Dự đoán trạng thái từng mặt tiếp xúc, chiều ma sát và gia tốc trước khi xem kết quả.|Predice el estado de cada contacto, la dirección de la fricción y las aceleraciones antes de revelar.
+allStill|Both blocks can remain at rest under the current force.|Cả hai khối có thể đứng yên dưới lực hiện tại.|Ambos bloques pueden permanecer en reposo con la fuerza actual.
+common|A and B do not slip relative to each other. Static friction can act even while both move.|A và B không trượt tương đối. Ma sát nghỉ vẫn có thể tác dụng khi cả hai chuyển động.|A y B no deslizan entre sí. La fricción estática puede actuar incluso si ambos se mueven.
+separate|The blocks slide relative to each other. Their accelerations may differ.|Hai khối trượt tương đối. Gia tốc của chúng có thể khác nhau.|Los bloques deslizan entre sí. Sus aceleraciones pueden ser diferentes.
+tethered|A stays fixed; rope tension balances the horizontal friction on A.|A đứng yên; lực căng dây cân bằng ma sát ngang tác dụng lên A.|A permanece fijo; la tensión equilibra la fricción horizontal sobre A.
+incipient|Sliding is about to begin; the green surface shows the impending kinetic regime.|Sắp bắt đầu trượt; màu xanh biểu thị chế độ ma sát trượt sắp xảy ra.|Está por comenzar el deslizamiento; el verde indica el régimen cinético inminente.
+selectHint|Select A or B by clicking it, or select A + B in the menu.|Nhấp A hoặc B để chọn, hoặc chọn A + B trong danh sách.|Selecciona A o B haciendo clic, o elige A + B en el menú.
+groupNote|Only external forces appear; the normal and friction pairs between A and B cancel internally.|Chỉ hiện ngoại lực; cặp phản lực và ma sát giữa A và B triệt tiêu trong hệ.|Solo aparecen fuerzas externas; los pares normal y de fricción entre A y B se cancelan internamente.
+scale|Arrows have fixed scales; only the force-scale selector changes the force drawing scale. Acceleration and velocity have independent fixed scales.|Vectơ có tỉ lệ cố định; chỉ bộ chọn tỉ lệ lực đổi tỉ lệ hình lực. Gia tốc và vận tốc có tỉ lệ riêng cố định.|Las flechas tienen escalas fijas; solo el selector modifica la escala de fuerza. Aceleración y velocidad tienen escalas fijas independientes.
+cmNote|For a slipping stack, the combined net force gives center-of-mass acceleration, not a common block acceleration.|Khi hai khối trượt, hợp lực của hệ cho gia tốc khối tâm, không phải gia tốc chung.|Si los bloques deslizan, la fuerza neta del conjunto da la aceleración del centro de masa, no una aceleración común.
+capacity|Static capacity|Giới hạn ma sát nghỉ|Capacidad estática
+actual|Actual friction magnitude|Độ lớn ma sát thực tế|Magnitud de fricción real
+utilization|Static capacity used|Mức sử dụng giới hạn nghỉ|Capacidad estática utilizada
+kineticNote|Sliding: kinetic friction replaces static friction; the bar is not a static demand.|Đang trượt: ma sát trượt thay ma sát nghỉ; thanh không biểu thị nhu cầu ma sát nghỉ.|Deslizamiento: la fricción cinética sustituye a la estática; la barra no es una demanda estática.
+normalShort|Normal|Phản lực|Normal
+pair1|A and B experience equal and opposite friction and normal forces at their shared interface. These are internal to A + B.|A và B chịu các lực ma sát và pháp tuyến bằng nhau, ngược chiều tại mặt chung. Chúng là nội lực của A + B.|A y B experimentan fuerzas de fricción y normales iguales y opuestas en su contacto. Son internas a A + B.
+pair2|The table exerts normal and friction forces on B; B exerts the opposite forces on the table, outside the selected stack.|Bàn tác dụng phản lực và ma sát lên B; B tác dụng lực ngược lại lên bàn, ở ngoài hệ khối.|La mesa ejerce fuerzas normal y de fricción sobre B; B ejerce las opuestas sobre la mesa, fuera del conjunto.
+start|Start-motion threshold|Ngưỡng bắt đầu chuyển động|Umbral de inicio
+upper|Upper no-slip force (moving →)|Lực tối đa không trượt (đang đi →)|Fuerza máxima sin deslizar (en marcha →)
+lower|Lower no-slip force (moving →)|Lực tối thiểu không trượt (đang đi →)|Fuerza mínima sin deslizar (en marcha →)
+amax|Max. common acceleration|Gia tốc chung tối đa|Aceleración común máxima
+maintain|Constant sliding speed force|Lực duy trì tốc độ trượt|Fuerza para rapidez de deslizamiento constante
+set|Set force|Đặt lực|Fijar fuerza
+none|Not possible|Không thể|No es posible
+threshold0|For a stack already moving right, no slip requires the force to lie within the shown interval. At rest, exceeding table static friction starts motion; internal slip may begin immediately.|Khi hệ đang đi sang phải, lực phải nằm trong khoảng đã cho để không trượt giữa khối. Từ nghỉ, vượt ma sát nghỉ của bàn sẽ bắt đầu chuyển động; có thể trượt giữa khối ngay.|Para un conjunto que ya se mueve a la derecha, no hay deslizamiento interno si la fuerza está en el intervalo. Desde reposo, superar la fricción estática de la mesa inicia el movimiento; puede comenzar el deslizamiento interno de inmediato.
+threshold1|At the start threshold equilibrium is still possible; exceed it to guarantee sliding. The constant-speed value applies only while B slides right.|Tại ngưỡng, cân bằng vẫn có thể xảy ra; vượt ngưỡng để chắc chắn trượt. Giá trị tốc độ không đổi chỉ áp dụng khi B trượt sang phải.|En el umbral aún es posible el equilibrio; supéralo para garantizar el deslizamiento. El valor de rapidez constante solo se aplica si B desliza a la derecha.
+threshold2|From rest, the smaller static capacity is exceeded first. For motion together to the right, the interval uses kinetic table friction. A negative upper bound means no permitted rightward applied force maintains sticking.|Từ nghỉ, giới hạn ma sát nghỉ nhỏ hơn bị vượt trước. Khi đi cùng sang phải, khoảng lực dùng ma sát trượt với bàn. Cận trên âm nghĩa là không có lực kéo sang phải nào giữ được không trượt.|Desde reposo, se supera primero la menor capacidad estática. Para movimiento conjunto a la derecha el intervalo usa la fricción cinética de la mesa. Un límite superior negativo implica que ninguna fuerza aplicada hacia la derecha mantiene la unión.
+coordinate|Choose right as positive. All normal and weight forces balance vertically.|Chọn chiều dương sang phải. Phản lực và trọng lực cân bằng theo phương thẳng đứng.|Elige la derecha como positiva. Las fuerzas normales y los pesos se equilibran verticalmente.
+step1|1. Calculate normal forces and limits|1. Tính phản lực và giới hạn|1. Calcula fuerzas normales y límites
+step2|2. Solve both contact states|2. Giải trạng thái hai mặt tiếp xúc|2. Resuelve ambos estados de contacto
+step3|3. Apply Newton’s second law|3. Áp dụng định luật II Newton|3. Aplica la segunda ley de Newton
+step4|4. Compare critical forces|4. So sánh lực tới hạn|4. Compara fuerzas críticas
+tetherModel|Before sliding, individual static friction forces are not unique. This model distributes resistance in proportion to the two static capacities, one admissible equilibrium. At the threshold both reach their limits.|Trước khi trượt, từng lực ma sát nghỉ không xác định duy nhất. Mô hình phân bổ lực cản theo tỉ lệ hai giới hạn ma sát nghỉ, một cân bằng có thể có. Tại ngưỡng, cả hai đạt cực đại.|Antes del deslizamiento, las fuerzas estáticas individuales no son únicas. El modelo reparte la resistencia en proporción a las capacidades estáticas, un equilibrio admisible. En el umbral ambas llegan al máximo.
+signed|f₁ is friction on A from B; f₂ is friction on B from the table. Signs indicate direction. The force on B from A is −f₁.|f₁ là ma sát của B lên A; f₂ là ma sát của bàn lên B. Dấu chỉ chiều. Lực của A lên B là −f₁.|f₁ es la fricción de B sobre A; f₂ es la fricción de la mesa sobre B. Los signos indican dirección. La fuerza de A sobre B es −f₁.
+staticLaw|Static friction adjusts to maintain equal contact velocities and accelerations, up to its maximum.|Ma sát nghỉ tự điều chỉnh để duy trì cùng vận tốc và gia tốc tại tiếp xúc, đến giới hạn cực đại.|La fricción estática se ajusta para mantener velocidades y aceleraciones de contacto iguales, hasta su máximo.
+kineticLaw|Kinetic friction opposes relative sliding, not necessarily an object's motion relative to the classroom.|Ma sát trượt chống chuyển động trượt tương đối, không nhất thiết chống chuyển động của vật so với lớp học.|La fricción cinética se opone al deslizamiento relativo, no necesariamente al movimiento del objeto respecto al aula.
+g1|Select a scenario, then set masses, both coefficient pairs and initial condition. Kinetic coefficients cannot exceed static coefficients.|Chọn tình huống, đặt khối lượng, hai cặp hệ số và điều kiện ban đầu. Hệ số trượt không vượt hệ số nghỉ.|Elige un escenario, ajusta masas, ambos pares de coeficientes y condición inicial. Los coeficientes cinéticos no superan a los estáticos.
+g2|Try Scenario 1 moving together. Set the upper force threshold, then increase it slightly. Compare both accelerations and the surface colors.|Thử tình huống 1 khi cùng chuyển động. Đặt lực ở cận trên, rồi tăng nhẹ. So sánh hai gia tốc và màu tiếp xúc.|Prueba el escenario 1 en movimiento conjunto. Fija el límite superior y aumenta un poco la fuerza. Compara las aceleraciones y colores.
+g3|Try Scenario 2 from rest with gradually increasing force. Observe both static capacities, the transition, and the rope tension.|Thử tình huống 2 từ nghỉ với lực tăng dần. Quan sát hai giới hạn nghỉ, chuyển tiếp và lực căng dây.|Prueba el escenario 2 desde reposo con fuerza creciente. Observa ambas capacidades estáticas, la transición y la tensión.
+g4|Try pulling the top block with a low block–block coefficient and high table friction. Can B remain stationary while A slides?|Thử kéo khối trên với hệ số khối–khối thấp và ma sát bàn cao. B có thể đứng yên khi A trượt không?|Tira del bloque superior con coeficiente bloque–bloque bajo y fricción de mesa alta. ¿Puede B quedar quieto mientras A desliza?
+g5|Red marks sticking (zero relative sliding); green marks sliding or impending sliding. Both contacting faces are colored in full, even with overhang. An interface can have zero friction.|Đỏ biểu thị không trượt tương đối; xanh biểu thị đang hoặc sắp trượt. Tô cả hai mặt tiếp xúc, kể cả phần nhô ra. Ma sát có thể bằng không.|Rojo indica adherencia (sin deslizamiento relativo); verde indica deslizamiento o deslizamiento inminente. Se colorean ambas caras completas, incluso si sobresalen. La fricción puede ser cero.
+g6|Change a physical parameter to reset motion. Run in slow motion, pause and inspect the diagrams. Language, view, focus and system selection do not reset motion.|Thay đổi thông số vật lý sẽ đặt lại chuyển động. Chạy chậm, tạm dừng và xem sơ đồ. Ngôn ngữ, góc nhìn và chọn hệ không đặt lại chuyển động.|Cambiar un parámetro físico reinicia el movimiento. Ejecuta a cámara lenta, pausa e inspecciona los diagramas. El idioma, vista y selección del sistema no reinician el movimiento.
+g7|Use the combined system to find external net force, then isolate each block to find the interaction forces. Acceleration and force arrows are displayed separately.|Dùng hệ kết hợp để tìm hợp ngoại lực, sau đó tách từng khối để tìm lực tương tác. Mũi tên gia tốc và lực được vẽ riêng.|Usa el conjunto para hallar la fuerza externa neta y luego aísla cada bloque para hallar las interacciones. Las flechas de aceleración y fuerza se muestran por separado.
+assumptions|Ideal model: rigid nonrotating blocks, horizontal surfaces, ideal taut rope, Coulomb friction, constant g. Dimensions are illustrative, mass independent. Motion stops before the top block's center reaches the support edge or at the display boundary. No tipping, falling or collisions.|Mô hình lý tưởng: khối cứng không quay, mặt ngang, dây căng lý tưởng, ma sát Coulomb, g không đổi. Kích thước minh họa, không phụ thuộc khối lượng. Dừng trước khi tâm khối trên đến mép đỡ hoặc đến giới hạn hiển thị. Không xét lật, rơi hoặc va chạm.|Modelo ideal: bloques rígidos sin rotación, superficies horizontales, cuerda ideal tensa, fricción de Coulomb, g constante. Dimensiones ilustrativas, independientes de la masa. El movimiento se detiene antes de que el centro del bloque superior alcance el borde de apoyo o el límite de pantalla. Sin vuelco, caída ni colisiones.
+q0|With the stack moving right and accelerating, what happens to A’s acceleration just after exceeding the upper no-slip force, if μₖ₁ < μₛ₁?|Khi hệ đang đi sang phải và tăng tốc, gia tốc A thay đổi thế nào ngay sau khi vượt lực tối đa không trượt, nếu μₖ₁ < μₛ₁?|Si el conjunto avanza a la derecha acelerando, ¿qué sucede con la aceleración de A justo después de superar la fuerza máxima sin deslizar, si μₖ₁ < μₛ₁?
+q1|What determines the minimum force threshold to pull B out from under tethered A at rest?|Điều gì xác định ngưỡng lực tối thiểu để kéo B khỏi A đang bị giữ và đứng yên?|¿Qué determina el umbral mínimo para sacar B de debajo de A sujeto y en reposo?
+q2|Can A slide right while B remains stationary?|A có thể trượt sang phải khi B vẫn đứng yên không?|¿Puede A deslizar a la derecha mientras B permanece inmóvil?
+o00|Increases|Tăng|Aumenta
+o01|Decreases|Giảm|Disminuye
+o02|Must become zero|Phải bằng không|Debe hacerse cero
+o10|Only block–table static friction|Chỉ ma sát nghỉ khối–bàn|Solo fricción estática bloque–mesa
+o11|Sum of both static friction capacities|Tổng hai giới hạn ma sát nghỉ|Suma de ambas capacidades estáticas
+o12|Only kinetic friction|Chỉ ma sát trượt|Solo fricción cinética
+o20|Yes, if block–table static friction can balance kinetic friction on B|Có, nếu ma sát nghỉ khối–bàn cân bằng ma sát trượt lên B|Sí, si la fricción estática bloque–mesa equilibra la cinética sobre B
+o21|No, friction always accelerates B|Không, ma sát luôn làm B có gia tốc|No, la fricción siempre acelera B
+o22|Only if A has zero mass|Chỉ khi A có khối lượng bằng không|Solo si A tiene masa cero
+e0|At the limit aA = μₛ₁g; during sliding aA = μₖ₁g (while B slips ahead).|Tại giới hạn aA = μₛ₁g; khi trượt aA = μₖ₁g (khi B trượt lên trước).|En el límite aA = μₛ₁g; al deslizar aA = μₖ₁g (mientras B se adelanta).
+e1|Both static contacts can resist motion; at the threshold both reach their maximum. To guarantee motion, exceed the sum.|Cả hai tiếp xúc nghỉ cản chuyển động; tại ngưỡng cả hai đạt cực đại. Muốn chắc chắn chuyển động, vượt tổng đó.|Ambos contactos estáticos resisten el movimiento; en el umbral llegan al máximo. Para garantizar movimiento, supera la suma.
+e2|Kinetic friction on B can be balanced by static table friction as long as its magnitude is within the table's limit.|Ma sát trượt lên B có thể được cân bằng bởi ma sát nghỉ của bàn nếu độ lớn không vượt giới hạn của bàn.|La fricción cinética sobre B puede ser equilibrada por la fricción estática de la mesa si no supera su límite.
+force|Force|Lực|Fuerza
+value|Value|Giá trị|Valor
+rope|Rope|Dây|Cuerda
+zero|Zero|Bằng không|Cero
+exceeds|Above static limit|Vượt giới hạn nghỉ|Supera el límite estático
+atLimit|At static limit|Đạt giới hạn nghỉ|En el límite estático
+below|Within static limit|Trong giới hạn nghỉ|Dentro del límite estático
+hypothetical|Trial demand (other contact fixed)|Lực thử (giữ lực ở tiếp xúc kia)|Demanda de prueba (otro contacto fijo)
+noCap|Zero static capacity|Giới hạn nghỉ bằng không|Capacidad estática cero
+forceTarget|Target|Mục tiêu|Objetivo
+interfaceLabels|Interface labels|Nhãn mặt tiếp xúc|Etiquetas de contacto
+staticShort|Static|Ma sát nghỉ|Estática
+kineticShort|Kinetic|Ma sát trượt|Cinética
+staticFriction|Static friction|Ma sát nghỉ|Fricción estática
+kineticFriction|Kinetic friction|Ma sát trượt|Fricción cinética
+g8|The interface labels show the active coefficient and actual friction magnitude, not the maximum static friction. Turn them off to simplify the apparatus view.|Nhãn mặt tiếp xúc cho biết hệ số đang áp dụng và độ lớn ma sát thực tế, không phải ma sát nghỉ cực đại. Có thể tắt nhãn để đơn giản hóa mô hình.|Las etiquetas de contacto muestran el coeficiente activo y la magnitud real de la fricción, no la fricción estática máxima. Desactívalas para simplificar el montaje.
+showGuide|Show how to explore|Hiện hướng dẫn khám phá|Mostrar cómo explorar
+explain|Explain|Giải thích|Explicar
+close|Close|Đóng|Cerrar
+zoomIn|⤢ Zoom in|⤢ Phóng to|⤢ Ampliar
+zoomOut|⤡ Unzoom|⤡ Thu nhỏ|⤡ Reducir
+movingNow|Currently moving|Đang chuyển động|En movimiento
+restNow|Currently at rest|Đang đứng yên|En reposo
+forceScale|Force arrow scale|Tỉ lệ vectơ lực|Escala de flechas de fuerza
+scaleUnits|diagram units/N|đơn vị hình/N|unidades del diagrama/N
+fixedScale|Fixed scale; // marks a vector continuing beyond the drawing.|Tỉ lệ cố định; // đánh dấu vectơ kéo dài ra ngoài hình.|Escala fija; // indica un vector que continúa fuera del dibujo.
+muGuide|All coefficient sliders range from 0 to 1. Kinetic friction cannot exceed static friction (μₖ ≤ μₛ).|Mọi thanh hệ số từ 0 đến 1. Hệ số trượt không vượt hệ số nghỉ (μₖ ≤ μₛ).|Todos los deslizadores van de 0 a 1. La fricción cinética no puede superar la estática (μₖ ≤ μₛ).
+muLimited|Kinetic coefficient stopped at the static coefficient. Increase μₛ first if you need a higher μₖ.|Hệ số trượt dừng ở hệ số nghỉ. Tăng μₛ trước nếu cần μₖ lớn hơn.|El coeficiente cinético se limita al estático. Aumenta μₛ primero si necesitas un μₖ mayor.
+muReduced|Lowering the static coefficient also lowered the kinetic coefficient to maintain μₖ ≤ μₛ.|Giảm hệ số nghỉ cũng làm giảm hệ số trượt để giữ μₖ ≤ μₛ.|Reducir el coeficiente estático también redujo el cinético para mantener μₖ ≤ μₛ.
+helpFBD|Choose A, B, or A+B. The dashed boundary shows what belongs to the combined system. A force appears only if its source lies outside the chosen system. The arrows use a fixed scale: changing one force does not resize the others. Use the scale selector only when you want to change the drawing scale. The // symbol marks a vector extending past the edge. The net-force, acceleration and velocity diagrams show different quantities, not additional forces.|Chọn A, B hoặc A+B. Đường nét đứt xác định hệ kết hợp. Chỉ các lực có nguồn bên ngoài hệ đã chọn mới xuất hiện. Các vectơ lực có tỉ lệ cố định. Chỉ đổi tỉ lệ khi cần. Ký hiệu // chỉ vectơ vượt mép hình. Hợp lực, gia tốc và vận tốc là các đại lượng khác nhau.|Elige A, B o A+B. El límite discontinuo muestra el sistema conjunto. Solo aparecen fuerzas de origen externo al sistema elegido. Las flechas usan una escala fija: cambiar una fuerza no cambia el tamaño de las otras. Ajusta la escala solo cuando lo necesites. // marca un vector que rebasa el dibujo. Fuerza neta, aceleración y velocidad son magnitudes distintas.
+helpInterfaces|Each interface has its own normal force, actual friction force, and static capacity. Static friction adjusts to the force required up to its capacity; it need not equal μₛN. When sliding begins, kinetic friction has magnitude μₖN. Red means sticking and green means sliding or about to slide. Look at relative velocity: a moving pair of blocks can still stick to each other.|Mỗi mặt tiếp xúc có phản lực, lực ma sát thực tế và giới hạn ma sát nghỉ riêng. Ma sát nghỉ tự điều chỉnh đến giới hạn, không nhất thiết bằng μₛN. Khi trượt, ma sát trượt có độ lớn μₖN. Đỏ là không trượt, xanh là đang hoặc sắp trượt. Hãy xét vận tốc tương đối.|Cada contacto tiene su fuerza normal, fricción real y capacidad estática propias. La fricción estática se ajusta hasta su límite y no tiene que ser μₛN. Al deslizar, la fricción cinética tiene magnitud μₖN. Rojo indica adherencia; verde, deslizamiento o inicio inminente. Observa la velocidad relativa: dos bloques que se mueven pueden seguir adheridos.
+helpThreshold|These are calculated predictions for your current masses and coefficients, not extra forces. Select Set to copy a threshold into the applied-force control; it does not change the initial condition or force mode. For a direct threshold test, select constant force and the stated initial condition. At an exact static limit, sticking can still occur; increase the force slightly past the limit to examine slipping.|Đây là các giá trị dự đoán từ khối lượng và hệ số hiện tại, không phải lực bổ sung. Chọn Đặt để đưa giá trị vào lực tác dụng; không đổi điều kiện ban đầu hay chế độ lực. Chọn lực không đổi và điều kiện ban đầu thích hợp để kiểm tra. Tại đúng giới hạn nghỉ vẫn có thể không trượt; tăng nhẹ qua giới hạn để quan sát trượt.|Son predicciones calculadas a partir de masas y coeficientes actuales, no fuerzas adicionales. Fijar copia el umbral al control de fuerza aplicada; no cambia la condición inicial ni el modo. Para probarlo, selecciona fuerza constante y la condición indicada. En el límite estático aún puede haber adherencia; aumenta ligeramente la fuerza para observar el deslizamiento.
+helpStart0|Start with both blocks at rest. The table resists the applied force until its maximum static friction is reached. A little more force makes B move; A may then stick to B or slip depending on the upper interface.|Bắt đầu khi cả hai khối đứng yên. Bàn cản lực tác dụng đến giới hạn ma sát nghỉ. Tăng nhẹ lực để B chuyển động; A có thể đi cùng hoặc trượt tùy mặt tiếp xúc trên.|Comienza con ambos bloques en reposo. La mesa resiste hasta su fricción estática máxima. Un poco más de fuerza hace que B se mueva; A puede acompañarlo o deslizar según el contacto superior.
+helpStart1|With the top block tethered and both blocks at rest, the two interfaces can both resist B's motion. The threshold is the sum of their maximum static friction forces. Exceed it to pull B out from beneath A.|Khi khối trên bị giữ và cả hai đứng yên, cả hai mặt tiếp xúc đều cản B. Ngưỡng bằng tổng hai lực ma sát nghỉ cực đại. Vượt ngưỡng để kéo B ra khỏi A.|Con A sujeto y ambos bloques en reposo, los dos contactos resisten el movimiento de B. El umbral es la suma de ambas fricciones estáticas máximas. Supéralo para sacar B de debajo de A.
+helpStart2|With both blocks at rest, the weaker maximum static friction of the two interfaces is reached first. Apply a little more force and at least one block begins moving; the bottom block may remain stationary.|Khi cả hai đứng yên, giới hạn ma sát nghỉ nhỏ hơn của hai mặt tiếp xúc bị vượt trước. Tăng nhẹ lực để ít nhất một khối bắt đầu chuyển động; B có thể vẫn đứng yên.|Con ambos bloques en reposo se alcanza primero la menor capacidad estática de los dos contactos. Aumenta un poco la fuerza y al menos un bloque empieza a moverse; B puede seguir quieto.
+helpUpper|This is the greatest rightward applied force that can keep an already right-moving stack moving together without internal slip. At the limit the contact between A and B is at maximum static friction. Increase beyond it and the blocks begin to slip relative to one another.|Đây là lực kéo sang phải lớn nhất giữ hai khối đang đi sang phải không trượt tương đối. Tại giới hạn, ma sát nghỉ giữa A và B đạt cực đại. Vượt giới hạn thì hai khối trượt tương đối.|Es la mayor fuerza hacia la derecha que mantiene juntos a los bloques que ya se mueven a la derecha. En el límite, la fricción estática entre A y B llega al máximo. Al superarlo, empiezan a deslizar entre sí.
+helpLower|For blocks already moving together to the right, this is the smallest permitted rightward force that maintains no slip. If the table slows B too strongly compared with A, the blocks can slip even while slowing down. A zero lower bound means zero applied force is allowed, provided the upper bound exists.|Với hai khối đang đi cùng sang phải, đây là lực nhỏ nhất cho phép không trượt. Nếu bàn làm B chậm quá mạnh so với A, hai khối có thể trượt khi giảm tốc. Cận dưới bằng không nghĩa là lực bằng không được phép nếu tồn tại cận trên.|Para bloques que ya avanzan juntos a la derecha, es la menor fuerza permitida que conserva la adherencia. Si la mesa frena demasiado B respecto a A, pueden deslizar aunque ralenticen. Un límite inferior cero permite fuerza nula, si existe el límite superior.
+helpAmax|This is the largest signed acceleration the already right-moving stack can share without exceeding static friction between A and B. A negative value means that even the largest allowed common acceleration points left (slowing a right-moving stack). If no no-slip force interval exists, this is only a theoretical boundary.|Đây là gia tốc có dấu lớn nhất mà hai khối đang đi sang phải có thể chia sẻ mà không vượt ma sát nghỉ giữa A và B. Giá trị âm nghĩa là gia tốc chung lớn nhất hướng trái (làm chậm hệ). Nếu không có khoảng lực không trượt thì đây chỉ là giới hạn lý thuyết.|Es la mayor aceleración con signo que un conjunto ya en movimiento a la derecha puede compartir sin superar la fricción estática entre A y B. Un valor negativo indica aceleración hacia la izquierda (frenado). Si no existe intervalo de fuerzas sin deslizamiento, es solo un límite teórico.
+helpMaintain|This is the applied force that balances both kinetic friction forces when B is already sliding to the right under tethered A. B then moves with constant velocity, not zero velocity. From rest, this force may be too small to start motion.|Đây là lực cân bằng hai lực ma sát trượt khi B đã trượt sang phải dưới A bị giữ. B chuyển động với vận tốc không đổi, không phải vận tốc bằng không. Từ nghỉ, lực này có thể chưa đủ để khởi động.|Es la fuerza aplicada que equilibra ambas fricciones cinéticas cuando B ya desliza hacia la derecha bajo A sujeto. B mantiene velocidad constante, no velocidad cero. Desde reposo, puede no bastar para iniciar el movimiento.
+helpImpossible|With these settings, no nonnegative rightward applied force keeps the already moving stack stuck together. Change the masses or friction coefficients.|Với các thông số này, không có lực kéo sang phải không âm nào giữ hai khối đang chuyển động cùng nhau. Hãy đổi khối lượng hoặc hệ số ma sát.|Con estos ajustes no existe una fuerza aplicada no negativa hacia la derecha que mantenga unidos los bloques en movimiento. Cambia masas o coeficientes.
+exampleTitle|Example loaded|Đã tải ví dụ|Ejemplo cargado
+example0|Both blocks start moving right at 2 m/s. A 35 N force pulls B. Observe which friction interface sticks and which slides, and whether their accelerations match.|Cả hai khối ban đầu đi sang phải với 2 m/s. Lực 35 N kéo B. Quan sát mặt tiếp xúc nào không trượt, mặt nào trượt và gia tốc có bằng nhau không.|Ambos bloques comienzan hacia la derecha a 2 m/s. Una fuerza de 35 N tira de B. Observa qué contacto se adhiere o desliza y si sus aceleraciones coinciden.
+example1|Both blocks start at rest. A is held by the rope; a 35 N force pulls B. Compare the two static friction capacities with the applied force, then run the experiment.|Cả hai khối ban đầu đứng yên. A được giữ bằng dây; lực 35 N kéo B. So sánh hai giới hạn ma sát nghỉ với lực tác dụng, rồi chạy thí nghiệm.|Ambos bloques comienzan en reposo. A está sujeto por la cuerda; una fuerza de 35 N tira de B. Compara ambas capacidades estáticas con la fuerza aplicada y luego ejecuta el experimento.
+example2|Both blocks start at rest. A 25 N force pulls A. Compare the friction available between the blocks with the table's resistance. Predict whether B will move, then run.|Cả hai khối ban đầu đứng yên. Lực 25 N kéo A. So sánh ma sát giữa các khối với lực cản của bàn. Dự đoán B có chuyển động không, rồi chạy.|Ambos bloques comienzan en reposo. Una fuerza de 25 N tira de A. Compara la fricción entre bloques con la resistencia de la mesa. Predice si B se moverá y luego ejecuta.
+exampleValues|Masses: A = 2 kg, B = 5 kg. Block–block coefficients: static 0.40, kinetic 0.25. Block–table: static 0.30, kinetic 0.20. g = 9.8 m/s²; constant applied force.|Khối lượng: A = 2 kg, B = 5 kg. Hệ số khối–khối: nghỉ 0,40; trượt 0,25. Khối–bàn: nghỉ 0,30; trượt 0,20. g = 9,8 m/s²; lực không đổi.|Masas: A = 2 kg, B = 5 kg. Coeficientes bloque–bloque: estático 0,40, cinético 0,25. Bloque–mesa: estático 0,30, cinético 0,20. g = 9,8 m/s²; fuerza constante.
+language|Language|Ngôn ngữ|Idioma
+table|Table|Bàn|Mesa
+`;
+for(const line of rows.trim().split('\n')){const [k,en,vi,es]=line.split('|');D[k]={en,vi,es}}
+const guidedRows=`freeMode|Free Exploration|Khám phá tự do|Exploración libre
+guidedMode|Guided Challenges|Thử thách có hướng dẫn|Retos guiados
+freeNote|Adjust any setting and explore freely.|Tự do điều chỉnh mọi thông số và khám phá.|Cambia cualquier ajuste y explora libremente.
+guidedModeNote|Predict, experiment, check, and explain. Your free-exploration setup is saved while you work here.|Dự đoán, thử nghiệm, kiểm tra và giải thích. Thiết lập khám phá tự do được giữ lại trong khi bạn làm bài.|Predice, experimenta, comprueba y explica. Tu configuración de exploración libre se conserva mientras trabajas aquí.
+guidedDone|completed|hoàn thành|completados
+guidedChoose|Choose your prediction|Chọn dự đoán|Elige tu predicción
+guidedPredict|1. Predict before you change anything|1. Dự đoán trước khi thay đổi|1. Predice antes de cambiar nada
+guidedTry|2. Experiment with the blue-outlined control|2. Thử nghiệm với nút điều chỉnh viền xanh|2. Experimenta con el control de borde azul
+guidedSubmitPrediction|Check prediction|Kiểm tra dự đoán|Comprobar predicción
+guidedAdjust|Adjust trial ↓|Điều chỉnh thử nghiệm ↓|Ajustar ensayo ↓
+guidedCheck|Check trial at t = 0|Kiểm tra thử nghiệm tại t = 0|Comprobar ensayo en t = 0
+guidedHint|Hint|Gợi ý|Pista
+guidedHintMore|Next hint|Gợi ý tiếp theo|Siguiente pista
+guidedReset|Restart challenge|Bắt đầu lại thử thách|Reiniciar reto
+guidedNext|Next challenge →|Thử thách tiếp →|Siguiente reto →
+guidedFinish|Return to Free Exploration|Về khám phá tự do|Volver a exploración libre
+guidedCheckNote|Check evaluates the initial state with your chosen settings and returns the simulation to t = 0. You can run it to observe the motion.|Kiểm tra đánh giá trạng thái ban đầu theo thông số bạn chọn và đưa mô phỏng về t = 0. Bạn có thể chạy để quan sát chuyển động.|La comprobación evalúa el estado inicial con tus ajustes y devuelve la simulación a t = 0. Puedes ejecutarla para observar el movimiento.
+guidedThresholdNote|Critical force values and the worked solution are available after this trial is solved. Use the force diagram, interface labels and hints first.|Các lực tới hạn và lời giải xuất hiện sau khi giải được thử thách. Trước hết hãy dùng sơ đồ lực, nhãn mặt tiếp xúc và gợi ý.|Los valores críticos y la solución aparecen al resolver el reto. Usa primero el diagrama de fuerzas, las etiquetas de contacto y las pistas.
+guidedLocked|Other physical settings are fixed for this challenge.|Các thông số vật lý khác được giữ cố định trong thử thách này.|Los demás ajustes físicos están fijos en este reto.
+guidedEditable|Adjust only:|Chỉ điều chỉnh:|Ajusta solo:
+guidedBefore|Make a prediction to unlock the experiment.|Hãy dự đoán để mở khóa thử nghiệm.|Haz una predicción para desbloquear el experimento.
+guidedPredRight|Good prediction! Change the highlighted control, inspect the diagram, then check the trial.|Dự đoán đúng! Thay đổi thông số viền xanh, xem sơ đồ rồi kiểm tra thử nghiệm.|¡Buena predicción! Cambia el control resaltado, observa el diagrama y comprueba el ensayo.
+guidedPredWrong|Not quite. Think about what changes at the contact surfaces. Try another prediction or use a hint.|Chưa đúng. Hãy nghĩ về điều thay đổi tại các mặt tiếp xúc. Thử dự đoán khác hoặc dùng gợi ý.|No del todo. Piensa en lo que cambia en las superficies de contacto. Intenta otra predicción o usa una pista.
+guidedTrialWrong|Not yet. Compare these initial-state results with the goal. Adjust the highlighted control again.|Chưa đạt. So sánh kết quả trạng thái ban đầu với mục tiêu. Hãy điều chỉnh lại thông số viền xanh.|Todavía no. Compara estos resultados iniciales con el objetivo. Ajusta otra vez el control resaltado.
+guidedTrialRight|Challenge complete!|Hoàn thành thử thách!|¡Reto completado!
+guidedAll|All eight challenges complete! Return to Free Exploration to design your own experiments, or revisit any challenge.|Đã hoàn thành cả tám thử thách! Về khám phá tự do để tự thiết kế thí nghiệm hoặc làm lại thử thách bất kỳ.|¡Has completado los ocho retos! Vuelve a exploración libre para diseñar tus propios experimentos o repasa cualquier reto.
+guidedInitial|Initial results|Kết quả ban đầu|Resultados iniciales
+guidedNoChange|Change the highlighted control before checking your trial.|Hãy thay đổi thông số viền xanh trước khi kiểm tra thử nghiệm.|Cambia el control resaltado antes de comprobar el ensayo.
+guidedSolved|Successful settings are held. Run to observe, continue, or restart this challenge.|Các thông số thành công được giữ nguyên. Chạy mô phỏng để quan sát, tiếp tục hoặc bắt đầu lại thử thách.|Se conservan los ajustes correctos. Ejecuta para observar, continúa o reinicia el reto.
+guidedSuccessHeading|3. Challenge complete — ready to move on!|3. Hoàn thành thử thách — sẵn sàng tiếp tục!|3. Reto completado — ¡listo para avanzar!
+guidedTryAgainHeading|Try again — keep investigating!|Thử lại — tiếp tục khám phá!|¡Inténtalo de nuevo y sigue investigando!
+guidedPredictionHeading|Prediction correct!|Dự đoán đúng!|¡Predicción correcta!
+gmu|Kinetic coefficient μₖ₂ (block–table)|Hệ số ma sát trượt μₖ₂ (khối–bàn)|Coeficiente cinético μₖ₂ (bloque–mesa)
+gc0nav|Static friction|Ma sát nghỉ|Fricción estática
+gc0title|Make static friction adjust|Làm ma sát nghỉ tự điều chỉnh|Haz que la fricción estática se ajuste
+gc0goal|Both blocks are at rest. Change the pull on B until the table's actual friction is [[12 N (±0.25 N)]], while [[both blocks remain at rest]].|Hai khối đang đứng yên. Đổi lực kéo B để ma sát thực tế của bàn bằng [[12 N (±0,25 N)]] và [[cả hai khối vẫn đứng yên]].|Ambos bloques están en reposo. Cambia la fuerza sobre B hasta que la fricción real de la mesa sea de [[12 N (±0,25 N)]], [[sin que se mueva ningún bloque]].
+gc0q|If the pull increases but the stack remains at rest, what happens to the table's static friction?|Nếu lực kéo tăng nhưng hệ vẫn đứng yên, ma sát nghỉ của bàn thay đổi thế nào?|Si aumenta la fuerza pero los bloques siguen en reposo, ¿qué ocurre con la fricción estática de la mesa?
+gc0a0|It stays at its maximum.|Luôn bằng giá trị cực đại.|Permanece en su máximo.
+gc0a1|It increases to balance the pull.|Tăng để cân bằng lực kéo.|Aumenta para equilibrar la fuerza.
+gc0a2|It becomes kinetic immediately.|Ngay lập tức thành ma sát trượt.|Se convierte enseguida en cinética.
+gc0h1|At rest the horizontal net force on the stack is zero. The table friction balances the applied force until its capacity is reached.|Khi đứng yên, hợp lực theo phương ngang bằng không. Ma sát bàn cân bằng lực tác dụng cho đến giới hạn.|En reposo la fuerza neta horizontal es cero. La fricción de la mesa equilibra la fuerza aplicada hasta su límite.
+gc0h2|Here N₂ = 70 N and the static limit is 0.30 × 70 = 21 N. For 12 N of actual friction, choose a pull of 12 N.|Ở đây N₂ = 70 N và giới hạn ma sát nghỉ là 0,30 × 70 = 21 N. Để ma sát thực tế bằng 12 N, chọn lực kéo 12 N.|Aquí N₂ = 70 N y el límite estático es 0,30 × 70 = 21 N. Para una fricción real de 12 N, elige una fuerza de 12 N.
+gc0why|Static friction is a response, not automatically μₛN. It matches the required 12 N, below its 21 N capacity. A is not being pushed horizontally, so the block–block friction is zero.|Ma sát nghỉ tự điều chỉnh, không mặc định bằng μₛN. Nó cân bằng 12 N, dưới giới hạn 21 N. A không chịu lực ngang nên ma sát giữa hai khối bằng không.|La fricción estática responde a la necesidad: no es automáticamente μₛN. Equilibra 12 N, por debajo de 21 N. A no tiene fuerza horizontal, por lo que la fricción entre bloques es cero.
+gc1nav|Move together|Cùng chuyển động|Moverse juntos
+gc1title|Make both blocks accelerate together|Cho hai khối cùng gia tốc|Haz que ambos aceleren juntos
+gc1goal|The stack is already moving right. Increase the pull on B so both blocks have a common initial acceleration of [[+2.00 m/s² (±0.05)]], [[without slipping between them]].|Hệ đã chuyển động sang phải. Tăng lực kéo B để hai khối cùng gia tốc ban đầu [[+2,00 m/s² (±0,05)]], [[không trượt tương đối]].|Los bloques ya avanzan a la derecha. Aumenta la fuerza sobre B para que ambos tengan una aceleración inicial común de [[+2,00 m/s² (±0,05)]], [[sin deslizar entre sí]].
+gc1q|When the moving blocks accelerate together to the right, which force accelerates A?|Khi hai khối cùng tăng tốc sang phải, lực nào làm A tăng tốc?|Cuando los bloques en movimiento aceleran juntos a la derecha, ¿qué fuerza acelera a A?
+gc1a0|Kinetic friction from the table.|Ma sát trượt từ bàn.|La fricción cinética de la mesa.
+gc1a1|The applied force acts directly on A.|Lực tác dụng trực tiếp lên A.|La fuerza aplicada directamente a A.
+gc1a2|Static friction from B, directed right.|Ma sát nghỉ từ B hướng sang phải.|La fricción estática de B, hacia la derecha.
+gc1h1|Select A + B as a system. Block–block friction is internal. Only the applied force and kinetic table friction contribute to the net horizontal force.|Chọn hệ A + B. Ma sát giữa hai khối là nội lực. Chỉ lực tác dụng và ma sát trượt của bàn góp vào hợp lực ngang.|Selecciona el sistema A + B. La fricción entre bloques es interna. Solo la fuerza aplicada y la fricción cinética de la mesa contribuyen a la fuerza neta horizontal.
+gc1h2|The total mass is 7 kg, and kinetic table friction is 14 N. Use F − 14 = 7 × 2 to find the required pull.|Tổng khối lượng 7 kg, ma sát trượt bàn 14 N. Dùng F − 14 = 7 × 2 để tìm lực kéo.|La masa total es 7 kg y la fricción cinética de la mesa es 14 N. Usa F − 14 = 7 × 2 para hallar la fuerza.
+gc1why|At F = 28 N, the net force on 7 kg is 14 N. A needs 4 N of rightward static friction, below its 8 N capacity. Both accelerate at 2 m/s² even though they slide on the table.|Khi F = 28 N, hợp lực lên 7 kg là 14 N. A cần 4 N ma sát nghỉ sang phải, dưới giới hạn 8 N. Cả hai gia tốc 2 m/s² dù trượt trên bàn.|Con F = 28 N, la fuerza neta sobre 7 kg es 14 N. A necesita 4 N de fricción estática hacia la derecha, por debajo de 8 N. Ambos aceleran a 2 m/s² mientras deslizan sobre la mesa.
+gc2nav|No-slip limit|Giới hạn không trượt|Límite sin deslizamiento
+gc2title|Find the greatest pull without slip|Tìm lực kéo lớn nhất không trượt|Halla la fuerza máxima sin deslizamiento
+gc2goal|The stack is already moving right. Increase the pull on B to the [[largest value that keeps A and B together]]. Get within [[0.1 N below the limit, without exceeding it]].|Hệ đã chuyển động sang phải. Tăng lực kéo B đến [[giá trị lớn nhất giữ A và B cùng chuyển động]]. Đạt trong khoảng [[0,1 N dưới giới hạn, không vượt quá]].|Los bloques ya avanzan a la derecha. Aumenta la fuerza sobre B al [[valor máximo que los mantiene juntos]]. Acércate a [[0,1 N por debajo del límite, sin superarlo]].
+gc2q|At the no-slip limit, what is true of friction between A and B?|Tại giới hạn không trượt, ma sát giữa A và B có đặc điểm gì?|En el límite sin deslizamiento, ¿qué es cierto de la fricción entre A y B?
+gc2a0|Static friction reaches its maximum capacity.|Ma sát nghỉ đạt giá trị cực đại.|La fricción estática alcanza su capacidad máxima.
+gc2a1|Kinetic friction reaches its maximum.|Ma sát trượt đạt giá trị cực đại.|La fricción cinética llega a su máximo.
+gc2a2|The friction force must be zero.|Lực ma sát phải bằng không.|La fuerza de fricción debe ser cero.
+gc2h1|Select A. Its only horizontal force is block–block friction. The largest acceleration without slip is μₛ₁g.|Chọn A. Lực ngang duy nhất là ma sát giữa hai khối. Gia tốc lớn nhất không trượt là μₛ₁g.|Selecciona A. Su única fuerza horizontal es la fricción entre bloques. La aceleración máxima sin deslizamiento es μₛ₁g.
+gc2h2|The maximum common acceleration is 0.40 × 10 = 4 m/s². For A + B, F − 14 = 7 × 4. Enter the limit or a value just below it.|Gia tốc chung cực đại là 0,40 × 10 = 4 m/s². Với A + B, F − 14 = 7 × 4. Nhập giới hạn hoặc ngay dưới nó.|La aceleración común máxima es 0,40 × 10 = 4 m/s². Para A + B, F − 14 = 7 × 4. Introduce el límite o un valor apenas inferior.
+gc2why|At F = 42 N, a = 4 m/s² and A needs exactly 8 N of static friction. That is its maximum capacity. The table is already sliding, so its 14 N kinetic friction must be included.|Khi F = 42 N, a = 4 m/s² và A cần đúng 8 N ma sát nghỉ, bằng giới hạn. Bàn đã trượt nên phải tính 14 N ma sát trượt.|Con F = 42 N, a = 4 m/s² y A necesita exactamente 8 N de fricción estática, su capacidad máxima. La mesa ya está deslizando, por lo que se deben incluir los 14 N de fricción cinética.
+gc3nav|Cause slipping|Gây trượt|Provocar deslizamiento
+gc3title|Cross the static-friction boundary|Vượt giới hạn ma sát nghỉ|Supera el límite de fricción estática
+gc3goal|Start at the no-slip limit from the previous challenge. Increase the force on B until [[A slips relative to B and B accelerates faster than A]]. Observe the interface color and both acceleration vectors.|Bắt đầu tại giới hạn không trượt ở thử thách trước. Tăng lực trên B để [[A trượt tương đối với B và B gia tốc lớn hơn A]]. Quan sát màu mặt tiếp xúc và hai vectơ gia tốc.|Empieza en el límite sin deslizamiento anterior. Aumenta la fuerza sobre B hasta que [[A deslice respecto de B y B acelere más que A]]. Observa el color del contacto y ambos vectores de aceleración.
+gc3q|What happens to the friction on A when the static limit is exceeded?|Ma sát trên A thay đổi thế nào khi vượt giới hạn ma sát nghỉ?|¿Qué ocurre con la fricción sobre A cuando se supera el límite estático?
+gc3a0|It keeps increasing indefinitely.|Tiếp tục tăng mãi.|Sigue aumentando sin límite.
+gc3a1|It becomes zero.|Bằng không.|Se vuelve cero.
+gc3a2|It switches to kinetic friction.|Chuyển thành ma sát trượt.|Pasa a ser fricción cinética.
+gc3h1|Look for a green block–block surface and different accelerations. The friction on A then depends on μₖ₁, not on F.|Tìm mặt khối–khối màu xanh và hai gia tốc khác nhau. Khi đó ma sát trên A phụ thuộc μₖ₁, không phụ thuộc F.|Busca el contacto verde entre bloques y aceleraciones diferentes. Entonces la fricción sobre A depende de μₖ₁, no de F.
+gc3h2|Try 43 N. Kinetic friction on A is 0.25 × 20 = 5 N, so its acceleration becomes 2.5 m/s².|Thử 43 N. Ma sát trượt trên A bằng 0,25 × 20 = 5 N nên gia tốc A là 2,5 m/s².|Prueba 43 N. La fricción cinética sobre A es 0,25 × 20 = 5 N, así que su aceleración es 2,5 m/s².
+gc3why|Above 42 N, A can no longer match B's acceleration. The block–block friction magnitude falls from 8 N at the limit to 5 N during sliding. A accelerates right at 2.5 m/s²; B accelerates independently.|Trên 42 N, A không thể theo kịp gia tốc của B. Ma sát giữa hai khối giảm từ 8 N tại giới hạn xuống 5 N khi trượt. A gia tốc sang phải 2,5 m/s²; B có gia tốc riêng.|Por encima de 42 N, A ya no puede igualar la aceleración de B. La fricción entre bloques cae de 8 N en el límite a 5 N al deslizar. A acelera a la derecha a 2,5 m/s²; B acelera independientemente.
+gc4nav|Tethered start|Kéo khối dưới|Inicio con cuerda
+gc4title|Pull B out from under tethered A|Kéo B ra dưới A bị giữ|Saca B de debajo de A sujeto
+gc4goal|A is held by the rope and both blocks start at rest. Find a pull just strong enough to start B sliding: [[greater than the breakaway force, but at most 0.5 N above it]].|A bị giữ bằng dây và hai khối đứng yên. Tìm lực kéo vừa đủ để B bắt đầu trượt: [[lớn hơn lực tới hạn nhưng không quá 0,5 N trên nó]].|A está sujeto por la cuerda y ambos parten del reposo. Halla una fuerza apenas suficiente para que B deslice: [[mayor que la fuerza de arranque, pero como máximo 0,5 N por encima]].
+gc4q|Which static friction capacities can oppose the pull on B before it starts to slide?|Những giới hạn ma sát nghỉ nào cản lực kéo B trước khi B bắt đầu trượt?|¿Qué capacidades de fricción estática pueden oponerse a la fuerza sobre B antes de deslizar?
+gc4a0|Only block–block friction.|Chỉ ma sát khối–khối.|Solo la fricción entre bloques.
+gc4a1|Both block–block and block–table friction.|Cả ma sát khối–khối và khối–bàn.|La fricción entre bloques y con la mesa.
+gc4a2|Only block–table friction.|Chỉ ma sát khối–bàn.|Solo la fricción con la mesa.
+gc4h1|Draw the free-body diagram for B. Both contact surfaces resist its rightward motion. Their static capacities add at breakaway.|Vẽ sơ đồ lực B. Cả hai mặt tiếp xúc cản B đi sang phải. Các giới hạn ma sát nghỉ cộng lại khi bắt đầu trượt.|Dibuja el diagrama de cuerpo libre de B. Ambos contactos se oponen a su movimiento hacia la derecha. Sus capacidades estáticas se suman al arrancar.
+gc4h2|N₁ = 20 N and N₂ = 70 N. The maximum static resistances are 0.40 × 20 and 0.30 × 70. Enter a force just above their sum.|N₁ = 20 N và N₂ = 70 N. Lực cản nghỉ cực đại là 0,40 × 20 và 0,30 × 70. Nhập lực ngay trên tổng của chúng.|N₁ = 20 N y N₂ = 70 N. Las resistencias estáticas máximas son 0,40 × 20 y 0,30 × 70. Introduce una fuerza apenas superior a su suma.
+gc4why|The breakaway threshold is 8 + 21 = 29 N. At exactly 29 N the stack can remain at rest; a force just above it starts B sliding. A remains stationary because the rope balances the friction acting on it.|Ngưỡng bắt đầu trượt là 8 + 21 = 29 N. Tại đúng 29 N hệ có thể vẫn đứng yên; lực lớn hơn một chút làm B trượt. A đứng yên vì lực căng cân bằng ma sát tác dụng lên A.|El límite de arranque es 8 + 21 = 29 N. Exactamente a 29 N el conjunto puede seguir en reposo; una fuerza apenas mayor hace deslizar B. A permanece quieto porque la cuerda equilibra la fricción sobre él.
+gc5nav|Steady sliding|Trượt đều|Deslizamiento uniforme
+gc5title|Keep tethered B sliding at constant velocity|Giữ B trượt với vận tốc không đổi|Mantén B deslizando a velocidad constante
+gc5goal|B is already sliding right underneath stationary A. Adjust the pull so B continues at [[constant velocity]]: its initial acceleration must be [[within ±0.05 m/s² of zero]].|B đã trượt sang phải dưới A đứng yên. Điều chỉnh lực kéo để B tiếp tục chuyển động với [[vận tốc không đổi]]: gia tốc ban đầu [[trong khoảng ±0,05 m/s² quanh 0]].|B ya desliza a la derecha bajo A inmóvil. Ajusta la fuerza para que B continúe a [[velocidad constante]]: su aceleración inicial debe estar [[dentro de ±0,05 m/s² de cero]].
+gc5q|Compared with the force needed to start B from rest, what force is needed to keep it sliding at constant speed?|So với lực cần để B bắt đầu chuyển động, cần lực thế nào để giữ B trượt đều?|En comparación con la fuerza necesaria para arrancar B, ¿qué fuerza se necesita para mantenerlo a rapidez constante?
+gc5a0|Less, because both contacts now have kinetic friction.|Nhỏ hơn, vì cả hai mặt có ma sát trượt.|Menor, porque ambos contactos tienen fricción cinética.
+gc5a1|Exactly the same.|Bằng đúng như trước.|Exactamente la misma.
+gc5a2|More, because B is moving.|Lớn hơn, vì B đang chuyển động.|Mayor, porque B está en movimiento.
+gc5h1|Constant velocity means zero net force, not zero velocity. Both friction forces acting on B are now kinetic.|Vận tốc không đổi nghĩa là hợp lực bằng không, không phải vận tốc bằng không. Hai lực ma sát lên B đều là ma sát trượt.|Velocidad constante significa fuerza neta cero, no velocidad cero. Ambas fuerzas de fricción sobre B son cinéticas.
+gc5h2|Balance the two kinetic friction magnitudes: 0.25 × 20 N and 0.20 × 70 N.|Cân bằng hai độ lớn ma sát trượt: 0,25 × 20 N và 0,20 × 70 N.|Equilibra las dos magnitudes de fricción cinética: 0,25 × 20 N y 0,20 × 70 N.
+gc5why|A 19 N pull balances 5 N and 14 N of kinetic friction. B moves right with zero acceleration. That same 19 N would not start the system moving from rest, because the static breakaway threshold is 29 N.|Lực kéo 19 N cân bằng 5 N và 14 N ma sát trượt. B đi sang phải với gia tốc bằng không. Cùng lực 19 N không làm hệ đang nghỉ chuyển động vì ngưỡng ma sát nghỉ là 29 N.|Una fuerza de 19 N equilibra 5 N y 14 N de fricción cinética. B avanza a la derecha con aceleración cero. Esa misma fuerza no arrancaría el sistema desde reposo, pues el límite estático es 29 N.
+gc6nav|Pull the top|Kéo khối trên|Tirar del superior
+gc6title|Make A move while B stays at rest|Cho A chuyển động còn B đứng yên|Haz que A se mueva y B quede quieto
+gc6goal|Both blocks start at rest. Pull the top block A strongly enough that it [[begins to slide to the right]], while [[B remains at rest on the table]].|Hai khối đứng yên. Kéo khối trên A đủ mạnh để [[A bắt đầu trượt sang phải]], trong khi [[B vẫn đứng yên trên bàn]].|Ambos parten del reposo. Tira de A con fuerza suficiente para que [[empiece a deslizar a la derecha]] mientras [[B permanece en reposo sobre la mesa]].
+gc6q|If A slides right over stationary B, which way does friction from A act on B?|Nếu A trượt sang phải trên B đứng yên, ma sát từ A tác dụng lên B theo hướng nào?|Si A desliza a la derecha sobre B inmóvil, ¿hacia dónde actúa la fricción de A sobre B?
+gc6a0|Left, because friction always opposes motion.|Sang trái vì ma sát luôn ngược chuyển động.|A la izquierda, porque la fricción siempre se opone al movimiento.
+gc6a1|Zero, because B is not moving.|Bằng không vì B không chuyển động.|Es cero porque B no se mueve.
+gc6a2|Right, because A tends to drag B along.|Sang phải vì A có xu hướng kéo B theo.|A la derecha, porque A tiende a arrastrar B.
+gc6h1|A and B exert equal and opposite friction forces on each other. The table can exert static friction on B to balance that drag.|A và B tác dụng lực ma sát bằng nhau và ngược chiều. Bàn có thể tác dụng ma sát nghỉ lên B để cân bằng lực kéo theo.|A y B se ejercen fuerzas de fricción iguales y opuestas. La mesa puede ejercer fricción estática sobre B para equilibrar ese arrastre.
+gc6h2|A's static capacity is 8 N. B's table static capacity is 21 N. Try a pull slightly greater than 8 N.|Giới hạn ma sát nghỉ của A là 8 N. Giới hạn ma sát nghỉ ở bàn là 21 N. Thử lực kéo lớn hơn 8 N một chút.|La capacidad estática de A es 8 N. La de B con la mesa es 21 N. Prueba una fuerza apenas superior a 8 N.
+gc6why|Above 8 N the top block starts sliding. Kinetic friction on A points left with magnitude 5 N; the equal friction on B points right. Static table friction of 5 N left keeps B at rest.|Trên 8 N khối trên bắt đầu trượt. Ma sát trượt trên A hướng trái, độ lớn 5 N; lực ma sát tương ứng trên B hướng phải. Ma sát nghỉ của bàn 5 N sang trái giữ B đứng yên.|Por encima de 8 N, el bloque superior empieza a deslizar. La fricción cinética sobre A es de 5 N hacia la izquierda; la fricción igual sobre B apunta a la derecha. La fricción estática de la mesa de 5 N hacia la izquierda mantiene B en reposo.
+gc7nav|Restore no slip|Khôi phục không trượt|Restaurar adherencia
+gc7title|Make the top-pulled stack accelerate together|Cho hệ kéo ở trên cùng gia tốc|Haz que el conjunto tirado desde arriba acelere unido
+gc7goal|Both blocks start moving right together, but the 10 N pull on A initially causes internal slipping. [[Change ONLY the table's kinetic coefficient μₖ₂]] so the blocks instead share a [[positive initial acceleration with no internal slip]]. Check from the initial condition, not after they have already separated.|Hai khối ban đầu cùng đi sang phải, nhưng lực kéo A 10 N làm chúng bắt đầu trượt tương đối. [[CHỈ đổi hệ số ma sát trượt bàn μₖ₂]] để hai khối có [[cùng gia tốc ban đầu dương và không trượt tương đối]]. Kiểm tra từ trạng thái ban đầu, không phải sau khi đã trượt tách.|Ambos empiezan moviéndose juntos a la derecha, pero la fuerza de 10 N sobre A provoca deslizamiento interno. [[Cambia SOLO el coeficiente cinético de la mesa μₖ₂]] para que compartan una [[aceleración inicial positiva sin deslizar entre sí]]. Comprueba desde el estado inicial, no después de separarse.
+gc7q|Which change can help static friction between A and B maintain common acceleration?|Thay đổi nào có thể giúp ma sát nghỉ giữa A và B duy trì gia tốc chung?|¿Qué cambio puede ayudar a la fricción estática entre A y B a mantener la aceleración común?
+gc7a0|Increase the table's kinetic friction.|Tăng ma sát trượt của bàn.|Aumentar la fricción cinética de la mesa.
+gc7a1|Decrease the table's kinetic friction.|Giảm ma sát trượt của bàn.|Disminuir la fricción cinética de la mesa.
+gc7a2|Table friction has no effect on the block–block interaction.|Ma sát bàn không ảnh hưởng đến tương tác giữa hai khối.|La fricción de la mesa no afecta la interacción entre bloques.
+gc7h1|B is dragged by A but opposed by the table. A must supply enough friction to overcome the table and accelerate B. Reducing table friction reduces the required drag.|B bị A kéo theo nhưng bị bàn cản. A phải cung cấp đủ ma sát để thắng lực cản bàn và gia tốc B. Giảm ma sát bàn làm giảm lực kéo theo cần thiết.|A arrastra B mientras la mesa se opone. A debe suministrar suficiente fricción para vencer la mesa y acelerar B. Reducir la fricción de la mesa reduce el arrastre necesario.
+gc7h2|For common acceleration, a = (10 − 70 μₖ₂)/7. B needs a rightward friction force 5a + 70 μₖ₂; it must not exceed 8 N. Try μₖ₂ = 0.04.|Để cùng gia tốc, a = (10 − 70 μₖ₂)/7. B cần ma sát sang phải 5a + 70 μₖ₂, không vượt 8 N. Thử μₖ₂ = 0,04.|Para la aceleración común, a = (10 − 70 μₖ₂)/7. B necesita fricción hacia la derecha de 5a + 70 μₖ₂; no debe superar 8 N. Prueba μₖ₂ = 0,04.
+gc7why|Reducing μₖ₂ to about 0.043 or less makes no-slip acceleration possible. At μₖ₂ = 0.04, table friction is 2.8 N, common acceleration is about 1.03 m/s² and the block–block static friction is about 7.94 N, below its 8 N capacity. Both interfaces affect the outcome.|Giảm μₖ₂ xuống khoảng 0,043 hoặc thấp hơn cho phép cùng gia tốc không trượt. Với μₖ₂ = 0,04, ma sát bàn 2,8 N, gia tốc chung khoảng 1,03 m/s² và ma sát nghỉ giữa hai khối khoảng 7,94 N, dưới giới hạn 8 N. Cả hai mặt tiếp xúc ảnh hưởng đến kết quả.|Reducir μₖ₂ a aproximadamente 0,043 o menos permite acelerar sin deslizamiento. Con μₖ₂ = 0,04, la fricción de la mesa es 2,8 N, la aceleración común es de unos 1,03 m/s² y la fricción estática entre bloques de unos 7,94 N, por debajo de 8 N. Ambos contactos afectan al resultado.
+`;
+for(const row of guidedRows.trim().split('\n')){const [k,en,vi,es]=row.split('|');D[k]={en,vi,es}}
+const introRows=`introMode|Start here|Bắt đầu tại đây|Empieza aquí
+introNote|Compare the three setups before exploring.|So sánh ba bố trí trước khi khám phá.|Compara las tres configuraciones antes de explorar.
+introHeading|Same two blocks, three different force setups|Cùng hai khối, ba bố trí lực khác nhau|Dos bloques, tres configuraciones de fuerzas
+introLead|Block A rests on block B, which rests on a horizontal table. Friction at two separate contact surfaces helps determine how the blocks respond when a horizontal force is applied.|Khối A nằm trên khối B, còn B nằm trên bàn ngang. Ma sát tại hai mặt tiếp xúc riêng biệt quyết định cách các khối chuyển động khi có lực ngang tác dụng.|El bloque A está sobre el bloque B, que descansa en una mesa horizontal. La fricción en dos superficies de contacto determina cómo responden los bloques al aplicar una fuerza horizontal.
+introBigQuestion|Will they move together or slide relative to each other?|Hai khối cùng chuyển động hay trượt tương đối?|¿Se moverán juntos o deslizarán entre sí?
+introBigDetail|Compare the setups, friction forces, and accelerations. Changing just one contact can change the motion of both blocks.|So sánh bố trí, lực ma sát và gia tốc. Chỉ cần thay đổi một mặt tiếp xúc cũng có thể làm thay đổi chuyển động của cả hai khối.|Compara las configuraciones, fuerzas de fricción y aceleraciones. Cambiar un solo contacto puede modificar el movimiento de ambos bloques.
+introCompare|What changes between the three scenarios?|Điều gì thay đổi giữa ba trường hợp?|¿Qué cambia entre los tres casos?
+introSame|What stays the same?|Điều gì không thay đổi?|¿Qué tienen en común?
+introInvestigate|Investigate:|Khám phá:|Investiga:
+introD0|The pull acts directly on the bottom block B. Friction from B is the only horizontal force on the top block A.|Lực kéo tác dụng trực tiếp lên khối dưới B. Ma sát từ B là lực ngang duy nhất tác dụng lên khối trên A.|La fuerza actúa directamente sobre el bloque inferior B. La fricción de B es la única fuerza horizontal sobre el bloque superior A.
+introQ0|How large can the pull be before A slips relative to B?|Lực kéo có thể lớn đến mức nào trước khi A trượt tương đối với B?|¿Qué fuerza máxima se puede aplicar antes de que A deslice respecto de B?
+introD1|A horizontal rope holds A stationary while the applied force pulls B. Both contacts can oppose B's motion.|Một sợi dây ngang giữ A đứng yên trong khi lực kéo tác dụng lên B. Cả hai mặt tiếp xúc đều có thể cản chuyển động của B.|Una cuerda horizontal mantiene A inmóvil mientras la fuerza tira de B. Ambos contactos pueden oponerse al movimiento de B.
+introQ1|What force starts B sliding? Is that the same force needed to keep it moving at constant velocity?|Lực nào làm B bắt đầu trượt? Lực đó có bằng lực cần để B chuyển động với vận tốc không đổi không?|¿Qué fuerza inicia el deslizamiento de B? ¿Es la misma que se necesita para mantener su velocidad constante?
+introD2|The pull acts directly on the top block A. Friction from A can drag B along, while the table can oppose B's motion.|Lực kéo tác dụng trực tiếp lên khối trên A. Ma sát từ A có thể kéo B đi cùng, còn bàn có thể cản chuyển động của B.|La fuerza actúa directamente sobre el bloque superior A. La fricción de A puede arrastrar a B, mientras que la mesa puede oponerse a su movimiento.
+introQ2|Can A slide while B stays at rest? What changes would help the blocks accelerate together?|A có thể trượt khi B đứng yên không? Thay đổi gì giúp hai khối cùng gia tốc?|¿Puede A deslizar mientras B queda en reposo? ¿Qué cambios ayudarían a que ambos aceleren juntos?
+introContacts|Two independent friction interfaces|Hai mặt tiếp xúc ma sát độc lập|Dos interfaces de fricción independientes
+introContact1|A and B touch. The normal force supports A.|A và B tiếp xúc. Phản lực pháp tuyến đỡ A.|A y B se tocan. La fuerza normal sostiene a A.
+introContact2|B and the table touch. The normal force supports both blocks.|B và bàn tiếp xúc. Phản lực pháp tuyến đỡ cả hai khối.|B y la mesa se tocan. La fuerza normal sostiene ambos bloques.
+introLinked|Each interface has its own static and kinetic coefficients. Its state can differ from the other interface.|Mỗi mặt có hệ số ma sát nghỉ và trượt riêng. Trạng thái của hai mặt có thể khác nhau.|Cada interfaz tiene sus propios coeficientes estático y cinético. Su estado puede ser distinto del de la otra interfaz.
+introFriction|Static versus kinetic friction|Ma sát nghỉ và ma sát trượt|Fricción estática y cinética
+introStatic|Static / no relative sliding|Ma sát nghỉ / không trượt tương đối|Estática / sin deslizamiento relativo
+introKinetic|Kinetic / relative sliding|Ma sát trượt / trượt tương đối|Cinética / deslizamiento relativo
+introKineticDetail|Has magnitude μₖN and opposes relative sliding.|Có độ lớn μₖN và cản sự trượt tương đối.|Tiene magnitud μₖN y se opone al deslizamiento relativo.
+introRelative|Red means the surfaces are not sliding relative to each other, even when both are moving. Green means they are sliding relative to each other or beginning to slip.|Màu đỏ nghĩa là hai mặt không trượt tương đối, kể cả khi cả hai đang chuyển động. Màu xanh lá nghĩa là hai mặt đang trượt tương đối hoặc bắt đầu trượt.|El rojo indica que las superficies no deslizan entre sí, aunque ambas se muevan. El verde indica deslizamiento relativo o que está por comenzar.
+introSystems|Choose your system|Chọn hệ vật|Elige tu sistema
+introSystemsDetail|Select A, B, or A + B when constructing free-body diagrams. Only forces acting on the selected system belong in its diagram.|Chọn A, B hoặc A + B khi vẽ sơ đồ lực. Chỉ các lực tác dụng lên hệ đã chọn mới xuất hiện trên sơ đồ.|Elige A, B o A + B al construir diagramas de cuerpo libre. Solo aparecen las fuerzas que actúan sobre el sistema seleccionado.
+introSystemsNote|For A + B, block–block friction is an internal equal-and-opposite force pair. If the blocks slip, analyze their separate accelerations.|Với A + B, ma sát giữa hai khối là cặp nội lực bằng nhau và ngược chiều. Nếu hai khối trượt tương đối, hãy phân tích gia tốc riêng của mỗi khối.|En A + B, la fricción entre bloques es un par de fuerzas internas iguales y opuestas. Si deslizan entre sí, analiza sus aceleraciones por separado.
+introReady|Ready to investigate?|Sẵn sàng khám phá?|¿Listo para investigar?
+introReadyDetail|Start with guided predictions and experiments, or explore any scenario freely. Return here whenever you need a comparison.|Bắt đầu với dự đoán và thí nghiệm có hướng dẫn, hoặc tự do khám phá bất kỳ trường hợp nào. Quay lại đây bất cứ khi nào cần so sánh.|Empieza con predicciones y experimentos guiados, o explora libremente cualquier caso. Vuelve aquí cuando necesites comparar.
+introStartGuided|Start Guided Challenges →|Bắt đầu thử thách có hướng dẫn →|Iniciar retos guiados →
+introResumeGuided|Resume Guided Challenges →|Tiếp tục thử thách có hướng dẫn →|Continuar retos guiados →
+introStartFree|Explore freely →|Khám phá tự do →|Explorar libremente →
+`;
+for(const row of introRows.trim().split('\n')){const [k,en,vi,es]=row.split('|');D[k]={en,vi,es}}
+// Use the magnitude notation in the text without the pipe characters used by the dictionary.
+D.introStaticDetail={en:'Adjusts as needed: |fₛ| ≤ μₛN.',vi:'Tự điều chỉnh khi cần: |fₛ| ≤ μₛN.',es:'Se ajusta según sea necesario: |fₛ| ≤ μₛN.'};
+// Guided challenges are an optional, isolated teaching layer. Each goal is checked using the same
+// contact solver and initial velocities as Free Exploration. No lesson-specific physics is rendered.
+const lessons=[
+ {scenario:0,F:5,initial:'rest',sys:'B',key:'F',correct:1,goal:(p,r)=>!r.i&&!r.j&&Math.abs(r.aA)<EPS&&Math.abs(r.aB)<EPS&&Math.abs(Math.abs(r.f2)-12)<=.25+EPS},
+ {scenario:0,F:14,initial:'together',sys:'AB',key:'F',correct:2,goal:(p,r)=>!r.i&&!!r.j&&Math.abs(r.aA-2)<=.05+EPS&&Math.abs(r.aB-2)<=.05+EPS},
+ {scenario:0,F:28,initial:'together',sys:'A',key:'F',correct:0,goal:(p,r)=>!r.i&&!!r.j&&p.F<=thresholds(p).upper+EPS&&p.F>=thresholds(p).upper-.1-EPS},
+ {scenario:0,F:42,initial:'together',sys:'A',key:'F',correct:2,goal:(p,r)=>!!r.i&&!!r.j&&r.aB>r.aA+EPS&&p.F>thresholds(p).upper+EPS},
+ {scenario:1,F:20,initial:'rest',sys:'B',key:'F',correct:1,goal:(p,r)=>!!r.i&&!!r.j&&r.aB>EPS&&p.F>thresholds(p).start+EPS&&p.F<=thresholds(p).start+.5+EPS},
+ {scenario:1,F:30,initial:'bottom',sys:'B',key:'F',correct:0,goal:(p,r)=>!!r.i&&!!r.j&&Math.abs(r.aB)<=.05+EPS},
+ {scenario:2,F:0,initial:'rest',sys:'B',key:'F',correct:2,goal:(p,r)=>!!r.i&&!r.j&&r.aA>EPS&&Math.abs(r.aB)<EPS},
+ {scenario:2,F:10,initial:'together',sys:'AB',key:'sk2',correct:1,goal:(p,r)=>!r.i&&!!r.j&&r.aA>EPS&&Math.abs(r.aA-r.aB)<EPS}
+];
+let guided=false,lessonIndex=0,lessonChoice='',predictionPassed=false,trialPassed=false,hintLevel=0,lessonFeedback='',freeSaved=null;
+const completedLessons=new Set();
+const lesson=()=>lessons[lessonIndex],gc=suffix=>'gc'+lessonIndex+suffix;
+const guidedCanChange=k=>!guided||(predictionPassed&&!trialPassed&&k===lesson().key);
+const guidedSpoilers=()=>guided&&!trialPassed;
+function guidedStart(){
+ if(guided)return;
+ freeSaved={p,s,status:running?'paused':status,view,system,focus,showF,showV,showSurface,showInterfaceLabels,showPairs,predict,revealed,answer,checked,forceScale,muNotice,solutionOpen:$('solutionDetails').open,forceOpen:$('forceDetails').open};
+ guided=true;loadLesson(lessonIndex);
+}
+function loadLesson(i){
+ if(!guided||!Number.isInteger(i)||i<0||i>=lessons.length)return;
+ lessonIndex=i;lessonChoice='';predictionPassed=false;trialPassed=false;hintLevel=0;lessonFeedback='';muNotice='';
+ const l=lesson();
+ p={...defaults[l.scenario],scenario:l.scenario,g:10,speed:2,rate:10,mode:'constant',lock:false,F:l.F,initial:l.initial};
+ system=l.sys;focus='both';view='apparatus';showF=showV=showSurface=showInterfaceLabels=true;showPairs=false;predict=false;revealed=false;answer='';checked=false;forceScale=1;
+ $('solutionDetails').open=false;$('forceDetails').open=false;
+ if(zoomed)toggleZoom(zoomed);
+ syncViewToggles();resetMotion();renderAll();
+}
+function syncViewToggles(){
+ for(const [id,value] of [['vectors',showF],['values',showV],['surfaces',showSurface],['interfaceLabels',showInterfaceLabels],['pairs',showPairs],['predict',predict]])$(id).checked=value;
+}
+function guidedExit(){
+ if(!guided||!freeSaved)return;
+ cancelAnimationFrame(raf);running=false;last=0;accum=0;
+ const f=freeSaved;guided=false;freeSaved=null;
+ ({p,s,status,view,system,focus,showF,showV,showSurface,showInterfaceLabels,showPairs,predict,revealed,answer,checked,forceScale,muNotice}=f);
+ $('solutionDetails').open=f.solutionOpen;$('forceDetails').open=f.forceOpen;
+ syncViewToggles();renderAll();
+}
+function updateGuidedLocks(){
+ for(const [k] of specs){
+  const n=$('n_'+k),r=$('r_'+k);
+  if(!n||!r)continue;
+  const allowed=guidedCanChange(k);
+  n.disabled=r.disabled=!allowed;
+  if(n.closest){const box=n.closest('.param');if(box){box.classList.toggle('guided-edit',guided&&!trialPassed&&k===lesson().key);box.classList.toggle('guided-locked',guided&&(trialPassed||k!==lesson().key));}}
+ }
+ for(const id of ['preset','swap','initial','speed','mode','rate','gravity','lock','predict'])$(id).disabled=guided;
+ // Solution is protected until this specific trial is passed; the interface readouts stay visible.
+ $('guidedThresholdNote').hidden=!guidedSpoilers();
+ $('thresholdHelp').disabled=guidedSpoilers();
+}
+function trialSnapshot(){
+ const q=initial(p);
+ return solve(p,applied(p,0),q.vA,q.vB);
+}
+function initialSummary(r){
+ return t('guidedInitial')+': '+t('i1')+' — '+t(r.i?'slide':'stick')+'; '+t('i2')+' — '+t(r.j?'slide':'stick')+'; aA = '+sign(r.aA)+' m/s²; aB = '+sign(r.aB)+' m/s²; |f₁| = '+fmt(Math.abs(r.f1))+' N; |f₂| = '+fmt(Math.abs(r.f2))+' N.';
+}
+// Goal emphasis is explicitly authored in all languages, not guessed from numbers.
+function formatGoal(str){
+ return str.split(/(\[\[[\s\S]*?\]\])/g).map(part=>part.startsWith('[[')&&part.endsWith(']]')?'<strong class="mission-target">'+esc(part.slice(2,-2))+'</strong>':esc(part)).join('');
+}
+function renderGuided(){
+ $('guidedPanel').hidden=!guided;$('sceneTrialCheck').hidden=!guided;$('freeMode').setAttribute('aria-pressed',String(!introVisible&&!guided));$('guidedMode').setAttribute('aria-pressed',String(!introVisible&&guided));
+ $('modeNote').textContent=t(introVisible?'introNote':guided?'guidedModeNote':'freeNote');$('labModeGroup').setAttribute('aria-label',t('introMode')+' / '+t('freeMode')+' / '+t('guidedMode'));$('missionNav').setAttribute('aria-label',t('guidedMode'));updateGuidedLocks();
+ if(!guided)return;
+ const l=lesson(),n=completedLessons.size;
+ $('guidedProgress').value=n;$('guidedProgress').max=lessons.length;$('guidedProgress').setAttribute('aria-label',n+' / '+lessons.length+' '+t('guidedDone'));
+ $('guidedCount').textContent=n+' / '+lessons.length+' '+t('guidedDone');
+ $('missionNav').innerHTML=lessons.map((m,i)=>'<button data-lesson="'+i+'" class="'+(completedLessons.has(i)?'done':'')+'" aria-pressed="'+(i===lessonIndex)+'">'+(completedLessons.has(i)?'✓ ': '')+(i+1)+'. '+esc(t('gc'+i+'nav'))+'</button>').join('');
+ $('missionTitle').textContent=(lessonIndex+1)+'. '+t(gc('title'));
+ $('missionGoal').innerHTML=formatGoal(t(gc('goal')));
+ $('missionEditable').textContent=trialPassed?t('guidedSolved'):t('guidedEditable')+' '+t(l.key==='sk2'?'gmu':'F')+'. '+t('guidedLocked')+(predictionPassed?'':' '+t('guidedBefore'));
+ $('predictHeading').textContent=t(trialPassed?'guidedSuccessHeading':predictionPassed?'guidedTry':'guidedPredict');
+ $('missionQuestion').textContent=t(gc('q'));
+ $('missionChoice').innerHTML='<option value="">'+esc(t('choose'))+'</option>'+[0,1,2].map(i=>'<option value="'+i+'">'+esc(t(gc('a'+i)))+'</option>').join('');
+ $('missionChoice').value=lessonChoice;$('missionChoice').disabled=predictionPassed;
+ $('missionPredict').disabled=predictionPassed||lessonChoice==='';
+ $('missionPredict').hidden=predictionPassed;
+ $('missionCheck').disabled=!predictionPassed||trialPassed;$('sceneTrialCheck').disabled=!predictionPassed||trialPassed;$('missionAdjust').hidden=!predictionPassed||trialPassed;
+ $('missionHint').textContent=t(hintLevel===1?'guidedHintMore':'guidedHint');
+ $('missionHint').disabled=hintLevel>=2;
+ $('missionNext').disabled=!completedLessons.has(lessonIndex);$('missionNext').classList.toggle('mission-next-ready',trialPassed);
+ $('missionNext').textContent=t(lessonIndex===lessons.length-1?'guidedFinish':'guidedNext');
+ const fb=$('missionFeedback');
+ fb.hidden=!lessonFeedback;fb.classList.toggle('good',lessonFeedback==='trialRight'||lessonFeedback==='predRight');fb.classList.toggle('retry',['predWrong','trialWrong','noChange'].includes(lessonFeedback));
+ let title='',body='',icon='',results='',all='';
+ switch(lessonFeedback){
+  case 'predWrong': title=t('guidedTryAgainHeading');body=t('guidedPredWrong');icon='🤔';break;
+  case 'predRight': title=t('guidedPredictionHeading');body=t('guidedPredRight');icon='✓';break;
+  case 'noChange': title=t('guidedTryAgainHeading');body=t('guidedNoChange');icon='🤔';break;
+  case 'trialWrong': title=t('guidedTryAgainHeading');body=t('guidedTrialWrong');results=initialSummary(trialSnapshot());icon='🤔';break;
+  case 'trialRight': title=t('guidedTrialRight');body=t(gc('why'));results=initialSummary(trialSnapshot());icon='👏';if(n===lessons.length)all=t('guidedAll');break;
+ }
+ $('missionFeedbackIcon').textContent=icon;
+ $('missionFeedbackTitle').textContent=title;
+ $('missionFeedbackBody').textContent=body;
+ $('missionFeedbackResults').textContent=results;$('missionFeedbackResults').hidden=!results;
+ $('missionFeedbackAll').textContent=all;$('missionFeedbackAll').hidden=!all;
+ $('missionHintText').hidden=!hintLevel;
+ $('missionHintText').textContent=hintLevel?[t(gc('h1')),hintLevel>1?t(gc('h2')):''].filter(Boolean).join('\n'):'';
+}
+function guidedPrediction(){
+ if(!guided||predictionPassed||lessonChoice==='')return;
+ predictionPassed=Number(lessonChoice)===lesson().correct;
+ lessonFeedback=predictionPassed?'predRight':'predWrong';renderGuided();
+}
+function guidedCheck(){
+ if(!guided||!predictionPassed||trialPassed)return;
+ const l=lesson(),base=l.key==='F'?l.F:defaults[l.scenario][l.key];
+ if(Math.abs(p[l.key]-base)<EPS){lessonFeedback='noChange';renderGuided();return;}
+ trialPassed=l.goal(p,trialSnapshot());
+ if(trialPassed)completedLessons.add(lessonIndex);
+ lessonFeedback=trialPassed?'trialRight':'trialWrong';
+ resetMotion();renderGuided();
+}
+function guidedChanged(){
+ if(!guided||trialPassed)return;
+ // An adjusted trial is a new experiment; keep historical completion but not stale feedback.
+ trialPassed=false;lessonFeedback='';renderGuided();
+}
+function wireGuided(){
+ $('freeMode').onclick=guidedExit;$('guidedMode').onclick=guidedStart;
+ $('missionNav').onclick=e=>{const b=e.target.closest('[data-lesson]');if(b)loadLesson(Number(b.dataset.lesson))};
+ $('missionChoice').onchange=e=>{if(!guided||predictionPassed)return;lessonChoice=e.target.value;lessonFeedback='';renderGuided()};
+ $('missionPredict').onclick=guidedPrediction;$('missionCheck').onclick=guidedCheck;
+ $('sceneTrialCheck').onclick=()=>{guidedCheck();if($('guidedPanel').scrollIntoView)$('guidedPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+ $('missionAdjust').onclick=()=>{if(!guided||!predictionPassed||trialPassed)return;const n=$('n_'+lesson().key);if(n&&n.scrollIntoView)n.scrollIntoView({behavior:'smooth',block:'center'});if(n&&n.focus)n.focus({preventScroll:true})};
+ $('missionHint').onclick=()=>{if(guided){hintLevel=Math.min(2,hintLevel+1);renderGuided()}};
+ $('missionReset').onclick=()=>loadLesson(lessonIndex);
+ $('missionNext').onclick=()=>{if(!guided||!completedLessons.has(lessonIndex))return;if(lessonIndex===lessons.length-1)guidedExit();else loadLesson(lessonIndex+1)};
+}
+// A review page, separate from the experiment workspace; no changes to the contact solver.
+let introVisible=true;
+function introDiagram(i){
+ const topForce=i===2, fy=topForce?37:79, fx=topForce?191:216;
+ const mark=(x,y,n,col)=>'<rect x="'+(x-10)+'" y="'+(y-10)+'" width="20" height="20" rx="5" fill="'+col+'"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">'+n+'</text>';
+ // Identical sizes and contact markers across the three schematics. Force arrows show only
+ // the location/direction of the external pull, not a numerical or solved force magnitude.
+ return '<svg viewBox="0 0 320 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+ '<rect x="28" y="102" width="264" height="12" rx="2" fill="#d5dfe7" stroke="#8195a6"/>'+
+ Array.from({length:13},(_,j)=>'<path d="M'+(32+j*20)+' 115 l-5 6" stroke="#aebbc6" stroke-width="1.1"/>').join('')+
+ (i===1?'<rect x="26" y="16" width="7" height="82" rx="1" fill="#ced8e0" stroke="#7f93a3"/><path d="M33 37 H113" stroke="#385e8b" stroke-width="2.8"/>'+Array.from({length:6},(_,j)=>'<path d="M25 '+(20+j*13)+' l-6 6" stroke="#9babb8" stroke-width="1.1"/>').join(''):'')+
+ '<rect x="113" y="17" width="78" height="40" rx="5" fill="#b5d8f8" stroke="#7299b7" stroke-width="1.4"/>'+
+ '<rect x="88" y="59" width="128" height="41" rx="5" fill="#a8e6cd" stroke="#6ca891" stroke-width="1.4"/>'+
+ '<text x="152" y="42" text-anchor="middle" font-size="18" font-weight="750" fill="#18354b">A</text>'+
+ '<text x="152" y="85" text-anchor="middle" font-size="18" font-weight="750" fill="#18354b">B</text>'+
+ '<path d="M114 58 H190" stroke="#71849a" stroke-width="2.3"/><path d="M89 101 H215" stroke="#71849a" stroke-width="2.3"/>'+
+ '<path d="M75 58 H112" stroke="#66469a" stroke-width="1.5"/>'+mark(65,58,1,'#66469a')+
+ '<path d="M75 101 H88" stroke="#297394" stroke-width="1.5"/>'+mark(65,101,2,'#297394')+
+ '<path d="M'+fx+' '+fy+' H278" stroke="#087d8c" stroke-width="3.2" stroke-linecap="round"/>'+
+ '<path d="M278 '+(fy-5)+' L289 '+fy+' L278 '+(fy+5)+' Z" fill="#087d8c"/>'+
+ '<text x="'+((fx+289)/2)+'" y="'+(fy-8)+'" text-anchor="middle" fill="#087d8c" font-size="16" font-weight="750">Fₚ</text>'+
+ '</svg>';
+}
+function renderIntro(){
+ $('introPage').hidden=!introVisible;$('labWorkspace').hidden=introVisible;
+ $('introMode').setAttribute('aria-pressed',String(introVisible));
+ $('freeMode').setAttribute('aria-pressed',String(!introVisible&&!guided));
+ $('guidedMode').setAttribute('aria-pressed',String(!introVisible&&guided));
+ $('labModeGroup').setAttribute('aria-label',t('introMode')+' / '+t('freeMode')+' / '+t('guidedMode'));
+ $('introGuided').textContent=t(guided?'introResumeGuided':'introStartGuided');
+ if(introVisible)$('modeNote').textContent=t('introNote');
+ else $('modeNote').textContent=t(guided?'guidedModeNote':'freeNote');
+ $('introScenarios').innerHTML=[0,1,2].map(i=>'<article class="panel intro-scenario"><h3>'+esc(t('s'+i))+'</h3><div class="intro-visual">'+introDiagram(i)+'</div><p>'+esc(t('introD'+i))+'</p><p class="intro-investigate"><strong>'+esc(t('introInvestigate'))+'</strong> '+esc(t('introQ'+i))+'</p></article>').join('');
+}
+function introScrollTop(){
+ if(typeof window!=='undefined'&&typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'auto'});
+}
+function openIntro(){
+ if(introVisible)return;
+ if(running)$('pause').onclick();
+ if(zoomed)toggleZoom(zoomed);
+ introVisible=true;renderIntro();introScrollTop();
+}
+function enterLab(useGuided){
+ const fromIntro=introVisible;
+ introVisible=false;
+ if(useGuided&&!guided)guidedStart();
+ else if(!useGuided&&guided)guidedExit();
+ else renderIntro();
+ // renderGuided sets the old mode values; renderIntro is the last UI authority.
+ renderIntro();
+ if(fromIntro)introScrollTop();
+}
+function wireIntro(){
+ $('introMode').onclick=openIntro;
+ $('freeMode').onclick=()=>enterLab(false);
+ $('guidedMode').onclick=()=>enterLab(true);
+ $('introFree').onclick=()=>enterLab(false);
+ $('introGuided').onclick=()=>enterLab(true);
+}
+'use strict';
+const $=id=>document.getElementById(id),clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
+let lang='en';try{lang=localStorage.getItem('sbfl_language')||'en'}catch{}if(!['en','vi','es'].includes(lang))lang='en';
+const t=k=>D[k]?.[lang]||k, fmt=(n,d=2)=>new Intl.NumberFormat(lang,{maximumFractionDigits:d,minimumFractionDigits:0}).format(Math.abs(n)<1e-9?0:n),sign=n=>(n>EPS?'+':'')+fmt(n);
+const C={weight:'#b91c34',normal:'#087f5b',friction:'#ad4f12',applied:'#087d8c',tension:'#175bb5',net:'#133d79',acc:'#7024a8',A:'#b5d8f8',B:'#a8e6cd',AB:'#d7e5ed',stick:'#cf243b',slide:'#159447'};
+const defaults=[{mA:2,mB:5,F:35,ss1:.4,sk1:.25,ss2:.3,sk2:.2,initial:'together'},{mA:2,mB:5,F:35,ss1:.4,sk1:.25,ss2:.3,sk2:.2,initial:'rest'},{mA:2,mB:5,F:25,ss1:.4,sk1:.25,ss2:.3,sk2:.2,initial:'rest'}];
+const presets=defaults.map((x,i)=>({...x,scenario:i,g:9.8,speed:2,rate:10,mode:'constant',lock:false}));
+let p=presets[0],s=initial(p),running=false,last=0,raf=0,accum=0,status='ready',view='apparatus',system='A',focus='both',showF=true,showV=true,showSurface=true,showInterfaceLabels=true,showPairs=false,predict=false,revealed=false,answer='',checked=false;
+let forceScale=1,zoomed='',muNotice='';
+const hidden=()=>predict&&!revealed;
+const specs=[['mA',.5,20,.1,'kg'],['mB',.5,20,.1,'kg'],['F',0,1000,'.001','N'],['ss1',0,1,.01,''],['sk1',0,1,.01,''],['ss2',0,1,.01,''],['sk2',0,1,.01,'']];
+function applyChange(k,v){
+ if(!Number.isFinite(v)||!guidedCanChange(k))return;
+ const spec=specs.find(x=>x[0]===k);
+ if(spec)v=clamp(v,spec[1],spec[2]);
+ const old=JSON.stringify(p);
+ muNotice='';
+ if(k==='mA'||k==='mB'){
+  let other=k==='mA'?'mB':'mA';
+  if(p.lock){const M=p.mA+p.mB;v=clamp(v,Math.max(.5,M-20),Math.min(20,M-.5));p[other]=M-v}
+ }
+ if(k==='sk1'||k==='sk2'){
+  const cap=p[k==='sk1'?'ss1':'ss2'];
+  if(v>cap){v=cap;muNotice='muLimited'}
+ }
+ p[k]=v;
+ if(k==='ss1'&&p.sk1>v){p.sk1=v;muNotice='muReduced'}
+ if(k==='ss2'&&p.sk2>v){p.sk2=v;muNotice='muReduced'}
+ if(JSON.stringify(p)!==old){guidedChanged();resetMotion();}
+ syncInputs();
+}
+function syncInputs(){
+ for(const [k,min,max,step] of specs){
+  const n=$('n_'+k),r=$('r_'+k);if(!n)continue;
+  if(k==='F')r.max=Math.max(100,Math.ceil((p.mA+p.mB)*p.g*1.2/50)*50,p.F);
+  if(k.startsWith('ss')||k.startsWith('sk')){n.max=r.max=1;n.min=r.min=0}
+  n.value=Number(p[k].toFixed(8));r.value=p[k];
+ }
+ $('initial').value=p.initial;$('mode').value=p.mode;$('speed').value=p.speed;$('rate').value=p.rate;$('gravity').value=p.g;
+ $('speedLabel').hidden=p.initial==='rest';$('rateLabel').hidden=p.mode!=='ramp';$('lock').checked=p.lock;
+ $('total').textContent=t('massTotal')+': '+fmt(p.mA+p.mB)+' kg';
+ $('forceLabel').textContent=t(p.mode==='ramp'?'cap':'F');
+ $('frictionNotice').textContent=t(muNotice||'muGuide');$('frictionNotice').classList.toggle('notice',!!muNotice);
+}
+function options(id,keys){$(id).innerHTML=keys.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('')}
+function buildControls(){
+ const control=(spec,isMu=false)=>{
+  const [k,min,max,step,unit]=spec, idx=k.endsWith('1')?'1':'2',kind=k.startsWith('ss')?'s':'k';
+  const label=isMu?'<span class="mu-symbol">μ<sub>'+kind+idx+'</sub></span><span class="mu-word">'+t(kind==='s'?'staticShort':'kineticShort')+'</span>':'<span '+(k==='F'?'id="forceLabel"':'')+'>'+t(k)+'</span>';
+  const name=esc(t(k)+(isMu?' — '+t(kind==='s'?'staticFriction':'kineticFriction'):''));
+  return '<div class="param '+(isMu?'mu-param':'basic-param'+(k==='F'?' force-param':''))+'"><label for="n_'+k+'">'+label+'</label><div class="param-entry"><input id="n_'+k+'" type="number" min="'+min+'" max="'+max+'" step="any" aria-label="'+name+'">'+(unit?'<span class="unit">'+unit+'</span>':'')+'<input id="r_'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+(k==='F'?'.5':step)+'" aria-label="'+name+'"></div></div>';
+ };
+ const group=(index,items)=>'<section class="friction-group" role="group" aria-label="'+esc(t('i'+index))+'"><h3>'+index+' · '+t('i'+index)+'</h3><div class="friction-fields">'+items.map(x=>control(x,true)).join('')+'</div></section>';
+ $('controls').innerHTML=specs.slice(0,3).map(x=>control(x)).join('')+group(1,specs.slice(3,5))+group(2,specs.slice(5,7));
+ for(const [k] of specs){
+  $('n_'+k).onchange=e=>{if(e.target.value==='')syncInputs();else applyChange(k,Number(e.target.value))};
+  $('r_'+k).oninput=e=>applyChange(k,Number(e.target.value));
+ }
+ options('initial',p.scenario===1?['rest','bottom']:['rest','together','bottom','top']);options('mode',['constant','ramp']);
+ options('systemSelect',['A','B','AB']);$('systemSelect').value=system;options('interfaceSelect',['both','i1','i2']);$('interfaceSelect').value=focus;
+ syncInputs();
+}
+function resetMotion(){cancelAnimationFrame(raf);running=false;last=0;accum=0;status='ready';s=initial(p);if(predict)revealed=false;$('reveal').textContent=t(revealed?'hide':'reveal');renderDynamic()}
+function switchScenario(i){if(guided)return;muNotice='';p=presets[i];system='A';focus='both';answer='';checked=false;resetMotion();renderAll()}
+function metric(label,value,cls=''){return '<div class="metric '+cls+'"><div class="label">'+label+'</div><div class="value">'+value+'</div></div>'}
+function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+function tx(x,y,z,extra=''){return '<text x="'+x+'" y="'+y+'" '+extra+'>'+esc(z)+'</text>'}
+function rect(x,y,w,h,fill,stroke='#8197a8',rx=4){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'"/>'}
+function line(x,y,X,Y,c,w=2,extra=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+extra+'/>'}
+function arrow(x,y,dx,dy,len,c,w=3){
+ if(len<.05)return '';
+ let ex=x+dx*len,ey=y+dy*len,head=Math.min(9,len*.55),wide=Math.min(4.6,head*.55);
+ return line(x,y,ex-dx*head*.7,ey-dy*head*.7,c,w)+'<path d="M'+ex+' '+ey+' L'+(ex-dx*head-dy*wide)+' '+(ey-dy*head+dx*wide)+' L'+(ex-dx*head+dy*wide)+' '+(ey-dy*head-dx*wide)+' Z" fill="'+c+'"/>';
+}
+// Fixed SVG-coordinate scale: the chosen force scale never depends on magnitudes.
+function fixedArrow(x,y,dx,dy,len,c,box,w=3){
+ const limit=dx>0?box.right-x:dx<0?x-box.left:dy>0?box.bottom-y:y-box.top;
+ const visible=Math.max(0,Math.min(len,limit)),clipped=len>visible+1e-7;
+ if(!clipped)return {svg:arrow(x,y,dx,dy,len,c,w),visible,clipped};
+ if(visible<.05)return {svg:'',visible,clipped};
+ let ex=x+dx*visible,ey=y+dy*visible;
+ let o=line(x,y,ex,ey,c,w);
+ // Two perpendicular break marks at the edge, not an arrowhead at a false magnitude.
+ for(const d of [3,9]){
+  const px=ex-d*dx,py=ey-d*dy;
+  o+=line(px-dy*4-dx*2,py+dx*4-dy*2,px+dy*4+dx*2,py-dx*4+dy*2,'#fff',2.2);
+ }
+ return {svg:o,visible,clipped};
+}
+function motionBadges(){
+ if(hidden())return '';
+ return [['A',s.vA],['B',s.vB]].map(([k,v])=>'<span class="motion-badge '+(Math.abs(v)>EPS?'moving':'')+'">'+k+' · '+t(Math.abs(v)>EPS?'movingNow':'restNow')+'</span>').join('');
+}
+function velocityDisplay(width,labels){
+ // This inset is independent of force arrows and displays current velocity, not acceleration.
+ const right=width===460?(labels?446:226):(labels?458:width-230),x=159;
+ let o='';
+ for(const [label,v,y] of [['vA',s.vA,35],['vB',s.vB,54]]){
+  o+=tx(16,y+4,label+(showV?' = '+sign(v)+' m/s':''),'font-size="13" font-weight="700" fill="#204e7f"');
+  o+='<circle cx="'+x+'" cy="'+y+'" r="2.8" fill="#204e7f"/>';
+  const d=fixedArrow(x,y,Math.sign(v)||1,0,14*Math.abs(v),'#204e7f',{left:135,right,top:29,bottom:68},2.5);
+  o+=d.svg;
+ }
+ return o;
+}
+function vectorList(r,sel){
+ const A=p.mA,B=p.mB;
+ const f=(symbol,type,x,y,source)=>({symbol,type,x,y,source});
+ const i=r.i?'ₖ':'ₛ',j=r.j?'ₖ':'ₛ';
+ if(sel==='A')return [f('Fg,A','weight',0,-A*p.g,'A'),f('N B→A','normal',0,r.N1,'i1'),f('f'+i+' B→A','friction',r.f1,0,'i1'),...(r.P?[f('Fₚ','applied',r.P,0,'A')]:[]),...(p.scenario===1?[f('T','tension',-r.T,0,'A')]:[])];
+ if(sel==='B')return [f('Fg,B','weight',0,-B*p.g,'B'),f('N A→B','normal',0,-r.N1,'i1'),f('N table→B','normal',0,r.N2,'i2'),f('f'+i+' A→B','friction',-r.f1,0,'i1'),f('f'+j+' table→B','friction',r.f2,0,'i2'),...(r.Q?[f('Fₚ','applied',r.Q,0,'B')]:[])];
+ return [f('Fg,A','weight',0,-A*p.g,'A'),f('Fg,B','weight',0,-B*p.g,'B'),f('N table→B','normal',0,r.N2,'i2'),f('f'+j+' table→B','friction',r.f2,0,'i2'),...(r.F?[f('Fₚ','applied',r.F,0,'AB')]:[]),...(p.scenario===1?[f('T','tension',-r.T,0,'A')]:[])];
+}
+// Mathematical notation is shared; table source is localized in all labels.
+function labelForce(symbol){return symbol.replace('table',lang==='vi'?'bàn':lang==='es'?'mesa':'table')}
+// The apparatus callouts use exactly the solver's active regime and actual force.
+// They are magnitude readouts; the force diagram still supplies signed directions.
+const narrowScene=()=>typeof matchMedia==='function'&&matchMedia('(max-width: 560px)').matches;
+const coeffText=x=>new Intl.NumberFormat(lang,{minimumFractionDigits:2,maximumFractionDigits:4}).format(x);
+function interfaceLabel(r,idx,x,y,w,anchorX,anchorY,mobile,kneeX){
+ const slipping=idx===1?!!r.i:!!r.j, kind=slipping?'k':'s';
+ const mu=p[(slipping?'sk':'ss')+idx], f=Math.abs(idx===1?r.f1:r.f2), c=slipping?C.slide:C.stick;
+ const fill=slipping?'#edf9f0':'#fff1f3', dark=slipping?'#106a34':'#a7112c', sub=kind+idx;
+ let out='';
+ if(mobile){
+  const joinY=idx===1?244:249, joinX=x+w/2;
+  out+='<path d="M'+anchorX+' '+anchorY+' H'+kneeX+' V'+joinY+' H'+joinX+' V'+y+'" fill="none" stroke="'+c+'" stroke-width="1.6" stroke-linejoin="round"/>';
+ }else{
+  // End the leader at the side of the callout, away from its text.
+  const attachY=y+48, elbowX=x-11;
+  out+='<path d="M'+anchorX+' '+anchorY+' L'+elbowX+' '+attachY+' H'+x+'" fill="none" stroke="'+c+'" stroke-width="1.6" stroke-linejoin="round"/>';
+ }
+ out+='<circle cx="'+anchorX+'" cy="'+anchorY+'" r="3.2" fill="'+c+'" stroke="#fff" stroke-width=".7"/>';
+ out+='<g data-interface-label="'+idx+'" role="group" aria-label="'+esc(t('i'+idx)+', '+t(slipping?'kineticFriction':'staticFriction')+', μ '+coeffText(mu)+', '+t('actual')+' '+fmt(f)+' N')+'">';
+ out+=rect(x,y,w,93,fill,c,7);
+ out+=tx(x+9,y+17,idx+' · '+t('i'+idx),'font-size="13.8" font-weight="750" fill="'+dark+'"');
+ out+=tx(x+9,y+34,t(slipping?'kineticFriction':'staticFriction'),'font-size="13.4" font-weight="650" fill="'+dark+'"');
+ out+='<text x="'+(x+9)+'" y="'+(y+58)+'" font-size="20" font-weight="750" fill="#18354b">μ<tspan baseline-shift="sub" font-size="14.5">'+sub+'</tspan><tspan> = '+esc(coeffText(mu))+'</tspan></text>';
+ out+='<text x="'+(x+9)+'" y="'+(y+81)+'" font-size="18" font-weight="750" fill="#18354b">|f<tspan baseline-shift="sub" font-size="13">'+sub+'</tspan><tspan>| = '+esc(fmt(f))+' N</tspan></text></g>';
+ return out;
+}
+function renderScene(r){
+ const mobile=narrowScene(), labels=showInterfaceLabels&&!hidden(), width=mobile?460:660,height=mobile&&labels?360:250, origin=mobile?162:218;
+ const xA=origin+s.xA*52,xB=origin+s.xB*52, ya=112,yb=181, wA=64,wB=124, aTop=80,aBottom=147,bTop=150,bBottom=213;
+ const tableRight=mobile?448:labels?474:648;
+ $('sceneSvg').setAttribute('viewBox','0 0 '+width+' '+height);
+ const color=i=>hidden()||!showSurface?'#9cabb6':i?C.slide:C.stick;
+ let o=rect(12,216,tableRight-12,15,'#d1dce4','#91a4b3',2);
+ for(let x=18;x<tableRight;x+=18)o+=line(x,232,x-6,239,'#9cabb7',1);
+ if(view==='apparatus'){
+  if(p.scenario===1){
+   o+=rect(21,50,12,166,'#b4c4d0','#7892a3',1)+line(33,ya,xA-wA/2,ya,C.tension,2.5)+tx(45,ya-9,t('rope'), 'class="small"');
+  }
+  for(const [k,x,y,w,h,col] of [['A',xA,aTop,wA,aBottom-aTop,C.A],['B',xB,bTop,wB,bBottom-bTop,C.B]]){
+   const chosen=system===k;
+   o+='<g data-block="'+k+'" class="selectable" tabindex="0" role="button" aria-label="'+t(k)+'"><rect class="block-shape" x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+col+'" stroke="'+(chosen?'#1767a2':'#668095')+'" stroke-width="'+(chosen?2.8:1.2)+'"/>'+tx(x,y+h/2-4,k,'class="block-label" text-anchor="middle"')+tx(x,y+h/2+15,fmt(k==='A'?p.mA:p.mB)+' kg','class="small" text-anchor="middle"')+'</g>';
+  }
+  // Two separate colored lines represent each physical contact face.
+  o+=line(xA-wA/2+2,aBottom,xA+wA/2-2,aBottom,color(r.i),4)+line(xB-wB/2+2,bTop,xB+wB/2-2,bTop,color(r.i),4);
+  o+=line(xB-wB/2+2,bBottom,xB+wB/2-2,bBottom,color(r.j),4)+line(xB-wB/2+2,216,xB+wB/2-2,216,color(r.j),4);
+  if(showSurface&&!hidden()&&!labels){o+=tx(xB+wB/2+10,bTop+6,'1','font-size="12" font-weight="800" fill="'+color(r.i)+'"')+tx(xB+wB/2+10,216,'2','font-size="12" font-weight="800" fill="'+color(r.j)+'"')}
+ }else{
+  if(p.scenario===1)o+=rect(21,50,12,166,'#b4c4d0')+line(33,ya,xA,ya,C.tension,2);
+  o+=line(xA,ya,xB,yb,color(r.i),2,'stroke-dasharray="5 5"')+line(xB,yb,xB,216,color(r.j),2,'stroke-dasharray="5 5"');
+  for(const [k,x,y] of [['A',xA,ya],['B',xB,yb]])o+='<g data-block="'+k+'" class="selectable" tabindex="0" role="button" aria-label="'+t(k)+'"><circle class="block-shape" cx="'+x+'" cy="'+y+'" r="13" fill="'+C[k]+'" stroke="#1767a2" stroke-width="'+(system===k?3:1)+'"/>'+tx(x,y+4,k,'text-anchor="middle" class="block-label"')+'</g>';
+ }
+ if(system==='AB'){
+  const halfA=view==='apparatus'?wA/2:13,halfB=view==='apparatus'?wB/2:13;
+  const left=Math.min(xA-halfA,xB-halfB)-6,right=Math.max(xA+halfA,xB+halfB)+6;
+  const top=view==='apparatus'?aTop-6:ya-19,bottom=view==='apparatus'?bBottom+5:yb+19;
+  o+='<rect data-system-boundary="AB" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" rx="9" fill="none" stroke="#1767a2" stroke-width="2.5" stroke-dasharray="7 4"/>';
+  o+=tx(left+3,top-4,'A+B','font-size="12" font-weight="800" fill="#1767a2"');
+ }
+ if(!hidden()){
+  o+=tx(16,18,'Fₚ = '+fmt(r.F)+' N','class="diagram-title"')+tx(width-16,18,'t = '+fmt(s.time)+' s','class="small" text-anchor="end"');
+  // Interface state chips remain visible even if force arrows are disabled.
+  if(!labels){const left=width-223;o+=rect(left,25,207,40,'#fff','#d7e1e8',5)+tx(left+7,41,'1 · '+t(r.i?'slide':'stick'),'font-size="10.8" font-weight="700" fill="'+(r.i?C.slide:C.stick)+'"')+tx(left+7,57,'2 · '+t(r.j?'slide':'stick'),'font-size="10.8" font-weight="700" fill="'+(r.j?C.slide:C.stick)+'"');}
+  o+=velocityDisplay(width,labels);
+  if(showF){
+   const factor=.55*forceScale;
+   for(const [k,x,y] of [['A',xA,ya],['B',xB,yb]]){
+    const items=vectorList(r,k).filter(v=>Math.hypot(v.x,v.y)>EPS);
+    const lanes={};
+    for(const v of items){
+     const ax=v.x!==0?'x':'y',dir=v.x!==0?Math.sign(v.x):-Math.sign(v.y),key=ax+dir,idx=lanes[key]||0;lanes[key]=idx+1;
+     const dx=ax==='x'?dir:0,dy=ax==='y'?dir:0,len=Math.hypot(v.x,v.y)*factor;
+     let ox=x+(ax==='y'?(idx===0?-8:10):0),oy=y+(ax==='x'?(idx===0?-12:14):0);
+     const d=fixedArrow(ox,oy,dx,dy,len,C[v.type],{left:12,right:tableRight-5,top:76,bottom:238},2.4);o+=d.svg;
+     if(v.type==='applied'||v.type==='tension'){
+      const edge=dx>0?tableRight-10:18,xlabel=clamp(ox+dx*(d.visible+5),18,tableRight-10);
+      o+=tx(xlabel,oy-5,v.symbol+(d.clipped?' //':''),'font-size="11" fill="'+C[v.type]+'" class="vector-label" text-anchor="'+(dx<0&&!d.clipped?'end':dx>0&&xlabel>=edge?'end':'start')+'"');
+     }
+    }
+   }
+  }
+  // Pair selection highlights interface using neutral dashed guides, preserving contact colors.
+  if(showPairs){
+   if(focus!=='i2')o+=rect(Math.min(xA-wA/2,xB-wB/2)-5,139,Math.max(xA+wA/2,xB+wB/2)-Math.min(xA-wA/2,xB-wB/2)+10,16,'none','#1767a2',3).replace('/>',' stroke-dasharray="4 3" stroke-width="2"/>');
+   if(focus!=='i1')o+=rect(xB-wB/2-5,207,wB+10,15,'none','#1767a2',3).replace('/>',' stroke-dasharray="4 3" stroke-width="2"/>');
+  }
+  if(labels){
+   if(mobile){
+    const ax1=view==='apparatus'?xB-wB/2:(xA+xB)/2, ay1=view==='apparatus'?(aBottom+bTop)/2:(ya+yb)/2;
+    const ax2=view==='apparatus'?xB+wB/2:xB, ay2=view==='apparatus'?(bBottom+216)/2:(yb+216)/2;
+    const leftKnee=Math.max(5,Math.min(xA-wA/2,xB-wB/2)-10), rightKnee=Math.min(width-5,Math.max(xA+wA/2,xB+wB/2)+10);
+    o+=interfaceLabel(r,1,9,258,217,ax1,ay1,true,leftKnee)+interfaceLabel(r,2,234,258,217,ax2,ay2,true,rightKnee);
+   }else{
+    const ax1=view==='apparatus'?xB+wB/2:(xA+xB)/2, ay1=view==='apparatus'?(aBottom+bTop)/2:(ya+yb)/2;
+    const ax2=view==='apparatus'?xB+wB/2:xB, ay2=view==='apparatus'?(bBottom+216)/2:(yb+216)/2;
+    o+=interfaceLabel(r,1,478,25,176,ax1,ay1,false,0)+interfaceLabel(r,2,478,126,176,ax2,ay2,false,0);
+   }
+  }
+ }else o+=tx(16,18,t('hidden'),'class="small"');
+ o+=tx(tableRight-2,244,'+x →','class="small" text-anchor="end"');
+ $('sceneSvg').innerHTML=o;
+ // Pointer and keyboard selection via event delegation; no rebind per frame.
+}
+function renderFBD(r){
+ const col=C[system],fs=vectorList(r,system);
+ let o=tx(12,18,t(system),'class="diagram-title"');
+ if(hidden()){
+  $('fbdSvg').innerHTML=o+tx(260,112,t('hidden'),'class="small" text-anchor="middle"');$('netSvg').innerHTML='';$('accSvg').innerHTML='';return;
+ }
+ const scale=forceScale,x=260,y=113,bounds={left:12,right:508,top:27,bottom:208};
+ // Render the particle first so even short force vectors sit in front of it.
+ o+='<circle data-particle="true" cx="'+x+'" cy="'+y+'" r="5.5" fill="'+col+'" stroke="#40576b" stroke-width="1.2"/>';
+ if(showF){
+  for(const ax of ['x','y'])for(const dir of [-1,1]){
+   const arr=fs.filter(v=>ax==='x'?Math.sign(v.x)===dir:Math.sign(-v.y)===dir);
+   arr.forEach((v,i)=>{
+    const d=arr.length===1?0:(i-(arr.length-1)/2)*25,ox=x+(ax==='y'?d:0),oy=y+(ax==='x'?d:0),len=Math.hypot(v.x,v.y)*scale;
+    const ar=fixedArrow(ox,oy,ax==='x'?dir:0,ax==='y'?dir:0,len,C[v.type],bounds);
+    o+='<g data-force="'+esc(v.symbol)+'" data-length="'+len+'">'+ar.svg+'</g>';
+    const lbl=labelForce(v.symbol)+(showV?' = '+fmt(Math.hypot(v.x,v.y))+' N':'')+(ar.clipped?' //':'');
+    let lx,ly,anchor;
+    if(ax==='x'){
+     lx=ox+dir*(ar.visible+8);ly=oy+4;anchor=dir>0?'start':'end';
+     if(lx>380){lx=502;anchor='end';ly=oy-7}
+     if(lx<140){lx=18;anchor='start';ly=oy-7}
+    }else {
+     lx=arr.length>1?ox+(i===0?-10:10):ox+10;
+     ly=clamp(oy+dir*(ar.visible+7)+(dir<0?0:10),27,209);
+     anchor=arr.length>1&&i===0?'end':'start';
+    }
+    o+=tx(lx,ly,lbl,'class="vector-label" fill="'+C[v.type]+'" font-size="13" text-anchor="'+anchor+'"');
+   });
+  }
+ }
+ $('fbdSvg').innerHTML=o;
+ const net=system==='A'?r.netA:system==='B'?r.netB:r.netA+r.netB;
+ let n=tx(12,17,t('net')+' · '+t(system),'class="diagram-title"');
+ let a=tx(12,17,t('acc'),'class="diagram-title"');
+ function horizontal(y,val,scale,color,label,unit,height){
+  const x=260,len=scale*Math.abs(val),dir=Math.sign(val)||1;
+  const d=fixedArrow(x,y,dir,0,len,color,{left:12,right:508,top:20,bottom:height-5});
+  let lx=x+dir*(d.visible+9),ly=y+4,anchor=dir>0?'start':'end';
+  if(lx>370){lx=502;ly=y-7;anchor='end'}if(lx<150){lx=18;ly=y-7;anchor='start'}
+  return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/>'+d.svg+tx(lx,ly,label+(showV?' = '+sign(val)+' '+unit:'')+(d.clipped?' //':''),'fill="'+color+'" font-size="13" class="vector-label" text-anchor="'+anchor+'"');
+ }
+ if(showF){
+  n+=horizontal(49,net,forceScale,C.net,'ΣFₓ','N',85);
+  const accScale=12;
+  if(Math.abs(r.aA-r.aB)>EPS||r.i){
+   a+=horizontal(39,r.aA,accScale,C.acc,'aA','m/s²',100)+horizontal(64,r.aB,accScale,C.acc,'aB','m/s²',100);
+   if(system==='AB')a+=horizontal(88,r.aCM,accScale,C.acc,'aCM','m/s²',100);
+  }else if(system==='AB')a+=horizontal(55,r.aCM,accScale,C.acc,'aA = aB','m/s²',100);
+  else a+=horizontal(55,system==='A'?r.aA:r.aB,accScale,C.acc,system==='A'?'aA':'aB','m/s²',100);
+ }
+ $('netSvg').innerHTML=n;$('accSvg').innerHTML=a;
+}
+function interactionDiagram(r,k){
+ const first=k==='i1',f=first?r.f1:r.f2,N=first?r.N1:r.N2;
+ const col1=first?C.A:C.B,col2=first?C.B:'#d1dce4', name1=first?'A':'B',name2=first?'B':t('table');
+ const scale=.45*forceScale;
+ let o=rect(11,5,155,102,'#fff','#d7e1e8')+rect(174,5,155,102,'#fff','#d7e1e8');
+ for(const [x,sign,col,name] of [[88,1,col1,name1],[251,-1,col2,name2]]){
+  const y=63;
+  o+=tx(x,20,name,'font-size="13" font-weight="700" text-anchor="middle" fill="#40576b"');
+  o+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+col+'" stroke="#526779"/>';
+  const b={left:x-68,right:x+68,top:24,bottom:108};o+=fixedArrow(x,y,Math.sign(f*sign)||1,0,Math.abs(f)*scale,C.friction,b,2.5).svg+fixedArrow(x,y,0,-sign,N*scale,C.normal,b,2.5).svg;
+  o+=tx(x+12,sign>0?37:99,'N','font-size="11" font-weight="700" fill="'+C.normal+'"');
+  o+=tx(x+(f*sign<0?-12:12),y-9,'f','text-anchor="'+(f*sign<0?'end':'start')+'" font-size="11" font-weight="700" fill="'+C.friction+'"');
+ }
+ return '<svg viewBox="0 0 340 112" role="img" aria-label="'+t(k)+'" style="display:block;width:100%;max-width:340px;margin:auto">'+o+'</svg>';
+}
+function renderInterfaces(r){
+ if(hidden()){$('interfaceCards').innerHTML='<div class="predict-box" style="grid-column:1/-1">'+t('predictPrompt')+'</div>';$('pairInfo').hidden=true;return}
+ const blocks=[{k:'i1',state:r.i,f:r.f1,S:r.S1,N:r.N1,K:r.K1,u:r.u},{k:'i2',state:r.j,f:r.f2,S:r.S2,N:r.N2,K:r.K2,u:r.w}];
+ $('interfaceCards').innerHTML=blocks.map(b=>{
+  const v=Math.abs(b.f),ratio=b.S>EPS?100*v/b.S:0,near=Math.abs(v-b.S)<1e-7;
+  let note=b.state?t('kineticNote'):b.S<EPS?t('noCap'):near?t('atLimit'):t('below');
+  let demand=null;
+  if(b.state&&Math.abs(b.u)<EPS){
+   demand=b.k==='i1'?(p.scenario===1?r.Q+r.f2:(p.mA*(r.Q+r.f2)-p.mB*r.P)/(p.mA+p.mB)):b.k==='i2'?r.f1-r.Q:null;
+  }
+  return '<div class="interface '+(focus===b.k?'chosen':'')+'"><div class="row"><b>'+t(b.k)+'</b><span class="state '+(b.state?'slide':'stick')+'">'+t(b.state?'slide':'stick')+'</span></div><div class="mini">'+t('normalShort')+' = '+fmt(b.N)+' N · '+t('rel')+' = '+sign(b.u)+' m/s</div><div class="compare-label" style="margin-top:5px"><span>'+t('actual')+'</span><b>'+fmt(v)+' N</b></div><div class="compare-bar"><div style="width:'+clamp(ratio,0,100)+'%;background:'+ (b.state?C.slide:C.stick)+'"></div></div><div class="compare-label"><span>'+t('capacity')+'</span><b>'+fmt(b.S)+' N</b></div><div class="mini">'+(!b.state&&b.S>EPS?fmt(ratio,1)+'% · ':'')+note+'</div>'+(demand!==null?'<div class="mini">'+t('hypothetical')+': '+fmt(Math.abs(demand))+' N</div>':'')+'</div>';
+ }).join('');
+ $('pairInfo').hidden=!showPairs;
+ $('pairInfo').innerHTML=showPairs? (focus!=='i2'?'<p><b>'+t('i1')+':</b> '+t('pair1')+interactionDiagram(r,'i1')+'f B→A = '+sign(r.f1)+' N; f A→B = '+sign(-r.f1)+' N; N = '+fmt(r.N1)+' N</p>':'')+(focus!=='i1'?'<p><b>'+t('i2')+':</b> '+t('pair2')+interactionDiagram(r,'i2')+'f '+labelForce('table→B')+' = '+sign(r.f2)+' N; f '+labelForce('B→table')+' = '+sign(-r.f2)+' N; N = '+fmt(r.N2)+' N</p>':''):'';
+}
+function renderThresholds(){
+ if(guidedSpoilers()){$('thresholdCards').innerHTML='';$('thresholdHint').textContent='';return}
+ if(hidden()){$('thresholdCards').innerHTML='<div class="predict-box" style="grid-column:1/-1">'+t('hidden')+'</div>';$('thresholdHint').textContent='';return}
+ const z=thresholds(p),order=p.scenario===1?['start','maintain']:['start','lower','upper','amax'];
+ $('thresholdCards').innerHTML=order.map(k=>{
+  const val=z[k],valid=!(k==='upper'&&val<0)&&!(k==='lower'&&z.upper<0);
+  const unit=k==='amax'?' m/s²':' N',display=valid?fmt(val,4)+unit:t('none');
+  return '<div class="metric"><div class="label">'+t(k)+'</div><div class="value">'+display+'</div>'+'<div class="threshold-actions">'+(valid&&k!=='amax'&&!guided?'<button data-set="'+k+'">'+t('set')+'</button>':'')+'<button class="help-btn" data-explain="'+k+'">'+t('explain')+'</button></div></div>'
+ }).join('');
+ $('thresholdHint').textContent=t('threshold'+p.scenario);
+}
+function renderSolution(r){
+ if(guidedSpoilers()){$('solution').textContent=t('guidedThresholdNote');return}
+ if(hidden()){$('solution').innerHTML='<div class="predict-box">'+t('hidden')+'</div>';return}
+ const M=p.mA+p.mB,A=p.mA,B=p.mB,z=thresholds(p);
+ const m=x=>'<div class="mathline">'+x+'</div>',h=k=>'<h3>'+t(k)+'</h3>';
+ let o='<p>'+t('coordinate')+'</p>'+h('step1')+m('M = '+fmt(A)+' + '+fmt(B)+' = '+fmt(M)+' kg')+m('N₁ = mA g = '+fmt(A)+' × '+fmt(p.g)+' = '+fmt(r.N1)+' N')+m('N₂ = Mg = '+fmt(M)+' × '+fmt(p.g)+' = '+fmt(r.N2)+' N')+m('fₛ₁,max = μₛ₁N₁ = '+fmt(p.ss1)+' × '+fmt(r.N1)+' = '+fmt(r.S1)+' N')+m('fₛ₂,max = μₛ₂N₂ = '+fmt(p.ss2)+' × '+fmt(r.N2)+' = '+fmt(r.S2)+' N');
+ o+=h('step2')+'<p>'+t('signed')+'</p>';
+ if(!r.i||!r.j)o+='<p>'+t('staticLaw')+'</p>';
+ if(r.i||r.j)o+='<p>'+t('kineticLaw')+'</p>';
+ if(p.scenario===1&&!r.i&&!r.j)o+='<p>'+t('tetherModel')+'</p>'+m(r.S1+r.S2>EPS?'f₁ = Fₚ S₁/(S₁ + S₂) = '+sign(r.f1)+' N; f₂ = f₁ − Fₚ = '+sign(r.f2)+' N':'f₁ = f₂ = 0 N');
+ else if(!r.i){
+  if(p.scenario===1)o+=m('aA = aB = 0; f₁ = Fₚ + f₂ = '+sign(r.f1)+' N');
+  else o+=m('aA = aB; f₁ = [mA(Fₚ,B + f₂) − mB Fₚ,A]/M = '+sign(r.f1)+' N');
+ }else o+=m('f₁ = ('+(-r.i)+') μₖ₁N₁ = '+sign(r.f1)+' N'+(Math.abs(r.u)<EPS?' · '+t('incipient'):''));
+ if(!r.j)o+=m('aB = 0; f₂ = f₁ − Fₚ,B = '+sign(r.f2)+' N');
+ else o+=m('f₂ = ('+(-r.j)+') μₖ₂N₂ = '+sign(r.f2)+' N'+(Math.abs(r.w)<EPS?' · '+t('incipient'):''));
+ o+=m('|f₁| '+(!r.i?'≤ fₛ₁,max':'= μₖ₁N₁')+'; |f₂| '+(!r.j?'≤ fₛ₂,max':'= μₖ₂N₂'));
+ o+=h('step3');
+ if(p.scenario===1)o+=m('A: f₁ − T = 0 → T = '+fmt(r.T)+' N; aA = 0 m/s²');
+ else o+=m('A: ΣFₓ = Fₚ,A + f₁ = '+fmt(r.P)+' + ('+sign(r.f1)+') = '+sign(r.netA)+' N')+m('aA = ΣFₓ/mA = '+sign(r.netA)+' / '+fmt(A)+' = '+sign(r.aA)+' m/s²');
+ o+=m('B: ΣFₓ = Fₚ,B − f₁ + f₂ = '+fmt(r.Q)+' − ('+sign(r.f1)+') + ('+sign(r.f2)+') = '+sign(r.netB)+' N')+m('aB = ΣFₓ/mB = '+sign(r.netB)+' / '+fmt(B)+' = '+sign(r.aB)+' m/s²');
+ o+=m('A + B: ΣFₓ = Fₚ + f₂'+(p.scenario===1?' − T':'')+' = '+sign(r.netA+r.netB)+' N')+m('aCM = (mA aA + mB aB)/M = '+sign(r.aCM)+' m/s²')+'<p>'+t('groupNote')+' '+t('cmNote')+'</p>';
+ o+=h('step4');
+ if(p.scenario===0)o+=m('a = (Fₚ − μₖ₂Mg)/M')+m('|mA a| ≤ μₛ₁mA g → |a| ≤ μₛ₁g')+m('a_max = μₛ₁g = '+fmt(z.amax)+' m/s²')+m('Fₚ,max = Mg(μₛ₁ + μₖ₂) = '+fmt(z.upper,4)+' N')+m('Fₚ,start = μₛ₂Mg = '+fmt(z.start,4)+' N');
+ if(p.scenario===1)o+=m('Fₚ,start = μₛ₁mA g + μₛ₂Mg = '+fmt(z.start,4)+' N')+m('Fₚ,CV = μₖ₁mA g + μₖ₂Mg = '+fmt(z.maintain,4)+' N');
+ if(p.scenario===2)o+=m('−f₁ = mB a + μₖ₂Mg ≥ 0')+m('mB a + μₖ₂Mg ≤ μₛ₁mA g')+m('a_max = (μₛ₁mA g − μₖ₂Mg)/mB = '+sign(z.amax)+' m/s²')+m('Fₚ,max = M a_max + μₖ₂Mg = '+sign(z.upper)+' N')+m('Fₚ,start = min(μₛ₁mA g, μₛ₂Mg) = '+fmt(z.start,4)+' N');
+ o+='<p>'+t('threshold'+p.scenario)+'</p>';
+ $('solution').innerHTML=o;
+}
+function renderDynamic(){
+ const r=solve(p,applied(p,s.time),s.vA,s.vB);
+ renderScene(r);renderFBD(r);renderInterfaces(r);
+ $('currentMotion').innerHTML=motionBadges();$('sceneTotalMass').textContent='A + B = '+fmt(p.mA+p.mB)+' kg';$('scaleText').textContent=fmt(forceScale)+' '+t('scaleUnits')+' · '+t('fixedScale');
+ $('motionStatus').textContent=(s.stop?t(s.stop):t(status))+' · '+t('time')+' '+fmt(s.time)+' s';
+ $('run').disabled=running||!!s.stop;$('pause').disabled=!running;
+ const val=(x,u)=>hidden()?'—':sign(x)+' '+u;
+ $('metrics').innerHTML=metric('vA · '+t('A'),val(s.vA,'m/s'))+metric('vB · '+t('B'),val(s.vB,'m/s'))+metric('aA',val(r.aA,'m/s²'),'acc')+metric('aB',val(r.aB,'m/s²'),'acc');
+ let note=hidden()?t('predictPrompt'):s.stop?t(s.stop):p.scenario===1?t('tethered'):r.i?t('separate'):Math.abs(s.vA)<EPS&&Math.abs(s.vB)<EPS&&Math.abs(r.aA)<EPS&&Math.abs(r.aB)<EPS?t('allStill'):t('common');
+ if(!hidden()&&((r.i&&Math.abs(r.u)<EPS)||(r.j&&Math.abs(r.w)<EPS)))note+=' '+t('incipient');
+ $('motionHint').textContent=note;$('motionHint').classList.toggle('warn',!!s.stop);
+ $('selectedNote').textContent=hidden()?t('hidden'):(system==='AB'?t('groupNote')+' '+(Math.abs(r.aA-r.aB)>EPS?t('cmNote'):''):t('selectHint'))+' '+t('scale');
+ if($('forceDetails').open||!running){
+  $('forceTable').innerHTML=hidden()?t('hidden'):'<div class="table-scroll"><table><thead><tr><th>'+t('force')+'</th><th>Fₓ (N)</th><th>Fᵧ (N)</th></tr></thead><tbody>'+vectorList(r,system).map(v=>'<tr><td style="color:'+C[v.type]+'">'+labelForce(v.symbol)+'</td><td>'+sign(v.x)+'</td><td>'+sign(v.y)+'</td></tr>').join('')+'</tbody></table></div>';
+ }
+ if($('solutionDetails').open||!running)renderSolution(r);
+ if(!running)renderThresholds();
+}
+function renderChallenge(){
+ $('challengePanel').hidden=!predict;
+ $('question').textContent=t('q'+p.scenario);
+ $('answer').innerHTML='<option value="">'+t('choose')+'</option>'+[0,1,2].map(j=>'<option value="'+j+'">'+t('o'+p.scenario+j)+'</option>').join('');
+ $('answer').value=answer;$('checkAnswer').disabled=!answer;
+ $('feedback').hidden=!checked;
+ $('feedback').textContent=checked?t(Number(answer)===[1,1,0][p.scenario]?'correct':'incorrect')+' '+t('e'+p.scenario):'';
+}
+function renderAll(){
+ document.documentElement.lang=lang;document.title=t('title')+' V1.2.2';$('lang').value=lang;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ $('tabs').innerHTML=[0,1,2].map(i=>'<button '+(guided?'disabled ':'')+'data-scenario="'+i+'" class="'+(i===p.scenario?'active':'')+'" aria-pressed="'+(i===p.scenario)+'">'+t('s'+i)+'</button>').join('');
+ $('tabs').setAttribute('aria-label',t('parameters'));
+ $('viewBtns').innerHTML=['apparatus','particle'].map(v=>'<button data-view="'+v+'" aria-pressed="'+(v===view)+'">'+t(v+'View')+'</button>').join('');
+ $('scenarioHint').textContent=t('h'+p.scenario);
+ $('reveal').classList.toggle('hidden',!predict);$('reveal').textContent=t(revealed?'hide':'reveal');
+ for(const [id,k] of [['sceneSvg','apparatus'],['fbdSvg','forceDiagram'],['netSvg','net'],['accSvg','acc'],['lang','language']])$(id).setAttribute('aria-label',t(k));
+ $('legend').innerHTML=['weight','normal','friction','applied','tension','net','acc'].map(k=>'<span><i class="dot" style="background:'+C[k]+'"></i>'+t(k)+'</span>').join('');
+ $('guideContent').innerHTML=Array.from({length:8},(_,i)=>'<p>'+t('g'+(i+1))+'</p>').join('');
+ $('interfaceLabels').checked=showInterfaceLabels;$('forceScale').value=String(forceScale);updateZoomButtons();buildControls();renderThresholds();renderChallenge();renderDynamic();renderGuided();renderIntro();
+}
+function tick(ts){
+ if(!running)return;
+ if(!last){last=ts;raf=requestAnimationFrame(tick);return}
+ // Advance in 2 ms physical-time increments. Time slows for classroom observation.
+ accum+=Math.min((ts-last)/1000,.06)*.45;last=ts;
+ while(accum>=.002&&!s.stop){advance(p,s,.002);accum-=.002}
+ if(s.stop){running=false;status='paused'}
+ else if((p.mode==='constant'||applied(p,s.time)>=p.F-EPS)&&Math.abs(s.vA)<EPS&&Math.abs(s.vB)<EPS){const r=solve(p,applied(p,s.time),s.vA,s.vB);if(Math.abs(r.aA)<EPS&&Math.abs(r.aB)<EPS){running=false;status='paused'}}
+ renderDynamic();if(running)raf=requestAnimationFrame(tick);
+}
+function showHelp(title,body){
+ $('helpTitle').textContent=t(title);$('helpBody').textContent=body;
+ const d=$('helpDialog');if(d.open)return;if(typeof d.showModal==='function')d.showModal();else d.open=true;
+}
+function closeHelp(){const d=$('helpDialog');if(typeof d.close==='function')d.close();else d.open=false}
+function explainThreshold(k){
+ if(hidden()||guidedSpoilers())return;
+ const z=thresholds(p),invalid=(k==='upper'||k==='lower')&&z.upper<0;
+ const key=k==='start'?'helpStart'+p.scenario:({upper:'helpUpper',lower:'helpLower',amax:'helpAmax',maintain:'helpMaintain'})[k];
+ let body=(invalid?t('none'):fmt(z[k],4)+(k==='amax'?' m/s²':' N'))+'\n\n'+t(key);
+ if(invalid||(k==='amax'&&z.upper<0))body+='\n\n'+t('helpImpossible');
+ if(k!=='amax')body+='\n\n'+t('helpThreshold');
+ showHelp(k,body);
+}
+function updateZoomButtons(){
+ for(const [name,id] of [['scene','zoomScene'],['forces','zoomFbd']]){
+  $(id).textContent=t(zoomed===name?'zoomOut':'zoomIn');$(id).setAttribute('aria-pressed',String(zoomed===name));
+ }
+}
+function toggleZoom(name){
+ const previous=zoomed;zoomed=zoomed===name?'':name;
+ $('scenePanel').classList.toggle('zoomed',zoomed==='scene');$('forcesPanel').classList.toggle('zoomed',zoomed==='forces');
+ $('zoomBackdrop').hidden=!zoomed;
+ if(document.body)document.body.classList.toggle('zoom-active',!!zoomed);
+ updateZoomButtons();
+ if(previous&&!zoomed){const id=previous==='scene'?'zoomScene':'zoomFbd';if($(id).focus)$(id).focus()}
+}
+$('zoomScene').onclick=()=>toggleZoom('scene');$('zoomFbd').onclick=()=>toggleZoom('forces');
+$('zoomBackdrop').onclick=()=>{if(zoomed)toggleZoom(zoomed)};
+if(document.addEventListener)document.addEventListener('keydown',e=>{if(e.key==='Escape'&&zoomed&&!$('helpDialog').open)toggleZoom(zoomed)});
+$('helpClose').onclick=closeHelp;
+$('thresholdHelp').onclick=()=>showHelp('thresholds',t('helpThreshold'));
+$('interfacesHelp').onclick=()=>showHelp('interfaces',t('helpInterfaces'));
+$('fbdHelp').onclick=()=>showHelp('forceDiagram',t('helpFBD'));
+$('forceScale').onchange=e=>{forceScale=Number(e.target.value)||1;renderDynamic()};
+$('showGuide').onclick=()=>{const g=$('guide');g.open=true;if(g.scrollIntoView)g.scrollIntoView({behavior:'smooth',block:'start'});const summary=g.querySelector?g.querySelector('summary'):null;if(summary&&summary.focus)summary.focus({preventScroll:true})};
+$('run').onclick=()=>{if(running||s.stop)return;running=true;status='running';last=0;accum=0;renderDynamic();raf=requestAnimationFrame(tick)};
+$('pause').onclick=()=>{cancelAnimationFrame(raf);running=false;status='paused';renderDynamic()};
+$('reset').onclick=resetMotion;
+$('preset').onclick=()=>{if(guided)return;muNotice='';Object.assign(p,defaults[p.scenario],{g:9.8,mode:'constant',speed:2,rate:10,lock:false});resetMotion();renderAll();showHelp('exampleTitle',t('example'+p.scenario)+'\n\n'+t('exampleValues'))};
+$('swap').onclick=()=>{if(guided)return;[p.mA,p.mB]=[p.mB,p.mA];resetMotion();syncInputs()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-scenario]');if(b)switchScenario(+b.dataset.scenario)};
+$('viewBtns').onclick=e=>{const b=e.target.closest('[data-view]');if(b){view=b.dataset.view;renderAll()}};
+$('systemSelect').onchange=e=>{system=e.target.value;renderDynamic()};
+$('interfaceSelect').onchange=e=>{focus=e.target.value;renderDynamic()};
+function chooseBlock(e){const b=e.target.closest('[data-block]');if(b){system=b.dataset.block;$('systemSelect').value=system;renderDynamic()}}
+$('sceneSvg').onclick=chooseBlock;$('sceneSvg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseBlock(e)}};
+$('lock').onchange=e=>{if(guided)return;p.lock=e.target.checked;syncInputs()};
+$('initial').onchange=e=>{if(guided)return;p.initial=e.target.value;resetMotion();syncInputs()};
+$('mode').onchange=e=>{if(guided)return;p.mode=e.target.value;resetMotion();syncInputs()};
+$('speed').onchange=e=>{if(guided)return;p.speed=clamp(Number(e.target.value)||2,.1,5);resetMotion();syncInputs()};
+$('rate').onchange=e=>{if(guided)return;p.rate=clamp(Number(e.target.value)||10,1,100);resetMotion();syncInputs()};
+$('gravity').onchange=e=>{if(guided)return;p.g=Number(e.target.value);resetMotion();syncInputs()};
+$('vectors').onchange=e=>{showF=e.target.checked;renderDynamic()};
+$('values').onchange=e=>{showV=e.target.checked;renderDynamic()};
+$('surfaces').onchange=e=>{showSurface=e.target.checked;renderDynamic()};
+$('interfaceLabels').onchange=e=>{showInterfaceLabels=e.target.checked;renderDynamic()};
+$('pairs').onchange=e=>{showPairs=e.target.checked;renderDynamic()};
+$('predict').onchange=e=>{if(guided)return;predict=e.target.checked;revealed=false;answer='';checked=false;renderAll()};
+$('reveal').onclick=()=>{if(guided)return;revealed=!revealed;renderAll()};
+$('answer').onchange=e=>{answer=e.target.value;checked=false;renderChallenge()};
+$('checkAnswer').onclick=()=>{checked=true;renderChallenge()};
+$('thresholdCards').onclick=e=>{const info=e.target.closest('[data-explain]');if(info){explainThreshold(info.dataset.explain);return}const b=e.target.closest('[data-set]');if(b)applyChange('F',thresholds(p)[b.dataset.set])};
+$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('sbfl_language',lang)}catch{}renderAll()};
+$('forceDetails').ontoggle=()=>{if($('forceDetails').open)renderDynamic()};$('solutionDetails').ontoggle=()=>{if($('solutionDetails').open)renderDynamic()};
+wireGuided();wireIntro();renderAll();
+if(typeof matchMedia==='function'){const mq=matchMedia('(max-width: 560px)');if(mq.addEventListener)mq.addEventListener('change',()=>renderDynamic());else if(mq.addListener)mq.addListener(()=>renderDynamic());}
+
+</script></body></html>
