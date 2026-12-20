@@ -347,6 +347,22 @@
       "description_vi": "Bao gồm các trường hợp đẩy nhiều vật khối, các vật khối nối với nhau bằng dây, máy Atwood và máy Atwood cải tiến.",
       "version": "1.1",
       "url": "https://jahuber-byte.github.io/Astronomy/Multi_Block_Systems_Laboratory_V1.1.html"
+    },
+    {
+      "id": "sim-1797807434824",
+      "title": "Stack Blocks with Friction V1.2.2",
+      "subject": "Physics",
+      "languages": [
+        "en",
+        "vi"
+      ],
+      "published": true,
+      "title_vi": "Xếp khối với ma sát V1.2.2",
+      "topic": "Stacked blocks with three different scenarios",
+      "description": "An attempt to add a guided challenge to the investigation of stacked blocks with an applied force and friction",
+      "description_vi": "Một nỗ lực nhằm bổ sung thử thách có hướng dẫn vào quá trình nghiên cứu các khối chồng lên nhau dưới tác động của ngoại lực và ma sát",
+      "version": "1.2.2",
+      "url": "https://jahuber-byte.github.io/Astronomy/Stacked_Block_Friction_Laboratory_V1.2.2.html"
     }
   ]
 }
