@@ -363,6 +363,19 @@
       "description_vi": "Một nỗ lực nhằm bổ sung thử thách có hướng dẫn vào quá trình nghiên cứu các khối chồng lên nhau dưới tác động của ngoại lực và ma sát",
       "version": "1.2.2",
       "url": "https://jahuber-byte.github.io/Astronomy/Stacked_Block_Friction_Laboratory_V1.2.2.html"
+    },
+    {
+      "id": "sim-1798237027976",
+      "title": "How does surface affect kinetic friction? V0.4",
+      "subject": "Physics",
+      "languages": [],
+      "published": true,
+      "title_vi": "Bề mặt ảnh hưởng như thế nào đến ma sát trượt? V0.4",
+      "topic": "Kinetic Friction on a modified Atwood's Machine",
+      "description": "A heavily scaffolded single topic investigation that derives heavily from the U of MN lab “How does surface affect kinetic friction”",
+      "description_vi": "Một nghiên cứu chuyên sâu về một chủ đề duy nhất, được xây dựng dựa trên thí nghiệm của Đại học Minnesota với đề tài “Bề mặt ảnh hưởng đến ma sát động như thế nào?”",
+      "version": "0.4",
+      "url": "https://jahuber-byte.github.io/Astronomy/Kinetic_Friction_Guided_Investigation_V0.4.html"
     }
   ]
 }
